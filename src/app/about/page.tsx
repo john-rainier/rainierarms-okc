@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { PageHero } from "@/components/PageHero";
+import { SpecTable } from "@/components/SpecTable";
+import { SplitSection } from "@/components/SplitSection";
+import { VisitBar } from "@/components/VisitBar";
+import { SHOWCASE } from "@/lib/showcase";
+import { STORE_HOURS, STORE_RATING } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: "About Rainier Arms Oklahoma City",
+  description:
+    "Rainier Arms OKC is a premier Oklahoma City firearms retailer and FFL at 3208 Cooke Way, with a high-end showroom and on-site gunsmithing.",
+  alternates: { canonical: "/about/" },
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHero
+        kicker="About RAOKC"
+        title="Enthusiasts building a better gun store"
+        body="Rainier Arms was started by enthusiasts for enthusiasts. If we will not use it, we will not sell it. The Oklahoma City showroom carries that standard into a two-story flagship floor."
+        image={SHOWCASE.buildingEntrance.src}
+        imageAlt={SHOWCASE.buildingEntrance.alt}
+      />
+      <VisitBar />
+      <SplitSection
+        kicker="The Building"
+        title="A flagship storefront at 3208 Cooke Way"
+        body="The OKC building is the first thing you see from the lot: Rainier Arms sign, address 3208, and a showroom built for comparison shopping. Come in, handle the product, and talk with staff who shoot what they sell."
+        image={SHOWCASE.buildingWide.src}
+        imageAlt={SHOWCASE.buildingWide.alt}
+        href="/contact/"
+        cta="Visit the Store"
+        specs={[
+          { label: "Opened", value: "Rainier Arms OKC flagship showroom" },
+          { label: "Company", value: "Founded 2005" },
+          { label: "Rating", value: STORE_RATING.label },
+          { label: "Hours", value: STORE_HOURS.display },
+        ]}
+      />
+      <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
+        <div className="space-y-5 text-base leading-8 text-bone/80">
+          <p>
+            Rainier Arms Oklahoma City is a premier firearms retailer and OKC FFL with a deep selection
+            of guns, gear, and ammunition, plus staff who stand on the floor with you. You can put
+            your hands on products you normally only see online.
+          </p>
+          <p>
+            Founded in 2005, Rainier Arms built its name on high-end tactical rifles, pistols, shotguns,
+            parts, optics, and accessories. The OKC store brings that catalog into a facility designed
+            around conversation, comparison, and after-sale support.
+          </p>
+          <p>
+            Whether you shoot competition, carry every day, or are buying a first firearm, you are
+            welcome here. Come see why the reviews stay this strong.
+          </p>
+        </div>
+        <SpecTable
+          rows={[
+            { label: "Opened", value: "Rainier Arms OKC flagship showroom" },
+            { label: "Company", value: "Founded 2005" },
+            { label: "Rating", value: STORE_RATING.label },
+            { label: "Hours", value: STORE_HOURS.display },
+            { label: "Services", value: "Retail, FFL, gunsmithing, NFA" },
+          ]}
+        />
+      </section>
+    </>
+  );
+}

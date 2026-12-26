@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import { PageHero } from "@/components/PageHero";
+import { SplitSection } from "@/components/SplitSection";
+import { VisitBar } from "@/components/VisitBar";
+import { SHOWCASE } from "@/lib/showcase";
+import { OTHER_STORES, STORE_HOURS, STORE_PHONE_DISPLAY } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: "Our Stores",
+  description:
+    "Rainier Arms has locations in Oklahoma City, Auburn, Washington, and Wichita, Kansas. Visit the OKC flagship at 3208 Cooke Way.",
+  alternates: { canonical: "/our-stores/" },
+};
+
+export default function OurStoresPage() {
+  return (
+    <>
+      <PageHero
+        kicker="Our Stores"
+        title="Oklahoma City, Auburn, and Wichita"
+        body="Come visit us. The OKC flagship is the high-end showroom and gunsmithing floor for Oklahoma."
+        image={SHOWCASE.buildingFront.src}
+        imageAlt={SHOWCASE.buildingFront.alt}
+      />
+      <VisitBar />
+      <SplitSection
+        kicker="OKC Flagship"
+        title="The Oklahoma City storefront"
+        body="Rainier Arms OKC is the flagship retail showroom and on-site gunsmithing floor at 3208 Cooke Way. Auburn remains the original storefront, and the Firearms Academy trains in Wichita."
+        image={SHOWCASE.buildingEntrance.src}
+        imageAlt={SHOWCASE.buildingEntrance.alt}
+        href="/contact/"
+        cta="Contact OKC"
+        specs={[
+          { label: "OKC", value: "3208 Cooke Way, Oklahoma City, OK 73179" },
+          { label: "Phone", value: STORE_PHONE_DISPLAY },
+          { label: "Hours", value: STORE_HOURS.display },
+        ]}
+      />
+      <section className="container-pad grid gap-6 py-16 md:grid-cols-3">
+        {OTHER_STORES.map((store) => (
+          <article key={store.name} className="border border-hairline p-6">
+            <p className="kicker">{store.current ? "You are here" : "Rainier Arms"}</p>
+            <h2 className="display mt-3 text-3xl">{store.name}</h2>
+            <p className="mt-3 text-sm text-bone/70">{store.role}</p>
+            <p className="mt-4 text-sm leading-7">{store.address}</p>
+            {store.phone ? <p className="mt-2 font-mono text-sm">{store.phone}</p> : null}
+            <a className="btn btn-ghost mt-6" href={store.href}>
+              {store.current ? "OKC home" : "Rainier Arms site"}
+            </a>
+          </article>
+        ))}
+      </section>
+    </>
+  );
+}

@@ -1,0 +1,115 @@
+import {
+  DIRECTIONS_URL,
+  MAPS_URL,
+  SITE_NAME,
+  SITE_URL,
+  SOCIAL_LINKS,
+  STORE_ADDRESS,
+  STORE_EMAIL,
+  STORE_GEO,
+  STORE_PHONE_TEL,
+  STORE_RATING,
+} from "@/lib/site-config";
+import type { FaqItem } from "@/lib/faqs";
+import type { BlogPost } from "@/lib/posts";
+
+export function localBusinessSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["SportingGoodsStore", "LocalBusiness"],
+    "@id": `${SITE_URL}/#store`,
+    name: SITE_NAME,
+    url: SITE_URL,
+    image: `${SITE_URL}/images/showcase/okc-building-exterior-front.jpg`,
+    telephone: STORE_PHONE_TEL,
+    email: STORE_EMAIL,
+    priceRange: "$$$",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: STORE_ADDRESS.street,
+      addressLocality: STORE_ADDRESS.city,
+      addressRegion: STORE_ADDRESS.state,
+      postalCode: STORE_ADDRESS.zip,
+      addressCountry: "US",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: STORE_GEO.latitude,
+      longitude: STORE_GEO.longitude,
+    },
+    hasMap: MAPS_URL,
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "10:00",
+        closes: "18:00",
+      },
+    ],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: STORE_RATING.value,
+      reviewCount: STORE_RATING.count,
+      bestRating: 5,
+      worstRating: 1,
+    },
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
+    areaServed: {
+      "@type": "City",
+      name: "Oklahoma City",
+    },
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: DIRECTIONS_URL,
+    },
+  };
+}
+
+export function faqSchema(faqs: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+export function blogPostingSchema(post: BlogPost) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    datePublished: post.date,
+    dateModified: post.modified,
+    description: post.excerpt,
+    image: `${SITE_URL}${post.featuredImage}`,
+    author: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/brand/okc-logo.png`,
+      },
+    },
+    mainEntityOfPage: `${SITE_URL}/${post.slug}/`,
+  };
+}
