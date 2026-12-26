@@ -13,7 +13,10 @@ import {
 import type { FaqItem } from "@/lib/faqs";
 import type { BlogPost } from "@/lib/posts";
 
-export function localBusinessSchema() {
+export function localBusinessSchema(rating?: { value: number; count: number }) {
+  const ratingValue = rating?.value ?? STORE_RATING.value;
+  const reviewCount = rating?.count ?? STORE_RATING.count;
+
   return {
     "@context": "https://schema.org",
     "@type": ["SportingGoodsStore", "LocalBusiness"],
@@ -55,8 +58,8 @@ export function localBusinessSchema() {
     ],
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: STORE_RATING.value,
-      reviewCount: STORE_RATING.count,
+      ratingValue,
+      reviewCount,
       bestRating: 5,
       worstRating: 1,
     },
