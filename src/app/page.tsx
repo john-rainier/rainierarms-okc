@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { GoogleReviews } from "@/components/GoogleReviews";
@@ -13,6 +14,13 @@ import {
   STORE_PHONE_TEL,
   STORE_RATING,
 } from "@/lib/site-config";
+
+export const metadata: Metadata = {
+  title: "About Rainier Arms Oklahoma City",
+  description:
+    "Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. Expanding from Washington into OKC in 2023, the two-story flagship showroom sits at 3208 Cooke Way near Will Rogers World Airport.",
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   const posts = getAllPosts().slice(0, 3);
@@ -31,13 +39,14 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/88 to-graphite/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-graphite/30" />
         <div className="relative z-10 flex min-h-[100svh] flex-col justify-end container-pad pb-16 pt-28">
-          <p className="kicker">3208 Cooke Way · SW Oklahoma City</p>
+          <p className="kicker">About Us · 3208 Cooke Way · SW Oklahoma City</p>
           <h1 className="display mt-5 max-w-3xl text-[clamp(2.8rem,6.4vw,6.2rem)]">
-            Oklahoma City&apos;s flagship firearms showroom
+            Built by enthusiasts, now at home in Oklahoma City
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-bone/85">
-            High-end rifles and pistols, custom builds, Staccato 2011s, suppressors, FFL transfers, and
-            on-site gunsmithing. {STORE_RATING.label}.
+            Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded
+            from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near
+            Will Rogers World Airport. {STORE_RATING.label}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a className="btn btn-primary" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
@@ -46,8 +55,8 @@ export default function HomePage() {
             <a className="btn btn-ghost" href={`tel:${STORE_PHONE_TEL}`}>
               Call {STORE_PHONE_DISPLAY}
             </a>
-            <Link className="btn btn-ghost" href="/showroom/">
-              Custom Builds
+            <Link className="btn btn-ghost" href="/brands/">
+              Top Brands
             </Link>
           </div>
           <p className="mt-6 font-mono text-sm text-steel">{STORE_HOURS.display}</p>
@@ -57,17 +66,17 @@ export default function HomePage() {
       <VisitBar />
 
       <SplitSection
-        kicker="01  /  Visit Our OKC Flagship"
-        title="3208 Cooke Way, built for the floor"
-        body="The Rainier Arms Oklahoma City building sits in southwest OKC near Will Rogers World Airport. Walk in under the sign, step onto the two-story showroom, and put your hands on the rifles, pistols, and optics you came to compare."
-        image={SHOWCASE.packedShowroomFloor.src}
-        imageAlt={SHOWCASE.packedShowroomFloor.alt}
-        href="/contact/"
-        cta="Plan Your Visit"
+        kicker="01  /  About Us"
+        title="A gun store started by people who shoot"
+        body="Rainier Arms was started by enthusiasts for enthusiasts. If we will not use it, we will not sell it. That standard traveled with the company from Washington, through Wichita, and into Oklahoma City, where the floor team still stands with you while you compare the product."
+        image={SHOWCASE.buildingEntrance.src}
+        imageAlt={SHOWCASE.buildingEntrance.alt}
+        href="/about/"
+        cta="Our Story"
         specs={[
-          { label: "Address", value: "3208 Cooke Way, Oklahoma City, OK 73179" },
-          { label: "Hours", value: STORE_HOURS.display },
-          { label: "Phone", value: STORE_PHONE_DISPLAY },
+          { label: "Founded", value: "Rainier Arms, 2005" },
+          { label: "Heritage", value: "Built by and for firearm enthusiasts" },
+          { label: "Origin", value: "Auburn, Washington" },
           { label: "Rating", value: STORE_RATING.label },
         ]}
       />
@@ -75,7 +84,23 @@ export default function HomePage() {
       <SplitSection
         reverse
         tone="charcoal"
-        kicker="02  /  The Showroom"
+        kicker="02  /  Oklahoma City, 2023"
+        title="From Washington to a two-story OKC flagship"
+        body="In 2023 Rainier Arms opened its Oklahoma City showroom at 3208 Cooke Way, southwest of downtown and near Will Rogers World Airport. The two-story floor was built so you can walk in, handle the rifles and pistols, and talk through the next setup without rushing the counter."
+        image={SHOWCASE.mezzanine.src}
+        imageAlt={SHOWCASE.mezzanine.alt}
+        href="/contact/"
+        cta="Plan Your Visit"
+        specs={[
+          { label: "Opened", value: "Oklahoma City, 2023" },
+          { label: "Address", value: "3208 Cooke Way, Oklahoma City, OK 73179" },
+          { label: "Landmark", value: "Near Will Rogers World Airport" },
+          { label: "Hours", value: STORE_HOURS.display },
+        ]}
+      />
+
+      <SplitSection
+        kicker="03  /  The Showroom"
         title="A packed counter of optics, parts, and steel"
         body="OKC is a flagship product store. Glass cases hold optics and accessories, the walls carry current rifles, and the staff will walk you through fit, setup, and the next upgrade."
         image={SHOWCASE.showroomCounter.src}
@@ -83,7 +108,7 @@ export default function HomePage() {
         href="/showroom/"
         cta="Tour the Floor"
         specs={[
-          { label: "Facility", value: "Flagship retail showroom" },
+          { label: "Facility", value: "Two-story flagship retail showroom" },
           { label: "Focus", value: "High-end rifles, pistols, optics, parts" },
           { label: "Rating", value: STORE_RATING.label },
           { label: "Hours", value: STORE_HOURS.short },
@@ -91,25 +116,25 @@ export default function HomePage() {
       />
 
       <SplitSection
-        kicker="03  /  Custom Builds"
-        title="Custom ARs with a finish you can feel"
-        body="The OKC floor is built around distinctive rifles: textured furniture, tuned triggers, and setups that look as serious as they shoot. Bring a parts list or start from a rifle already on the wall."
-        image={SHOWCASE.customAr.src}
-        imageAlt={SHOWCASE.customAr.alt}
-        href="/gunsmithing/"
-        cta="Custom AR Builds"
+        reverse
+        tone="charcoal"
+        kicker="04  /  Top Brands"
+        title="The names enthusiasts come to handle"
+        body="Staccato, Nighthawk Custom, Daniel Defense, Knight's Armament, HUXWRX, SilencerCo, Nightforce, and Aimpoint are part of the OKC mix. Start with the full brand list, then go deeper on Staccato or suppressors."
+        image={SHOWCASE.packedShowroomFloor.src}
+        imageAlt={SHOWCASE.packedShowroomFloor.alt}
+        href="/brands/"
+        cta="Top Brands We Carry"
         specs={[
-          { label: "Builds", value: "Custom AR rifles and pistols" },
-          { label: "On site", value: "Triggers, sights, optics, lights" },
-          { label: "Finish", value: "Cerakote coordinated off site" },
-          { label: "Ask", value: STORE_PHONE_DISPLAY },
+          { label: "Pistols", value: "Staccato, Nighthawk, Wilson Combat, SIG, Glock" },
+          { label: "Rifles", value: "Daniel Defense, KAC, Noveske, LMT, Radian" },
+          { label: "NFA", value: "HUXWRX, SilencerCo, Dead Air, SureFire, Rugged" },
+          { label: "Optics", value: "Nightforce, Aimpoint, Trijicon, EOTech" },
         ]}
       />
 
       <SplitSection
-        reverse
-        tone="charcoal"
-        kicker="04  /  Suppressed Rifles"
+        kicker="05  /  Suppressed Rifles"
         title="Quiet hosts, lights, and glass"
         body="Suppressed ARs live on the OKC counter with the mounts, lights, and optics that make them complete. Compare a studio-clean FDE build against a rifle already staged on the showroom stand."
         image={SHOWCASE.customArSuppressed.src}
@@ -125,8 +150,9 @@ export default function HomePage() {
       />
 
       <SplitSection
+        reverse
         tone="bone"
-        kicker="05  /  Staccato & Custom 2011s"
+        kicker="06  /  Staccato & Custom 2011s"
         title="2011s with optics, lights, and engraving"
         body="Staccato and custom 2011 pistols are a reason people drive to this floor. Handle optic-ready guns, suppressed setups, and engraved showpieces before you pick the one that fits your hand."
         image={SHOWCASE.staccatoSuppressed.src}
@@ -142,8 +168,7 @@ export default function HomePage() {
       />
 
       <SplitSection
-        reverse
-        kicker="06  /  On-Site Gunsmithing"
+        kicker="07  /  On-Site Gunsmithing"
         title="Triggers, sights, optics, and AR builds"
         body="Most popular gunsmithing work happens here: trigger installs, sight installs, optics mounting, and custom AR builds. Cerakote, pin-and-weld, and slide milling are coordinated off site, and we manage the whole job."
         image={SHOWCASE.showroomSuppressed2.src}
@@ -159,8 +184,9 @@ export default function HomePage() {
       />
 
       <SplitSection
+        reverse
         tone="charcoal"
-        kicker="07  /  Community"
+        kicker="08  /  Community"
         title="Cars & Calibers outside the building"
         body="The parking lot fills with enthusiast cars, food trucks, and manufacturer booths. Cars & Calibers is the OKC meet that puts horsepower and the showroom floor on the same afternoon."
         image={SHOWCASE.carsCalibers1.src}
@@ -176,7 +202,7 @@ export default function HomePage() {
       />
 
       <PhotoMosaic
-        kicker="Custom Builds & Featured Firearms"
+        kicker="Featured Firearms"
         title="The OKC floor, up close"
         images={BUILD_GALLERY}
       />

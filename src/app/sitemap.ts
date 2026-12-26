@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/site-config";
 const pages = [
   "",
   "/showroom/",
+  "/brands/",
   "/staccato/",
   "/suppressors/",
   "/ffl-transfers/",
