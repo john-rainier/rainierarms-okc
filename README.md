@@ -20,6 +20,10 @@ npm run dev
 
 Copy `.env.example` and set `RESEND_API_KEY`. Applications post to `/api/apply/` and default to `jordan@rainierarms.com`.
 
+## Google reviews
+
+Set `GOOGLE_PLACES_API_KEY` to load live Google Places ratings and review cards on the homepage. `GOOGLE_PLACE_ID` is optional and defaults to the Oklahoma City store. The key stays on the server.
+
 ## Scripts
 
 - `npm run build`

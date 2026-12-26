@@ -4,6 +4,7 @@ import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { localBusinessSchema } from "@/lib/schema";
 import {
   GA_MEASUREMENT_ID,
@@ -60,11 +61,18 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const reviews = await getGoogleReviews();
+
   return (
     <html lang="en" className={`${inter.variable} ${archivo.variable} ${jetbrains.variable} h-full`}>
       <body className="min-h-full bg-graphite font-sans text-bone antialiased">
-        <JsonLd data={localBusinessSchema()} />
+        <JsonLd
+          data={localBusinessSchema({
+            value: reviews.rating,
+            count: reviews.reviewCount,
+          })}
+        />
         <Header />
         <main>{children}</main>
         <Footer />
