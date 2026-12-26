@@ -16,8 +16,8 @@ export default function SuppressorsPage() {
       kicker="NFA · Suppressors · Oklahoma City"
       title="Suppressors and NFA support in OKC"
       body="Shop a working suppressor counter with SilencerCo and other proven cans, then get a clear walkthrough of current federal paperwork before you file."
-      image={SHOWCASE.showroomSuppressed1.src}
-      imageAlt={SHOWCASE.showroomSuppressed1.alt}
+      image={SHOWCASE.customArSuppressed.src}
+      imageAlt={SHOWCASE.customArSuppressed.alt}
       specs={[
         { label: "Service", value: "Suppressor and NFA dealer" },
         { label: "Brands", value: "SilencerCo and other premium cans" },

@@ -31,17 +31,17 @@ export const SHOWCASE = {
     src: "/images/showcase/okc-custom-ar-suppressed-2.jpg",
     alt: "FDE suppressed AR with optic and light in a studio shot on black",
   },
-  showroomSuppressed1: {
-    src: "/images/showcase/okc-showroom-suppressed-rifle-1.jpg",
-    alt: "Black suppressed rifle on a Rainier Arms counter mat with the gun wall behind",
-  },
   showroomSuppressed2: {
     src: "/images/showcase/okc-showroom-suppressed-rifle-2.jpg",
     alt: "Black suppressed AR with magnifier and light on a showroom counter stand",
   },
-  showroomRifle: {
-    src: "/images/showcase/okc-showroom-rifle-display-1.jpg",
-    alt: "Olive-stock AR with optic and light on the OKC showroom counter",
+  packedShowroomFloor: {
+    src: "/images/okc-hero-showroom-crowd.jpg",
+    alt: "Customers packed across the two-story Rainier Arms OKC showroom floor, counters, and mezzanine",
+  },
+  packedShowroomCounter: {
+    src: "/images/okc-counter-crowd.jpg",
+    alt: "Customers packed around the counter inside the Rainier Arms OKC showroom during an event day",
   },
   custom2011: {
     src: "/images/showcase/okc-custom-2011-pistol-1.jpg",
@@ -75,9 +75,7 @@ export const BUILD_GALLERY: ShowcaseImage[] = [
   { ...SHOWCASE.customAr, label: "Custom AR" },
   { ...SHOWCASE.customArSuppressed, label: "Suppressed AR" },
   { ...SHOWCASE.customArStudio, label: "FDE suppressed build" },
-  { ...SHOWCASE.showroomSuppressed1, label: "Showroom suppressor host" },
   { ...SHOWCASE.showroomSuppressed2, label: "Magnifier and light" },
-  { ...SHOWCASE.showroomRifle, label: "Counter rifle display" },
   { ...SHOWCASE.custom2011, label: "Custom 2011" },
   { ...SHOWCASE.staccatoSuppressed, label: "Suppressed Staccato" },
   { ...SHOWCASE.engraved2011, label: "Engraved 2011" },

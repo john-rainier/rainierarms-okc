@@ -49,9 +49,9 @@ export default function GunsmithingPage() {
         {
           kicker: "Showroom Rifles",
           title: "Counter displays ready to compare",
-          body: "Olive-stock ARs and suppressed hosts sit on the OKC counter so you can compare optic height, light placement, and furniture before the gunsmith starts work.",
-          image: SHOWCASE.showroomRifle.src,
-          imageAlt: SHOWCASE.showroomRifle.alt,
+          body: "Suppressed ARs on the OKC counter let you compare optic height, light placement, and furniture before the gunsmith starts work.",
+          image: SHOWCASE.showroomSuppressed2.src,
+          imageAlt: SHOWCASE.showroomSuppressed2.alt,
           tone: "charcoal",
           specs: [
             { label: "Display", value: "Showroom counter rifles" },

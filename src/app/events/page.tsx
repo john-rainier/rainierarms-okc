@@ -36,14 +36,14 @@ export default function EventsPage() {
       ]}
       splits={[
         {
-          kicker: "The Lot",
-          title: "Sports cars along the OKC building",
-          body: "Cars & Calibers lines the side of the Rainier Arms building with enthusiast cars, a walking crowd, and the showroom doors open behind them.",
-          image: SHOWCASE.carsCalibers1.src,
-          imageAlt: SHOWCASE.carsCalibers1.alt,
+          kicker: "The Floor",
+          title: "A packed showroom on event day",
+          body: "Inside 3208 Cooke Way, customers fill the counter and the floor during demo days and Cars & Calibers, with enthusiast cars lined up right outside the windows.",
+          image: SHOWCASE.packedShowroomCounter.src,
+          imageAlt: SHOWCASE.packedShowroomCounter.alt,
           specs: [
-            { label: "Where", value: "Outside 3208 Cooke Way" },
-            { label: "Scene", value: "Cars, crowd, and storefront" },
+            { label: "Where", value: "Inside the OKC showroom" },
+            { label: "Scene", value: "Packed counter on event day" },
           ],
         },
         {
