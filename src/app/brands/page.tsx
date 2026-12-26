@@ -84,9 +84,7 @@ export default function BrandsPage() {
               <div className="container-pad grid gap-10 py-14 lg:grid-cols-[0.8fr_1.2fr]">
                 <div>
                   <p className="kicker">{category.kicker}</p>
-                  <h2 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">
-                    {category.brands.map((brand) => brand.name).join(" · ")}
-                  </h2>
+                  <h2 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">{category.title}</h2>
                   {category.href && category.cta ? (
                     <Link className="btn btn-primary mt-8" href={category.href}>
                       {category.cta}

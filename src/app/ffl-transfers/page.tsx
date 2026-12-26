@@ -56,12 +56,14 @@ export default function FflTransfersPage() {
             </p>
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
               <div className="border-t border-hairline pt-6">
-                <p className="kicker">{TRANSFER_FEES.nonNfaLabel}</p>
+                <p className="kicker min-h-[2.6rem]">{TRANSFER_FEES.nonNfaLabel}</p>
                 <p className="display mt-3 text-[clamp(3rem,6vw,4.8rem)]">{TRANSFER_FEES.nonNfa}</p>
+                <p className="mt-2 text-sm text-bone/70">Pistols, rifles, and shotguns</p>
               </div>
               <div className="border-t border-hairline pt-6">
-                <p className="kicker">{TRANSFER_FEES.nfaLabel}</p>
+                <p className="kicker min-h-[2.6rem]">NFA / Class 3 Transfer</p>
                 <p className="display mt-3 text-[clamp(3rem,6vw,4.8rem)]">{TRANSFER_FEES.nfa}</p>
+                <p className="mt-2 text-sm text-bone/70">Suppressors, SBRs, etc.</p>
               </div>
             </div>
           </div>
