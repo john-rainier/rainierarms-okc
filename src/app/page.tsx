@@ -59,8 +59,8 @@ export default function HomePage() {
         kicker="01  /  Visit Our OKC Flagship"
         title="3208 Cooke Way, built for the floor"
         body="The Rainier Arms Oklahoma City building sits in southwest OKC near Will Rogers World Airport. Walk in under the sign, step onto the two-story showroom, and put your hands on the rifles, pistols, and optics you came to compare."
-        image={SHOWCASE.buildingWide.src}
-        imageAlt={SHOWCASE.buildingWide.alt}
+        image={SHOWCASE.packedShowroomFloor.src}
+        imageAlt={SHOWCASE.packedShowroomFloor.alt}
         href="/contact/"
         cta="Plan Your Visit"
         specs={[
@@ -145,8 +145,8 @@ export default function HomePage() {
         kicker="06  /  On-Site Gunsmithing"
         title="Triggers, sights, optics, and AR builds"
         body="Most popular gunsmithing work happens here: trigger installs, sight installs, optics mounting, and custom AR builds. Cerakote, pin-and-weld, and slide milling are coordinated off site, and we manage the whole job."
-        image={SHOWCASE.showroomRifle.src}
-        imageAlt={SHOWCASE.showroomRifle.alt}
+        image={SHOWCASE.showroomSuppressed2.src}
+        imageAlt={SHOWCASE.showroomSuppressed2.alt}
         href="/gunsmithing/"
         cta="Gunsmithing Services"
         specs={[
