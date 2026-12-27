@@ -33,7 +33,7 @@ export default async function HomePage() {
     <>
       <section className="relative isolate min-h-[100svh] w-full overflow-hidden">
         <HeroSlideshow />
-        <div className="pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-end container-pad pb-36 pt-28 md:pb-16">
+        <div className="pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-end container-pad pb-28 pt-28 md:pb-16">
           <p className="kicker">About Us · 3208 Cooke Way · SW Oklahoma City</p>
           <h1 className="display mt-5 max-w-3xl text-[clamp(2.8rem,6.4vw,6.2rem)]">
             Built by enthusiasts, now at home in Oklahoma City

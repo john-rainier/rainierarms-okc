@@ -12,28 +12,28 @@ const SLIDES = [
     src: SHOWCASE.buildingFront.src,
     alt: SHOWCASE.buildingFront.alt,
     label: "EXTERIOR // 3208 COOKE WAY",
-    objectPosition: "82% center",
+    frame: "hero-frame-a",
     kenBurns: "hero-kenburns-a",
   },
   {
     src: SHOWCASE.packedShowroomFloor.src,
     alt: SHOWCASE.packedShowroomFloor.alt,
     label: "SHOWROOM // FLAGSHIP FLOOR",
-    objectPosition: "center center",
+    frame: "hero-frame-b",
     kenBurns: "hero-kenburns-b",
   },
   {
     src: SHOWCASE.showroomCounter.src,
     alt: SHOWCASE.showroomCounter.alt,
     label: "OPTICS & PARTS // GLASS COUNTER",
-    objectPosition: "center 58%",
+    frame: "hero-frame-c",
     kenBurns: "hero-kenburns-c",
   },
   {
     src: SHOWCASE.staccatoSuppressed.src,
     alt: SHOWCASE.staccatoSuppressed.alt,
     label: "STACCATO & NFA // 2011S",
-    objectPosition: "42% center",
+    frame: "hero-frame-d",
     kenBurns: "hero-kenburns-d",
   },
 ] as const;
@@ -190,7 +190,7 @@ export function HeroSlideshow() {
   }, []);
 
   const slide = SLIDES[index];
-  const autoplay = !reducedMotion && !paused;
+  const progressActive = !reducedMotion;
 
   return (
     <div
@@ -221,8 +221,7 @@ export function HeroSlideshow() {
                   preload={slideIndex === 0}
                   fetchPriority={slideIndex === 0 ? "high" : "low"}
                   loading={slideIndex === 0 ? undefined : "eager"}
-                  className="object-cover"
-                  style={{ objectPosition: item.objectPosition }}
+                  className={`object-cover ${item.frame}`}
                 />
               </div>
             </div>
@@ -283,7 +282,7 @@ export function HeroSlideshow() {
                       <span className="hero-dot-core" />
                       <span
                         key={index}
-                        className={`hero-dot-progress ${autoplay ? "is-running" : ""}`}
+                        className={`hero-dot-progress ${progressActive ? "is-running" : ""}`}
                       />
                     </>
                   ) : (

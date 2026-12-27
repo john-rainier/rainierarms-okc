@@ -368,6 +368,22 @@ img:not([data-nimg]) {
   transform: scale(1.08);
 }
 
+.hero-frame-a {
+  object-position: 82% center;
+}
+
+.hero-frame-b {
+  object-position: center center;
+}
+
+.hero-frame-c {
+  object-position: center 58%;
+}
+
+.hero-frame-d {
+  object-position: 42% center;
+}
+
 .hero-kenburns-a,
 .hero-kenburns-b,
 .hero-kenburns-c,
@@ -467,7 +483,7 @@ img:not([data-nimg]) {
 }
 
 .hero-bracket-bl {
-  bottom: 28px;
+  bottom: 7.25rem;
   left: clamp(1.1rem, 4vw, 3.5rem);
   border-bottom-width: 1px;
   border-left-width: 1px;
@@ -476,7 +492,7 @@ img:not([data-nimg]) {
 
 .hero-bracket-br {
   right: clamp(1.1rem, 4vw, 3.5rem);
-  bottom: 28px;
+  bottom: 7.25rem;
   border-right-width: 1px;
   border-bottom-width: 1px;
   border-bottom-right-radius: 10px;
@@ -692,10 +708,18 @@ img:not([data-nimg]) {
 
 @media (max-width: 767px) {
   .hero-plane-optic {
-    top: 14%;
-    right: 4%;
-    width: 118px;
-    height: 118px;
+    top: 5.4rem;
+    right: 0.35rem;
+    width: 78px;
+    height: 78px;
+  }
+
+  .hero-frame-a {
+    object-position: 76% 34%;
+  }
+
+  .hero-frame-d {
+    object-position: 38% 42%;
   }
 
   .hero-bracket {
@@ -708,11 +732,17 @@ img:not([data-nimg]) {
     top: 84px;
   }
 
+  .hero-bracket-bl,
+  .hero-bracket-br {
+    bottom: 6.4rem;
+  }
+
   .hero-tracker {
     right: auto;
     left: clamp(1.1rem, 4vw, 3.5rem);
-    bottom: 1.1rem;
+    bottom: 0.85rem;
     align-items: flex-start;
+    gap: 0.3rem;
   }
 }
 
