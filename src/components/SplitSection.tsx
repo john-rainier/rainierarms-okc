@@ -36,7 +36,7 @@ export function SplitSection({
   return (
     <section className="grid min-h-[70vh] lg:grid-cols-2">
       <div
-        className={`flex flex-col justify-center px-[clamp(1.1rem,4vw,4.5rem)] py-16 ${panel} ${
+        className={`flex min-w-0 flex-col justify-center px-[clamp(1.1rem,4vw,4.5rem)] py-16 ${panel} ${
           reverse ? "lg:order-2" : ""
         }`}
       >

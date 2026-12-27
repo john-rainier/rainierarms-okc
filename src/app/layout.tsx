@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo, Martian_Mono } from "next/font/google";
 import Script from "next/script";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -14,21 +14,17 @@ import {
 } from "@/lib/site-config";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
 const archivo = Archivo({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-archivo",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const martian = Martian_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500", "600"],
+  variable: "--font-martian",
   display: "swap",
 });
 
@@ -65,7 +61,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const reviews = await getGoogleReviews();
 
   return (
-    <html lang="en" className={`${inter.variable} ${archivo.variable} ${jetbrains.variable} h-full`}>
+    <html lang="en" className={`${archivo.variable} ${martian.variable} h-full`}>
       <body className="min-h-full bg-graphite font-sans text-bone antialiased">
         <JsonLd
           data={localBusinessSchema({
