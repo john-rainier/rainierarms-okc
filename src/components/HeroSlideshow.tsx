@@ -194,12 +194,12 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
               >
                 <Image
                   src={item.src}
-                  alt={active ? item.alt : ""}
+                  alt={item.alt}
                   fill
                   sizes="100vw"
                   preload={slideIndex === 0}
                   fetchPriority={slideIndex === 0 ? "high" : "low"}
-                  loading={slideIndex === 0 ? undefined : "eager"}
+                  loading={slideIndex === 0 ? "eager" : "lazy"}
                   className={`object-cover ${item.frame}`}
                   style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
                 />

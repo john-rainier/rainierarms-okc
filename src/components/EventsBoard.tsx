@@ -28,7 +28,7 @@ export function EventsBoard({
 
   return (
     <section className="border-t border-hairline bg-charcoal">
-      <div className="container-pad py-16">
+      <div className="container-pad py-12 md:py-16">
         <p className="kicker">{kicker}</p>
         <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)]">{title}</h2>
         <div className="mt-10 grid gap-6 md:grid-cols-2">

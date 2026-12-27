@@ -1,3 +1,10 @@
+import { STORE_PHONE_DISPLAY, STORE_PHONE_TEL } from "@/lib/site-config";
+
+function isPhoneValue(value: string) {
+  const digits = value.replace(/\D/g, "");
+  return digits === "4057640750" || value.trim() === STORE_PHONE_DISPLAY;
+}
+
 export function SpecTable({
   rows,
 }: {
@@ -8,7 +15,15 @@ export function SpecTable({
       {rows.map((row) => (
         <div key={row.label}>
           <dt>{row.label}</dt>
-          <dd>{row.value}</dd>
+          <dd>
+            {isPhoneValue(row.value) ? (
+              <a className="tap-link justify-end" href={`tel:${STORE_PHONE_TEL}`}>
+                {row.value}
+              </a>
+            ) : (
+              row.value
+            )}
+          </dd>
         </div>
       ))}
     </dl>

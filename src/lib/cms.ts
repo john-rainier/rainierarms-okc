@@ -164,6 +164,9 @@ export async function getStoreContact(): Promise<StoreContact> {
   };
 }
 
+const LEGACY_HERO_SUBHEADLINE =
+  "Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near Will Rogers World Airport.";
+
 export async function getHeroCopy(): Promise<{
   eyebrow: string;
   headline: string;
@@ -173,15 +176,21 @@ export async function getHeroCopy(): Promise<{
   const settings = await getStoreSettings();
   const eyebrow = filled(settings?.heroEyebrowOverride);
   const headline = filled(settings?.heroHeadlineOverride);
-  const subheadline = filled(settings?.heroSubheadlineOverride);
+  const rawSubheadline = filled(settings?.heroSubheadlineOverride);
+  const subheadline =
+    !rawSubheadline || rawSubheadline === LEGACY_HERO_SUBHEADLINE
+      ? DEFAULT_HERO_COPY.subheadline
+      : rawSubheadline;
   return {
     eyebrow: eyebrow ?? DEFAULT_HERO_COPY.eyebrow,
     headline: headline ?? DEFAULT_HERO_COPY.headline,
-    subheadline: subheadline ?? DEFAULT_HERO_COPY.subheadline,
+    subheadline,
     overridden: Boolean(
       (eyebrow && eyebrow !== DEFAULT_HERO_COPY.eyebrow) ||
         (headline && headline !== DEFAULT_HERO_COPY.headline) ||
-        (subheadline && subheadline !== DEFAULT_HERO_COPY.subheadline),
+        (rawSubheadline &&
+          rawSubheadline !== DEFAULT_HERO_COPY.subheadline &&
+          rawSubheadline !== LEGACY_HERO_SUBHEADLINE),
     ),
   };
 }

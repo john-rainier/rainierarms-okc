@@ -20,7 +20,7 @@ export function PhotoMosaic({
         {images.map((image, index) => (
           <figure
             key={image.src}
-            className={`relative min-h-[52vw] overflow-hidden sm:min-h-[34vw] lg:min-h-[28vw] ${
+            className={`relative min-h-[360px] overflow-hidden sm:min-h-[34vw] lg:min-h-[28vw] ${
               index === 0 ? "sm:col-span-2 lg:col-span-2 lg:row-span-2 lg:min-h-[56vw]" : ""
             }`}
           >

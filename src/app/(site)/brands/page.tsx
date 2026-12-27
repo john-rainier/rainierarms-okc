@@ -125,7 +125,11 @@ export default async function BrandsPage() {
             </h2>
             <p className="mt-5 max-w-xl text-base leading-8 text-bone/80">
               After you pick a pistol, rifle, can, or optic, the OKC team can mount, fit, and transfer
-              the rest of the kit. Call {contact.phoneDisplay} or visit 3208 Cooke Way.
+              the rest of the kit. Call{" "}
+              <a className="tap-link underline underline-offset-4" href={`tel:${contact.phoneTel}`}>
+                {contact.phoneDisplay}
+              </a>{" "}
+              or visit 3208 Cooke Way.
             </p>
           </div>
           <div className="flex flex-col justify-center gap-4">

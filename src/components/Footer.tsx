@@ -64,7 +64,7 @@ function FooterLinkColumn({
   return (
     <div className="min-w-0">
       <p className="kicker">{kicker}</p>
-      <nav className="footer-nav mt-4 flex flex-col gap-2.5 text-sm leading-6" aria-label={kicker}>
+      <nav className="footer-nav mt-2 flex flex-col text-sm leading-6" aria-label={kicker}>
         {links.map((link) => (
           <Link key={link.href} href={link.href} className="w-fit hover:text-white">
             {link.label}
@@ -98,17 +98,17 @@ export async function Footer() {
 
           <div className="min-w-0">
             <p className="kicker">Visit</p>
-            <div className="footer-visit mt-4 flex flex-col gap-2.5 text-sm leading-6">
-              <p>{STORE_ADDRESS.full}</p>
+            <div className="footer-visit mt-2 flex flex-col text-sm leading-6">
+              <p className="py-2">{STORE_ADDRESS.full}</p>
               <a className="w-fit hover:text-white" href={`tel:${contact.phoneTel}`}>
                 {contact.phoneDisplay}
               </a>
               <a className="w-fit break-all hover:text-white" href={`mailto:${contact.emailDisplay}`}>
                 {contact.emailDisplay}
               </a>
-              <p>{contact.hoursDisplay}</p>
+              <p className="py-2">{contact.hoursDisplay}</p>
               <a
-                className="mt-1 w-fit underline underline-offset-4 hover:text-white"
+                className="w-fit underline underline-offset-4 hover:text-white"
                 href={DIRECTIONS_URL}
                 target="_blank"
                 rel="noreferrer"
@@ -125,7 +125,7 @@ export async function Footer() {
 
       <div className="footer-legal container-pad flex flex-col gap-4 border-t border-hairline py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
         <p>© 2027 Rainier Arms Oklahoma City. All rights reserved.</p>
-        <div className="footer-social flex items-center gap-1 self-end sm:self-auto">
+        <div className="footer-social flex items-center gap-2 self-start sm:self-auto">
           {SOCIAL_LINKS.map((link) => (
             <a
               key={link.href}
@@ -134,7 +134,7 @@ export async function Footer() {
               rel="noreferrer"
               aria-label={link.label}
               title={link.label}
-              className="inline-flex h-10 w-10 items-center justify-center transition-colors"
+              className="inline-flex h-11 w-11 items-center justify-center transition-colors"
             >
               <SocialIcon network={link.id} />
             </a>
