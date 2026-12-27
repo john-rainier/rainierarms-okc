@@ -247,8 +247,10 @@ export function HeroSlideshow() {
         aria-hidden="true"
       >
         <svg className="hero-optic-svg" viewBox="0 0 220 220" fill="none">
+          <circle className="hero-optic-halo-back" cx="110" cy="110" r="86" />
           <circle className="hero-optic-halo" cx="110" cy="110" r="86" />
           <g className="hero-optic-segments">
+            <circle className="hero-optic-segments-back" cx="110" cy="110" r="74" />
             <circle cx="110" cy="110" r="74" />
             <path d="M110 28v14M110 178v14M28 110h14M178 110h14" />
             <path d="M52 52l10 10M158 52l-10 10M52 168l10-10M158 168l-10-10" />
