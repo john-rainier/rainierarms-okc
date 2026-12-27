@@ -20,6 +20,21 @@ npm run dev
 
 Copy `.env.example` and set `RESEND_API_KEY`. Applications post to `/api/apply/` and default to `jordan@rainierarms.com`.
 
+## Sanity Studio
+
+Editors manage store updates, photos, events, and news at `/studio/`. The Studio uses Sanity project `ap78131q` and dataset `production` unless `NEXT_PUBLIC_SANITY_PROJECT_ID` or `NEXT_PUBLIC_SANITY_DATASET` is set.
+
+Drafts stay private until someone clicks **Publish**. If Sanity has no published override yet, the website keeps the current static copy, photos, hours, and phone number.
+
+Before the team can sign in on a deployed site, add these CORS origins in the Sanity project with credentials allowed:
+
+- `http://localhost:3000`
+- `https://rainierarms-okc.vercel.app`
+- `https://rainierarmsokc.com`
+- `https://www.rainierarmsokc.com`
+
+Invite John, Jonah, Jordan, Ari, Terry, and Daniel as project members. If the `production` dataset is missing, create it in the Sanity project first. Until that Sanity project is reachable, `/studio/` still loads and the public site keeps its current static content.
+
 ## Google reviews
 
 Set `GOOGLE_PLACES_API_KEY` to load live Google Places ratings and review cards on the homepage. `GOOGLE_PLACE_ID` is optional and defaults to the Oklahoma City store. The key stays on the server.

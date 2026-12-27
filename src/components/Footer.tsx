@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getStoreContact } from "@/lib/cms";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import {
   DIRECTIONS_URL,
@@ -9,9 +10,6 @@ import {
   SOCIAL_LINKS,
   STORE_ADDRESS,
   STORE_EMAIL,
-  STORE_HOURS,
-  STORE_PHONE_DISPLAY,
-  STORE_PHONE_TEL,
   type SocialNetwork,
 } from "@/lib/site-config";
 
@@ -79,7 +77,7 @@ function FooterLinkColumn({
 }
 
 export async function Footer() {
-  const reviews = await getGoogleReviews();
+  const [reviews, contact] = await Promise.all([getGoogleReviews(), getStoreContact()]);
   const ratingLabel = formatStoreRatingLabel(reviews.rating, reviews.reviewCount, reviews.live);
 
   return (
@@ -103,13 +101,13 @@ export async function Footer() {
             <p className="kicker">Visit</p>
             <div className="footer-visit mt-4 flex flex-col gap-2.5 text-sm leading-6">
               <p>{STORE_ADDRESS.full}</p>
-              <a className="w-fit hover:text-white" href={`tel:${STORE_PHONE_TEL}`}>
-                {STORE_PHONE_DISPLAY}
+              <a className="w-fit hover:text-white" href={`tel:${contact.phoneTel}`}>
+                {contact.phoneDisplay}
               </a>
               <a className="w-fit break-all hover:text-white" href={`mailto:${STORE_EMAIL}`}>
                 {STORE_EMAIL}
               </a>
-              <p>{STORE_HOURS.display}</p>
+              <p>{contact.hoursDisplay}</p>
               <a
                 className="mt-1 w-fit underline underline-offset-4 hover:text-white"
                 href={DIRECTIONS_URL}

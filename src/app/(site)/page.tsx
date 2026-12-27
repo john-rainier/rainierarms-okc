@@ -1,21 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
+import { EventsBoard } from "@/components/EventsBoard";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
-import { getGoogleReviews } from "@/lib/google-reviews";
-import { pageMetadata } from "@/lib/metadata";
-import { formatPostDate, getAllPosts } from "@/lib/posts";
-import { BUILD_GALLERY, SHOWCASE } from "@/lib/showcase";
 import {
-  DIRECTIONS_URL,
-  formatStoreRatingLabel,
-  STORE_HOURS,
-  STORE_PHONE_DISPLAY,
-  STORE_PHONE_TEL,
-} from "@/lib/site-config";
+  getActiveEvents,
+  getFeaturedPhotoMap,
+  getHeroCopy,
+  getMergedPosts,
+  getStoreContact,
+  resolveGallery,
+  resolvePhoto,
+} from "@/lib/cms";
+import { getGoogleReviews } from "@/lib/google-reviews";
+import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
+import { pageMetadata } from "@/lib/metadata";
+import { formatPostDate } from "@/lib/posts";
+import { SHOWCASE } from "@/lib/showcase";
+import { DIRECTIONS_URL, formatStoreRatingLabel } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Oklahoma City Gun Store & Gunsmith | Rainier Arms OKC",
@@ -26,47 +31,77 @@ export const metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const posts = getAllPosts().slice(0, 3);
-  const reviews = await getGoogleReviews();
+  const [posts, reviews, contact, hero, photos, events] = await Promise.all([
+    getMergedPosts(),
+    getGoogleReviews(),
+    getStoreContact(),
+    getHeroCopy(),
+    getFeaturedPhotoMap(),
+    getActiveEvents(),
+  ]);
+  const latestPosts = posts.slice(0, 3);
   const ratingLabel = formatStoreRatingLabel(reviews.rating, reviews.reviewCount, reviews.live);
+  const featuredEvents = events.filter((event) => event.featured);
+  const heroSlides = DEFAULT_HERO_SLIDES.map((slide) => {
+    const photo = photos[slide.slot];
+    if (!photo) return slide;
+    return {
+      ...slide,
+      src: photo.src,
+      alt: photo.alt,
+      label: photo.caption || slide.label,
+      objectPosition: photo.objectPosition,
+    };
+  });
+  const aboutPhoto = resolvePhoto(photos, "home-about", SHOWCASE.packedShowroomFloor);
+  const flagshipPhoto = resolvePhoto(photos, "home-flagship", SHOWCASE.showroomCounter);
+  const showroomPhoto = resolvePhoto(photos, "home-showroom", SHOWCASE.packedShowroomCounter);
+  const brandsPhoto = resolvePhoto(photos, "home-brands", SHOWCASE.customAr);
+  const suppressorsPhoto = resolvePhoto(photos, "home-suppressors", SHOWCASE.customArSuppressed);
+  const staccatoPhoto = resolvePhoto(photos, "home-staccato", SHOWCASE.staccatoSilverOptics);
+  const gunsmithingPhoto = resolvePhoto(photos, "home-gunsmithing", SHOWCASE.showroomSuppressed2);
+  const communityPhoto = resolvePhoto(photos, "home-community", SHOWCASE.carsCalibers1);
 
   return (
     <>
       <section className="relative isolate min-h-[calc(100svh-73px)] w-full overflow-hidden">
-        <HeroSlideshow />
+        <HeroSlideshow slides={heroSlides} />
         <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-24 pt-16 sm:pb-28 sm:pt-28 md:pb-16">
-          <p className="kicker">Oklahoma City Retail Showroom & Gunsmith</p>
+          <p className="kicker">{hero.eyebrow}</p>
           <h1 className="display mt-3 max-w-3xl text-[1.85rem] sm:mt-5 sm:text-[clamp(2.8rem,6.4vw,6.2rem)]">
-            Oklahoma City Gun Store, Gunsmithing & FFL Transfers
+            {hero.headline}
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-6 text-bone/85 sm:mt-6 sm:text-lg sm:leading-8">
-            Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded
-            from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near
-            Will Rogers World Airport. {ratingLabel}.
+            {hero.subheadline} {ratingLabel}.
           </p>
           <div className="pointer-events-auto mt-5 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
             <a className="btn btn-primary w-full sm:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
               Visit the Showroom
             </a>
-            <a className="btn btn-ghost w-full sm:w-auto" href={`tel:${STORE_PHONE_TEL}`}>
-              Call {STORE_PHONE_DISPLAY}
+            <a className="btn btn-ghost w-full sm:w-auto" href={`tel:${contact.phoneTel}`}>
+              Call {contact.phoneDisplay}
             </a>
             <Link className="btn btn-ghost w-full sm:w-auto" href="/brands/">
               Top Brands
             </Link>
           </div>
-          <p className="mt-4 font-mono text-sm text-steel sm:mt-6">{STORE_HOURS.display}</p>
+          <p className="mt-4 font-mono text-sm text-steel sm:mt-6">{contact.hoursDisplay}</p>
         </div>
       </section>
 
       <VisitBar />
 
+      {featuredEvents.length > 0 ? (
+        <EventsBoard events={featuredEvents} kicker="Happening at OKC" title="Events & specials" />
+      ) : null}
+
       <SplitSection
         kicker="01  /  About Us"
         title="A gun store started by people who shoot"
         body="Rainier Arms was started by enthusiasts for enthusiasts. If we will not use it, we will not sell it. That standard traveled with the company from Washington, through Wichita, and into Oklahoma City, where the floor team still stands with you while you compare the product."
-        image={SHOWCASE.packedShowroomFloor.src}
-        imageAlt={SHOWCASE.packedShowroomFloor.alt}
+        image={aboutPhoto.src}
+        imageAlt={aboutPhoto.alt}
+        imageObjectPosition={aboutPhoto.objectPosition}
         href="/about/"
         cta="Our Story"
         specs={[
@@ -83,15 +118,16 @@ export default async function HomePage() {
         kicker="02  /  Oklahoma City, 2023"
         title="From Washington to a two-story OKC flagship"
         body="In 2023 Rainier Arms opened its Oklahoma City showroom at 3208 Cooke Way, southwest of downtown and near Will Rogers World Airport. The two-story floor was built so you can walk in, handle the rifles and pistols, and talk through the next setup without rushing the counter. Customers from Edmond, Norman, Moore, Yukon, Mustang, Midwest City, Del City, and Bethany use this floor for retail, gunsmithing, and FFL transfers."
-        image={SHOWCASE.showroomCounter.src}
-        imageAlt={SHOWCASE.showroomCounter.alt}
+        image={flagshipPhoto.src}
+        imageAlt={flagshipPhoto.alt}
+        imageObjectPosition={flagshipPhoto.objectPosition}
         href="/contact/"
         cta="Plan Your Visit"
         specs={[
           { label: "Opened", value: "Oklahoma City, 2023" },
           { label: "Address", value: "3208 Cooke Way, Oklahoma City, OK 73179" },
           { label: "Landmark", value: "Near Will Rogers World Airport" },
-          { label: "Hours", value: STORE_HOURS.display },
+          { label: "Hours", value: contact.hoursDisplay },
         ]}
       />
 
@@ -99,15 +135,16 @@ export default async function HomePage() {
         kicker="03  /  The Showroom"
         title="A packed counter of optics, parts, and steel"
         body="OKC is a flagship product store. Glass cases hold optics and accessories, the walls carry current rifles, and the staff will walk you through fit, setup, and the next upgrade."
-        image={SHOWCASE.packedShowroomCounter.src}
-        imageAlt={SHOWCASE.packedShowroomCounter.alt}
+        image={showroomPhoto.src}
+        imageAlt={showroomPhoto.alt}
+        imageObjectPosition={showroomPhoto.objectPosition}
         href="/showroom/"
         cta="Tour the Floor"
         specs={[
           { label: "Facility", value: "Two-story flagship retail showroom" },
           { label: "Focus", value: "High-end rifles, pistols, optics, parts" },
           { label: "Rating", value: ratingLabel },
-          { label: "Hours", value: STORE_HOURS.short },
+          { label: "Hours", value: contact.hoursShort },
         ]}
       />
 
@@ -117,8 +154,9 @@ export default async function HomePage() {
         kicker="04  /  Top Brands"
         title="The names enthusiasts come to handle"
         body="Staccato, Nighthawk Custom, Daniel Defense, Knight's Armament, HUXWRX, SilencerCo, Nightforce, and Aimpoint are part of the OKC mix. Start with the full brand list, then go deeper on Staccato or suppressors."
-        image={SHOWCASE.customAr.src}
-        imageAlt={SHOWCASE.customAr.alt}
+        image={brandsPhoto.src}
+        imageAlt={brandsPhoto.alt}
+        imageObjectPosition={brandsPhoto.objectPosition}
         href="/brands/"
         cta="Top Brands We Carry"
         specs={[
@@ -133,15 +171,16 @@ export default async function HomePage() {
         kicker="05  /  Suppressed Rifles"
         title="Quiet hosts, lights, and glass"
         body="Suppressed ARs live on the OKC counter with the mounts, lights, and optics that make them complete. Compare a studio-clean FDE build against a rifle already staged on the showroom stand."
-        image={SHOWCASE.customArSuppressed.src}
-        imageAlt={SHOWCASE.customArSuppressed.alt}
+        image={suppressorsPhoto.src}
+        imageAlt={suppressorsPhoto.alt}
+        imageObjectPosition={suppressorsPhoto.objectPosition}
         href="/suppressors/"
         cta="Suppressors in OKC"
         specs={[
           { label: "Hosts", value: "Suppressed rifles and pistols" },
           { label: "NFA", value: "Suppressors and paperwork support" },
           { label: "Add-ons", value: "Mounts, lights, magnifiers" },
-          { label: "Phone", value: STORE_PHONE_DISPLAY },
+          { label: "Phone", value: contact.phoneDisplay },
         ]}
       />
 
@@ -151,8 +190,9 @@ export default async function HomePage() {
         kicker="06  /  Staccato & Custom 2011s"
         title="2011s with optics, lights, and engraving"
         body="Staccato and custom 2011 pistols are a reason people drive to this floor. Handle optic-ready guns, suppressed setups, and engraved showpieces before you pick the one that fits your hand."
-        image={SHOWCASE.staccatoSilverOptics.src}
-        imageAlt={SHOWCASE.staccatoSilverOptics.alt}
+        image={staccatoPhoto.src}
+        imageAlt={staccatoPhoto.alt}
+        imageObjectPosition={staccatoPhoto.objectPosition}
         href="/staccato/"
         cta="See Staccato in OKC"
         specs={[
@@ -167,15 +207,16 @@ export default async function HomePage() {
         kicker="07  /  On-Site Gunsmithing"
         title="Triggers, sights, optics, and AR builds"
         body="Most popular gunsmithing work happens here: trigger installs, sight installs, optics mounting, and custom AR builds. Cerakote, pin-and-weld, and slide milling are coordinated off site, and we manage the whole job."
-        image={SHOWCASE.showroomSuppressed2.src}
-        imageAlt={SHOWCASE.showroomSuppressed2.alt}
+        image={gunsmithingPhoto.src}
+        imageAlt={gunsmithingPhoto.alt}
+        imageObjectPosition={gunsmithingPhoto.objectPosition}
         href="/gunsmithing/"
         cta="Gunsmithing Services"
         specs={[
           { label: "On site", value: "Triggers, sights, optics, AR builds" },
           { label: "Coordinated", value: "Cerakote, pin-and-weld, slide milling" },
           { label: "Turnaround", value: "Quoted in store before work starts" },
-          { label: "Ask", value: STORE_PHONE_DISPLAY },
+          { label: "Ask", value: contact.phoneDisplay },
         ]}
       />
 
@@ -185,8 +226,9 @@ export default async function HomePage() {
         kicker="08  /  Community"
         title="Cars & Calibers outside the building"
         body="The parking lot fills with enthusiast cars, food trucks, and manufacturer booths. Cars & Calibers is the OKC meet that puts horsepower and the showroom floor on the same afternoon."
-        image={SHOWCASE.carsCalibers1.src}
-        imageAlt={SHOWCASE.carsCalibers1.alt}
+        image={communityPhoto.src}
+        imageAlt={communityPhoto.alt}
+        imageObjectPosition={communityPhoto.objectPosition}
         href="/events/"
         cta="Upcoming Events"
         specs={[
@@ -200,7 +242,7 @@ export default async function HomePage() {
       <PhotoMosaic
         kicker="Featured Firearms"
         title="The OKC floor, up close"
-        images={BUILD_GALLERY}
+        images={resolveGallery(photos)}
       />
 
       <section className="border-t border-hairline bg-charcoal">
@@ -211,11 +253,11 @@ export default async function HomePage() {
               <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)]">From the OKC floor</h2>
             </div>
             <Link href="/blog/" className="btn btn-ghost w-fit">
-              All 32 stories
+              All {posts.length} stories
             </Link>
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {posts.map((post) => (
+            {latestPosts.map((post) => (
               <Link key={post.slug} href={`/${post.slug}/`} className="group block border border-hairline">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image

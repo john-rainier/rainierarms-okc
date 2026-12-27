@@ -5,7 +5,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { NAV_LINKS, STORE_PHONE_DISPLAY, STORE_PHONE_TEL } from "@/lib/site-config";
 
-export function Header() {
+export function Header({
+  phoneDisplay = STORE_PHONE_DISPLAY,
+  phoneTel = STORE_PHONE_TEL,
+}: {
+  phoneDisplay?: string;
+  phoneTel?: string;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -32,8 +38,8 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <a className="btn btn-primary whitespace-nowrap" href={`tel:${STORE_PHONE_TEL}`}>
-            {STORE_PHONE_DISPLAY}
+          <a className="btn btn-primary whitespace-nowrap" href={`tel:${phoneTel}`}>
+            {phoneDisplay}
           </a>
         </nav>
         <button
@@ -54,8 +60,8 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
-            <a className="btn btn-primary" href={`tel:${STORE_PHONE_TEL}`}>
-              Call {STORE_PHONE_DISPLAY}
+            <a className="btn btn-primary" href={`tel:${phoneTel}`}>
+              Call {phoneDisplay}
             </a>
           </nav>
         </div>

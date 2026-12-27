@@ -3,8 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { PortableBody } from "@/components/PortableBody";
+import { getMergedPostBySlug, getMergedRelatedPosts, getSanityPostSlugs } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
-import { formatPostDate, getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/posts";
+import { formatPostDate, getAllPosts } from "@/lib/posts";
 import { blogPostingSchema, breadcrumbListSchema } from "@/lib/schema";
 
 type Props = {
@@ -18,13 +20,15 @@ const STORE_SERVICE_LINKS = [
   { href: "/showroom/", label: "Showroom floor and custom builds" },
 ] as const;
 
-export function generateStaticParams() {
-  return getAllPosts().map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  const sanitySlugs = await getSanityPostSlugs();
+  const slugs = new Set([...getAllPosts().map((post) => post.slug), ...sanitySlugs]);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getMergedPostBySlug(slug);
   if (!post) return {};
   return pageMetadata({
     title: post.title,
@@ -39,9 +43,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = await getMergedPostBySlug(slug);
   if (!post) notFound();
-  const related = getRelatedPosts(post.slug);
+  const related = await getMergedRelatedPosts(post.slug);
 
   return (
     <>
@@ -62,13 +66,17 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="relative z-10 flex min-h-[58svh] flex-col justify-end container-pad pb-12 pt-28">
             <p className="kicker">
               {formatPostDate(post.date)}
-              {post.categories[0] ? ` · ${post.categories[0].name}` : ""}
+              {post.author ? ` · ${post.author}` : post.categories[0] ? ` · ${post.categories[0].name}` : ""}
             </p>
             <h1 className="display mt-4 max-w-5xl text-[clamp(2.2rem,6vw,4.8rem)]">{post.title}</h1>
           </div>
         </header>
         <div className="container-pad grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_280px]">
-          <div className="prose-raokc" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+          {post.source === "sanity" && post.body ? (
+            <PortableBody value={post.body} />
+          ) : (
+            <div className="prose-raokc" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+          )}
           <aside className="h-fit border border-hairline p-5">
             <p className="kicker">More from OKC</p>
             <div className="mt-4 flex flex-col gap-4">

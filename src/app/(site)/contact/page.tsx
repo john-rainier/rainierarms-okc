@@ -3,17 +3,11 @@ import { PageHero } from "@/components/PageHero";
 import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
+import { getStoreContact } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import {
-  DIRECTIONS_URL,
-  STORE_ADDRESS,
-  STORE_EMAIL,
-  STORE_HOURS,
-  STORE_PHONE_DISPLAY,
-  STORE_PHONE_TEL,
-} from "@/lib/site-config";
+import { DIRECTIONS_URL, STORE_ADDRESS, STORE_EMAIL } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Contact Our Oklahoma City Gun Store",
@@ -22,7 +16,9 @@ export const metadata = pageMetadata({
   path: "/contact/",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const contact = await getStoreContact();
+
   return (
     <>
       <JsonLd
@@ -49,9 +45,9 @@ export default function ContactPage() {
         cta="Get Directions"
         specs={[
           { label: "Address", value: STORE_ADDRESS.full },
-          { label: "Phone", value: STORE_PHONE_DISPLAY },
+          { label: "Phone", value: contact.phoneDisplay },
           { label: "Email", value: STORE_EMAIL },
-          { label: "Hours", value: STORE_HOURS.display },
+          { label: "Hours", value: contact.hoursDisplay },
         ]}
       />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
@@ -62,8 +58,8 @@ export default function ContactPage() {
             the fastest way to get a clear answer.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a className="btn btn-primary" href={`tel:${STORE_PHONE_TEL}`}>
-              Call {STORE_PHONE_DISPLAY}
+            <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
+              Call {contact.phoneDisplay}
             </a>
             <a className="btn btn-ghost" href={`mailto:${STORE_EMAIL}`}>
               Email the store
@@ -76,9 +72,9 @@ export default function ContactPage() {
         <SpecTable
           rows={[
             { label: "Address", value: STORE_ADDRESS.full },
-            { label: "Phone", value: STORE_PHONE_DISPLAY },
+            { label: "Phone", value: contact.phoneDisplay },
             { label: "Email", value: STORE_EMAIL },
-            { label: "Hours", value: STORE_HOURS.display },
+            { label: "Hours", value: contact.hoursDisplay },
             { label: "Landmark", value: "SW OKC, near Will Rogers World Airport" },
           ]}
         />

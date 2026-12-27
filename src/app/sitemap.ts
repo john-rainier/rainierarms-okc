@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/posts";
+import { getMergedPosts } from "@/lib/cms";
 import { SITE_URL } from "@/lib/site-config";
 
 const pages = [
@@ -19,8 +19,9 @@ const pages = [
   "/apply/",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const posts = await getMergedPosts();
   return [
     ...pages.map((path) => ({
       url: `${SITE_URL}${path || "/"}`,
@@ -28,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: path === "" ? 1 : 0.8,
     })),
-    ...getAllPosts().map((post) => ({
+    ...posts.map((post) => ({
       url: `${SITE_URL}/${post.slug}/`,
       lastModified: new Date(post.modified),
       changeFrequency: "monthly" as const,

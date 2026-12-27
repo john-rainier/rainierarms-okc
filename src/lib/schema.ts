@@ -100,7 +100,9 @@ export function blogPostingSchema(post: BlogPost) {
     datePublished: post.date,
     dateModified: post.modified,
     description: post.excerpt,
-    image: `${SITE_URL}${post.featuredImage}`,
+    image: post.featuredImage.startsWith("http")
+      ? post.featuredImage
+      : `${SITE_URL}${post.featuredImage}`,
     author: {
       "@type": "Organization",
       name: SITE_NAME,

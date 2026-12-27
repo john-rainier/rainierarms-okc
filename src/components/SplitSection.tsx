@@ -7,6 +7,7 @@ type SplitSectionProps = {
   body: string;
   image: string;
   imageAlt: string;
+  imageObjectPosition?: string;
   specs: { label: string; value: string }[];
   reverse?: boolean;
   href?: string;
@@ -20,6 +21,7 @@ export function SplitSection({
   body,
   image,
   imageAlt,
+  imageObjectPosition,
   specs,
   reverse = false,
   href,
@@ -61,6 +63,7 @@ export function SplitSection({
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="object-cover"
+          style={imageObjectPosition ? { objectPosition: imageObjectPosition } : undefined}
         />
       </div>
     </section>
