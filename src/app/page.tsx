@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { GoogleReviews } from "@/components/GoogleReviews";
+import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
@@ -31,17 +32,8 @@ export default async function HomePage() {
   return (
     <>
       <section className="relative isolate min-h-[100svh] w-full overflow-hidden">
-        <Image
-          src={SHOWCASE.buildingFront.src}
-          alt={SHOWCASE.buildingFront.alt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[82%_center]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/88 to-graphite/15" />
-        <div className="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-graphite/30" />
-        <div className="relative z-10 flex min-h-[100svh] flex-col justify-end container-pad pb-16 pt-28">
+        <HeroSlideshow />
+        <div className="pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-end container-pad pb-36 pt-28 md:pb-16">
           <p className="kicker">About Us · 3208 Cooke Way · SW Oklahoma City</p>
           <h1 className="display mt-5 max-w-3xl text-[clamp(2.8rem,6.4vw,6.2rem)]">
             Built by enthusiasts, now at home in Oklahoma City
@@ -51,7 +43,7 @@ export default async function HomePage() {
             from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near
             Will Rogers World Airport. {ratingLabel}.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
             <a className="btn btn-primary" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
               Visit the Showroom
             </a>
