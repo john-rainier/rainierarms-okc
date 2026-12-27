@@ -210,6 +210,61 @@ img:not([data-nimg]) {
   padding-inline: clamp(1.1rem, 4vw, 3.5rem);
 }
 
+.footer-site {
+  --footer-muted: #c8ccd0;
+  background: #171a1d;
+  border-top: 2px solid var(--crimson);
+  color: var(--bone);
+}
+
+.footer-camo {
+  position: relative;
+  isolation: isolate;
+  background-color: #171a1d;
+  background-image: url("/images/rainier-camo-footer.png");
+  background-image: image-set(
+    url("/images/rainier-camo-footer.webp") type("image/webp"),
+    url("/images/rainier-camo-footer.png") type("image/png")
+  );
+  background-repeat: repeat;
+  background-position: top left;
+  background-size: 600px 600px;
+}
+
+.footer-camo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(23, 26, 29, 0.36) 0%,
+      rgba(23, 26, 29, 0.22) 42%,
+      rgba(23, 26, 29, 0.4) 100%
+    ),
+    radial-gradient(
+      130% 95% at 50% 38%,
+      rgba(23, 26, 29, 0.04) 0%,
+      rgba(23, 26, 29, 0.28) 100%
+    );
+}
+
+.footer-camo > * {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-site .kicker,
+.footer-site .text-steel,
+.footer-legal {
+  color: var(--footer-muted);
+}
+
+.footer-legal {
+  background: #171a1d;
+}
+
 .footer-social a {
   color: color-mix(in srgb, var(--bone) 78%, var(--steel));
 }
