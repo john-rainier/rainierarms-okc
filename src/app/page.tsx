@@ -151,8 +151,8 @@ export default async function HomePage() {
         kicker="06  /  Staccato & Custom 2011s"
         title="2011s with optics, lights, and engraving"
         body="Staccato and custom 2011 pistols are a reason people drive to this floor. Handle optic-ready guns, suppressed setups, and engraved showpieces before you pick the one that fits your hand."
-        image={SHOWCASE.staccatoSuppressed.src}
-        imageAlt={SHOWCASE.staccatoSuppressed.alt}
+        image={SHOWCASE.staccatoSilverOptics.src}
+        imageAlt={SHOWCASE.staccatoSilverOptics.alt}
         href="/staccato/"
         cta="See Staccato in OKC"
         specs={[
