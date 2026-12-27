@@ -1,21 +1,29 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { pageMetadata } from "@/lib/metadata";
 import { formatPostDate, getAllPosts } from "@/lib/posts";
+import { breadcrumbListSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Blog",
+export const metadata = pageMetadata({
+  title: "Oklahoma City Gun Store Journal",
   description:
     "Rainier Arms OKC journal: Staccato launches, suppressor updates, Cars & Calibers, AR builds, and Oklahoma City gun-store guides.",
-  alternates: { canonical: "/blog/" },
-};
+  path: "/blog/",
+});
 
 export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbListSchema([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog/" },
+        ])}
+      />
       <PageHero
         kicker="Journal"
         title="Notes from the OKC showroom"

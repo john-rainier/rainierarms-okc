@@ -7,10 +7,12 @@ import {
   STORE_ADDRESS,
   STORE_EMAIL,
   STORE_GEO,
+  STORE_METRO_CITIES,
   STORE_PHONE_TEL,
   STORE_RATING,
 } from "@/lib/site-config";
 import type { FaqItem } from "@/lib/faqs";
+import { absoluteUrl } from "@/lib/metadata";
 import type { BlogPost } from "@/lib/posts";
 
 export function localBusinessSchema(rating?: { value: number; count: number }) {
@@ -64,10 +66,10 @@ export function localBusinessSchema(rating?: { value: number; count: number }) {
       worstRating: 1,
     },
     sameAs: SOCIAL_LINKS.map((link) => link.href),
-    areaServed: {
+    areaServed: STORE_METRO_CITIES.map((name) => ({
       "@type": "City",
-      name: "Oklahoma City",
-    },
+      name,
+    })),
     potentialAction: {
       "@type": "ReserveAction",
       target: DIRECTIONS_URL,
@@ -114,5 +116,18 @@ export function blogPostingSchema(post: BlogPost) {
       },
     },
     mainEntityOfPage: `${SITE_URL}/${post.slug}/`,
+  };
+}
+
+export function breadcrumbListSchema(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
   };
 }

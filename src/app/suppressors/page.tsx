@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import { ServicePage } from "@/components/ServicePage";
-import { STORE_FAQS } from "@/lib/faqs";
+import { SUPPRESSOR_FAQS } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/metadata";
 import { SHOWCASE } from "@/lib/showcase";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Suppressors & NFA Dealer in Oklahoma City",
   description:
     "Buy suppressors in Oklahoma City at Rainier Arms OKC. NFA paperwork support, SilencerCo and other top cans, mounts, and in-store guidance at 3208 Cooke Way.",
-  alternates: { canonical: "/suppressors/" },
-};
+  path: "/suppressors/",
+});
 
 export default function SuppressorsPage() {
   return (
@@ -18,6 +18,8 @@ export default function SuppressorsPage() {
       body="Shop a working suppressor counter with SilencerCo and other proven cans, then get a clear walkthrough of current federal paperwork before you file."
       image={SHOWCASE.customArSuppressed.src}
       imageAlt={SHOWCASE.customArSuppressed.alt}
+      path="/suppressors/"
+      breadcrumbName="Suppressors"
       specs={[
         { label: "Service", value: "Suppressor and NFA dealer" },
         { label: "Brands", value: "SilencerCo and other premium cans" },
@@ -59,11 +61,7 @@ export default function SuppressorsPage() {
           ],
         },
       ]}
-      faqs={STORE_FAQS.filter((faq) =>
-        ["suppressor", "gunsmith", "hours", "located"].some((key) =>
-          `${faq.question} ${faq.answer}`.toLowerCase().includes(key),
-        ),
-      ).slice(0, 4)}
+      faqs={SUPPRESSOR_FAQS}
     />
   );
 }

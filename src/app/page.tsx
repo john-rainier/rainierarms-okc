@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { GoogleReviews } from "@/components/GoogleReviews";
@@ -7,6 +6,7 @@ import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
 import { getGoogleReviews } from "@/lib/google-reviews";
+import { pageMetadata } from "@/lib/metadata";
 import { formatPostDate, getAllPosts } from "@/lib/posts";
 import { BUILD_GALLERY, SHOWCASE } from "@/lib/showcase";
 import {
@@ -17,12 +17,13 @@ import {
   STORE_PHONE_TEL,
 } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "About Rainier Arms Oklahoma City",
+export const metadata = pageMetadata({
+  title: "Oklahoma City Gun Store & Gunsmith | Rainier Arms OKC",
   description:
-    "Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. Expanding from Washington into OKC in 2023, the two-story flagship showroom sits at 3208 Cooke Way near Will Rogers World Airport.",
-  alternates: { canonical: "/" },
-};
+    "Rainier Arms Oklahoma City is the flagship gun store and gunsmith at 3208 Cooke Way. Retail showroom, custom AR builds, FFL transfers, suppressors, and on-site gunsmithing. Serving Edmond, Norman, Moore, and the OKC metro.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default async function HomePage() {
   const posts = getAllPosts().slice(0, 3);
@@ -34,9 +35,9 @@ export default async function HomePage() {
       <section className="relative isolate min-h-[calc(100svh-73px)] w-full overflow-hidden">
         <HeroSlideshow />
         <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-28 pt-28 md:pb-16">
-          <p className="kicker">About Us · 3208 Cooke Way · SW Oklahoma City</p>
+          <p className="kicker">Oklahoma City Retail Showroom & Gunsmith</p>
           <h1 className="display mt-5 max-w-3xl text-[clamp(2.8rem,6.4vw,6.2rem)]">
-            Built by enthusiasts, now at home in Oklahoma City
+            Oklahoma City Gun Store, Gunsmithing & FFL Transfers
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-bone/85">
             Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded
@@ -81,7 +82,7 @@ export default async function HomePage() {
         tone="charcoal"
         kicker="02  /  Oklahoma City, 2023"
         title="From Washington to a two-story OKC flagship"
-        body="In 2023 Rainier Arms opened its Oklahoma City showroom at 3208 Cooke Way, southwest of downtown and near Will Rogers World Airport. The two-story floor was built so you can walk in, handle the rifles and pistols, and talk through the next setup without rushing the counter."
+        body="In 2023 Rainier Arms opened its Oklahoma City showroom at 3208 Cooke Way, southwest of downtown and near Will Rogers World Airport. The two-story floor was built so you can walk in, handle the rifles and pistols, and talk through the next setup without rushing the counter. Customers from Edmond, Norman, Moore, Yukon, Mustang, Midwest City, Del City, and Bethany use this floor for retail, gunsmithing, and FFL transfers."
         image={SHOWCASE.showroomCounter.src}
         imageAlt={SHOWCASE.showroomCounter.alt}
         href="/contact/"

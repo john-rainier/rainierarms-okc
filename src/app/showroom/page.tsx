@@ -1,24 +1,37 @@
-import type { Metadata } from "next";
+import { FaqList } from "@/components/FaqList";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
+import { SHOWROOM_FAQS } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
 import { BUILD_GALLERY, SHOWCASE } from "@/lib/showcase";
 import { STORE_PHONE_DISPLAY } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "OKC Showroom, Custom Builds & Featured Firearms",
   description:
     "Tour the Rainier Arms Oklahoma City showroom at 3208 Cooke Way. Custom AR builds, suppressed rifles, Staccato and custom 2011s, and a packed optics counter.",
-  alternates: { canonical: "/showroom/" },
-};
+  path: "/showroom/",
+});
 
 export default function ShowroomPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          faqSchema(SHOWROOM_FAQS),
+          breadcrumbListSchema([
+            { name: "Home", path: "/" },
+            { name: "Showroom", path: "/showroom/" },
+          ]),
+        ]}
+      />
       <PageHero
         kicker="Flagship Showroom · Oklahoma City"
-        title="Custom builds and featured firearms"
+        title="Oklahoma City Gun Store Showroom & Custom Builds"
         body="Walk the OKC floor for custom ARs, suppressed rifles, Staccato and engraved 2011s, and a glass counter packed with optics."
         image={SHOWCASE.showroomCounter.src}
         imageAlt={SHOWCASE.showroomCounter.alt}
@@ -120,6 +133,12 @@ export default function ShowroomPage() {
         title="Custom builds and product photos"
         images={BUILD_GALLERY}
       />
+
+      <section className="container-pad pb-20 pt-16">
+        <p className="kicker">FAQ</p>
+        <h2 className="display mt-3 mb-8 text-[clamp(2rem,4vw,3.2rem)]">Questions we hear in store</h2>
+        <FaqList items={SHOWROOM_FAQS} />
+      </section>
     </>
   );
 }

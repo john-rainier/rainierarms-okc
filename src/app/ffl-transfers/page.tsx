@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
-import { STORE_FAQS } from "@/lib/faqs";
-import { faqSchema } from "@/lib/schema";
+import { FFL_TRANSFER_FAQS } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
 import {
   STORE_HOURS,
@@ -15,26 +15,28 @@ import {
   TRANSFER_FEES,
 } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "FFL Transfers in Oklahoma City",
   description:
     "Transfer a firearm to Rainier Arms OKC at 3208 Cooke Way. Non-NFA transfers are $35. NFA / Class 3 transfers are $75. Call (405) 764-0750 before you ship. Mon–Sat 10–6 CT.",
-  alternates: { canonical: "/ffl-transfers/" },
-};
-
-const faqs = STORE_FAQS.filter((faq) =>
-  ["transfer", "fee", "$35", "$75", "hours", "located", "showroom"].some((key) =>
-    `${faq.question} ${faq.answer}`.toLowerCase().includes(key.toLowerCase()),
-  ),
-).slice(0, 5);
+  path: "/ffl-transfers/",
+});
 
 export default function FflTransfersPage() {
   return (
     <>
-      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd
+        data={[
+          faqSchema(FFL_TRANSFER_FAQS),
+          breadcrumbListSchema([
+            { name: "Home", path: "/" },
+            { name: "FFL Transfers", path: "/ffl-transfers/" },
+          ]),
+        ]}
+      />
       <PageHero
         kicker="FFL Transfers · Oklahoma City"
-        title="Ship it to Rainier Arms OKC"
+        title="Oklahoma City FFL Transfers ($35 Firearm / $75 NFA)"
         body="Bought a firearm online or from another dealer? Have it sent to our Oklahoma City FFL. Non-NFA firearm transfers are $35. NFA / Class 3 transfers are $75. Call ahead so we can confirm the firearm, the sending party, and what you need to bring."
         image={SHOWCASE.showroomCounter.src}
         imageAlt={SHOWCASE.showroomCounter.alt}
@@ -151,7 +153,7 @@ export default function FflTransfersPage() {
       <section className="container-pad pb-20">
         <p className="kicker">FAQ</p>
         <h2 className="display mt-3 mb-8 text-[clamp(2rem,4vw,3.2rem)]">Questions we hear in store</h2>
-        <FaqList items={faqs} />
+        <FaqList items={FFL_TRANSFER_FAQS} />
       </section>
     </>
   );
