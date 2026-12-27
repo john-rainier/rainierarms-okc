@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BlogCard } from "@/components/BlogCard";
 import { EventsBoard } from "@/components/EventsBoard";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
@@ -19,7 +19,6 @@ import {
 } from "@/lib/cms";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
-import { formatPostDate } from "@/lib/posts";
 import { SHOWCASE } from "@/lib/showcase";
 import { DIRECTIONS_URL, formatStoreRatingLabel } from "@/lib/site-config";
 
@@ -54,7 +53,7 @@ export default async function HomePage() {
     return {
       ...slide,
       src: photo.src,
-      alt: photo.alt,
+      alt: photo.alt && photo.alt !== "Rainier Arms OKC" ? photo.alt : slide.alt,
       label: photo.caption || slide.label,
       objectPosition: photo.objectPosition,
     };
@@ -72,24 +71,25 @@ export default async function HomePage() {
     <>
       <section className="relative isolate min-h-[calc(100svh-73px)] w-full overflow-hidden">
         <HeroSlideshow slides={heroSlides} />
-        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-24 pt-16 sm:pb-28 sm:pt-28 md:pb-16">
-          <p className="kicker">{hero.eyebrow}</p>
-          <h1 className="display mt-3 max-w-3xl text-[1.85rem] sm:mt-5 sm:text-[clamp(2.8rem,6.4vw,6.2rem)]">
+        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-[7.25rem] pt-16 sm:pb-28 sm:pt-28 md:pb-16">
+          <span className="hero-accent" aria-hidden="true" />
+          <p className="kicker mt-4">{hero.eyebrow}</p>
+          <h1 className="display mt-3 max-w-3xl text-[clamp(2.35rem,10.6vw,2.7rem)] leading-[0.88] sm:mt-5 sm:text-[clamp(2.8rem,6.4vw,6.2rem)]">
             {hero.headline}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-6 text-bone/85 sm:mt-6 sm:text-lg sm:leading-8">
-            {hero.subheadline} {ratingLabel}.
+          <p className="mt-4 max-w-xl text-[0.98rem] leading-6 text-bone/90 sm:mt-6 sm:text-lg sm:leading-8">
+            {hero.subheadline}
           </p>
-          <div className="pointer-events-auto mt-5 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
+          <p className="mt-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-bone/80">
+            {ratingLabel}
+          </p>
+          <div className="pointer-events-auto mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
             <a className="btn btn-primary w-full sm:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
               Visit the Showroom
             </a>
             <a className="btn btn-ghost w-full sm:w-auto" href={`tel:${contact.phoneTel}`}>
               Call {contact.phoneDisplay}
             </a>
-            <Link className="btn btn-ghost w-full sm:w-auto" href="/brands/">
-              Top Brands
-            </Link>
           </div>
           <p className="mt-4 font-mono text-sm text-steel sm:mt-6">{contact.hoursDisplay}</p>
         </div>
@@ -252,7 +252,7 @@ export default async function HomePage() {
       />
 
       <section className="border-t border-hairline bg-charcoal">
-        <div className="container-pad py-16">
+        <div className="container-pad py-12 md:py-16">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="kicker">Journal</p>
@@ -262,26 +262,19 @@ export default async function HomePage() {
               All {posts.length} stories
             </Link>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {latestPosts.map((post) => (
-              <Link key={post.slug} href={`/${post.slug}/`} className="group block border border-hairline">
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image
-                    src={post.featuredImage}
-                    alt={post.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-5">
-                  <p className="kicker">{formatPostDate(post.date)}</p>
-                  <h3 className="mt-3 font-display text-2xl leading-tight">{post.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-bone/70">{post.excerpt}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
+        </div>
+        <div className="grid md:container-pad md:grid-cols-3 md:gap-6 md:pb-16">
+          {latestPosts.map((post) => (
+            <BlogCard
+              key={post.slug}
+              href={`/${post.slug}/`}
+              title={post.title}
+              excerpt={post.excerpt}
+              date={post.date}
+              image={post.featuredImage}
+              heading="h3"
+            />
+          ))}
         </div>
       </section>
 

@@ -116,7 +116,7 @@ export const okcStoreSettings = defineType({
       description:
         "Shown at the very top of the homepage over the hero background, in the paragraph under the main headline.",
       placeholder:
-        "Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near Will Rogers World Airport.",
+        "Two-story flagship showroom near Will Rogers World Airport. Built by and for firearm enthusiasts.",
       initialValue: LIVE_STORE_SETTINGS.heroSubheadlineOverride,
     }),
     defineField({

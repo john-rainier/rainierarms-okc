@@ -8,7 +8,7 @@ export async function GoogleReviews() {
 
   return (
     <section className="border-t border-hairline bg-graphite">
-      <div className="container-pad py-16">
+      <div className="container-pad py-12 md:py-16">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div>
             <p className="kicker">Google Reviews</p>

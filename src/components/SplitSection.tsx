@@ -36,27 +36,33 @@ export function SplitSection({
         : "bg-graphite text-bone";
 
   return (
-    <section className="grid min-h-[70vh] lg:grid-cols-2">
+    <section className="grid lg:min-h-[70vh] lg:grid-cols-2">
       <div
-        className={`flex min-w-0 flex-col justify-center px-[clamp(1.1rem,4vw,4.5rem)] py-16 ${panel} ${
+        className={`flex min-w-0 flex-col justify-center px-[clamp(1.1rem,4vw,4.5rem)] py-10 lg:py-16 ${panel} ${
           reverse ? "lg:order-2" : ""
         }`}
       >
         <p className={`kicker ${tone === "bone" ? "text-charcoal/70" : ""}`}>{kicker}</p>
-        <h2 className="display mt-4 text-[clamp(2.2rem,5vw,4.4rem)]">{title}</h2>
-        <p className={`mt-5 max-w-xl text-base leading-7 ${tone === "bone" ? "text-charcoal" : "text-bone/80"}`}>
+        <h2 className="display mt-3 text-[clamp(1.85rem,8vw,4.4rem)] lg:mt-4 lg:text-[clamp(2.2rem,5vw,4.4rem)]">
+          {title}
+        </h2>
+        <p className={`mt-4 max-w-xl text-base leading-7 lg:mt-5 ${tone === "bone" ? "text-charcoal" : "text-bone/80"}`}>
           {body}
         </p>
-        <div className="mt-8">
+        <div className="mt-6 lg:mt-8">
           <SpecTable rows={specs} />
         </div>
         {href && cta ? (
-          <a className={`btn mt-8 w-fit ${tone === "bone" ? "btn-primary" : "btn-primary"}`} href={href}>
+          <a className="btn btn-primary mt-6 w-fit lg:mt-8" href={href}>
             {cta}
           </a>
         ) : null}
       </div>
-      <div className={`relative min-h-[52vw] lg:min-h-full ${reverse ? "lg:order-1" : ""}`}>
+      <div
+        className={`relative h-[360px] w-full overflow-hidden lg:h-auto lg:min-h-full ${
+          reverse ? "lg:order-1" : ""
+        }`}
+      >
         <Image
           src={image}
           alt={imageAlt}

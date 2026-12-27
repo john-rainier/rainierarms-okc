@@ -6,14 +6,14 @@ export async function VisitBar() {
 
   return (
     <div className="border-y border-hairline bg-charcoal">
-      <div className="container-pad grid gap-4 py-4 md:grid-cols-4">
+      <div className="container-pad grid grid-cols-2 gap-3 py-3 md:grid-cols-4 md:gap-4 md:py-4">
         <div>
           <p className="kicker">Address</p>
           <p className="mt-1 text-sm">{STORE_ADDRESS.full}</p>
         </div>
         <div>
           <p className="kicker">Phone</p>
-          <a className="mt-1 block text-sm hover:text-white" href={`tel:${contact.phoneTel}`}>
+          <a className="tap-link mt-1 text-sm hover:text-white" href={`tel:${contact.phoneTel}`}>
             {contact.phoneDisplay}
           </a>
         </div>
@@ -28,7 +28,7 @@ export async function VisitBar() {
             </>
           )}
         </div>
-        <div className="flex items-end">
+        <div className="col-span-2 flex items-end md:col-span-1">
           <a className="btn btn-primary w-full md:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
             Get Directions
           </a>

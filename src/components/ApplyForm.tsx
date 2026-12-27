@@ -83,10 +83,13 @@ export function ApplyForm() {
       </div>
       <fieldset>
         <legend className="kicker">Availability</legend>
-        <div className="mt-3 flex flex-wrap gap-4 text-sm">
+        <div className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
           {["Full-Time", "Part-Time", "Either"].map((option) => (
-            <label key={option} className="flex items-center gap-2">
-              <input required type="radio" name="availability" value={option} />
+            <label
+              key={option}
+              className="flex min-h-11 w-full cursor-pointer items-center gap-3 border border-hairline px-3"
+            >
+              <input required type="radio" name="availability" value={option} className="h-4 w-4" />
               {option}
             </label>
           ))}

@@ -63,10 +63,18 @@ export default async function BlogPostPage({ params }: Props) {
       />
       <article>
         <header className="relative isolate min-h-[58svh] overflow-hidden">
-          <Image src={post.featuredImage} alt={post.title} fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/70 to-graphite/20" />
+          <Image
+            src={post.featuredImage}
+            alt={post.title}
+            fill
+            preload
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/80 to-graphite/45" />
           <div className="relative z-10 flex min-h-[58svh] flex-col justify-end container-pad pb-12 pt-28">
-            <p className="kicker">
+            <p className="kicker kicker-hero">
               {formatPostDate(post.date)}
               {post.author ? ` · ${post.author}` : post.categories[0] ? ` · ${post.categories[0].name}` : ""}
             </p>
@@ -83,7 +91,11 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="kicker">More from OKC</p>
             <div className="mt-4 flex flex-col gap-4">
               {related.map((item) => (
-                <Link key={item.slug} href={`/${item.slug}/`} className="text-sm leading-6 hover:text-white">
+                <Link
+                  key={item.slug}
+                  href={`/${item.slug}/`}
+                  className="flex min-h-11 items-center text-sm leading-6 hover:text-white"
+                >
                   {item.title}
                 </Link>
               ))}
@@ -102,7 +114,11 @@ export default async function BlogPostPage({ params }: Props) {
               </h2>
               <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
                 Rainier Arms OKC at 3208 Cooke Way handles gunsmithing, FFL transfers, suppressors, and
-                the retail floor. Call (405) 764-0750 or stop in Monday–Saturday, 10:00 AM–6:00 PM CT.
+                the retail floor. Call{" "}
+                <a className="tap-link underline underline-offset-4" href="tel:+14057640750">
+                  (405) 764-0750
+                </a>{" "}
+                or stop in Monday–Saturday, 10:00 AM–6:00 PM CT.
               </p>
             </div>
             <div className="flex flex-col justify-center gap-4">

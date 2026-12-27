@@ -51,8 +51,11 @@ export default async function FflTransfersPage() {
             <p className="mt-5 max-w-2xl text-base leading-8 text-bone/80">
               Rainier Arms OKC posts the transfer fee up front. A standard non-NFA firearm transfer is{" "}
               {TRANSFER_FEES.nonNfa}. An NFA / Class 3 transfer for suppressors, SBRs, and similar
-              items is {TRANSFER_FEES.nfa}. Call {contact.phoneDisplay} before the firearm leaves the
-              seller so we can confirm it is a transfer we can accept.
+              items is {TRANSFER_FEES.nfa}. Call{" "}
+              <a className="tap-link underline underline-offset-4" href={`tel:${contact.phoneTel}`}>
+                {contact.phoneDisplay}
+              </a>{" "}
+              before the firearm leaves the seller so we can confirm it is a transfer we can accept.
             </p>
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
               <div className="border-t border-hairline pt-6">

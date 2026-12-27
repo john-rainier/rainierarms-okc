@@ -12,7 +12,7 @@ export const DEFAULT_HERO_COPY = {
   eyebrow: "Oklahoma City Retail Showroom & Gunsmith",
   headline: "Oklahoma City Gun Store, Gunsmithing & FFL Transfers",
   subheadline:
-    "Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near Will Rogers World Airport.",
+    "Two-story flagship showroom near Will Rogers World Airport. Built by and for firearm enthusiasts.",
 } as const;
 
 export const LIVE_STORE_SETTINGS = {

@@ -1,10 +1,8 @@
-import Image from "next/image";
-import Link from "next/link";
+import { BlogCard } from "@/components/BlogCard";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { getMergedPosts } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
-import { formatPostDate } from "@/lib/posts";
 import { breadcrumbListSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
@@ -32,25 +30,17 @@ export default async function BlogPage() {
         image="/images/okc-staccato-sico-booths.jpg"
         imageAlt="Staccato, SilencerCo, and Trijicon booths inside Rainier Arms OKC"
       />
-      <section className="container-pad py-16">
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <section className="py-10 md:py-16">
+        <div className="grid md:container-pad md:grid-cols-2 md:gap-6 xl:grid-cols-3">
           {posts.map((post) => (
-            <Link key={post.slug} href={`/${post.slug}/`} className="group border border-hairline">
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={post.featuredImage}
-                  alt={post.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="p-5">
-                <p className="kicker">{formatPostDate(post.date)}</p>
-                <h2 className="mt-3 font-display text-2xl leading-tight">{post.title}</h2>
-                <p className="mt-3 text-sm leading-6 text-bone/70">{post.excerpt}</p>
-              </div>
-            </Link>
+            <BlogCard
+              key={post.slug}
+              href={`/${post.slug}/`}
+              title={post.title}
+              excerpt={post.excerpt}
+              date={post.date}
+              image={post.featuredImage}
+            />
           ))}
         </div>
       </section>
