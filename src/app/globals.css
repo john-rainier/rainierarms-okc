@@ -195,7 +195,7 @@ img:not([data-nimg]) {
 }
 
 .footer-social a {
-  color: var(--steel);
+  color: color-mix(in srgb, var(--bone) 78%, var(--steel));
 }
 
 .footer-social a:hover,
