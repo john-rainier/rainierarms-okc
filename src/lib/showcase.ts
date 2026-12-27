@@ -51,6 +51,10 @@ export const SHOWCASE = {
     src: "/images/showcase/okc-staccato-suppressed-1.jpg",
     alt: "Staccato 2011 P with red dot, light, and suppressor on a wood bench",
   },
+  staccatoSilverOptics: {
+    src: "/images/showcase/okc-2011-silver-optics.jpg",
+    alt: "Silver-slide, black-frame 2011 pistol with a red dot optic and weapon light at Rainier Arms OKC",
+  },
   engraved2011: {
     src: "/images/showcase/okc-engraved-2011-pistol-1.jpg",
     alt: "Engraved blue 2011 pistol with a Trijicon SRO red dot",
