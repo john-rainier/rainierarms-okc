@@ -46,9 +46,6 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
-            <Link href="/contact/" className="font-display text-2xl" onClick={() => setOpen(false)}>
-              Contact
-            </Link>
             <a className="btn btn-primary" href={`tel:${STORE_PHONE_TEL}`}>
               Call {STORE_PHONE_DISPLAY}
             </a>

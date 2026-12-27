@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
       { source: "/elements/pages/faq/", destination: "/faq/", permanent: true },
       { source: "/elements/pages/our-stores", destination: "/our-stores/", permanent: true },
       { source: "/elements/pages/our-stores/", destination: "/our-stores/", permanent: true },
+      { source: "/custom-builds", destination: "/gunsmithing/", permanent: true },
+      { source: "/custom-builds/", destination: "/gunsmithing/", permanent: true },
       { source: "/about-us", destination: "/about/", permanent: true },
       { source: "/contact-us", destination: "/contact/", permanent: true },
       { source: "/blog/:slug", destination: "/:slug/", permanent: true },

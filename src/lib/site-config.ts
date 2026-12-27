@@ -56,24 +56,38 @@ export const SOCIAL_LINKS = [
   { label: "Yelp", href: "https://www.yelp.com/biz/rainier-arms-okc-oklahoma-city" },
 ] as const;
 
+export const TRANSFER_FEES = {
+  nonNfa: "$35",
+  nfa: "$75",
+  nonNfaLabel: "Non-NFA Firearm Transfer",
+  nfaLabel: "NFA / Class 3 Transfer (Suppressors, SBRs, etc.)",
+} as const;
+
 export const NAV_LINKS = [
   { href: "/showroom/", label: "Showroom" },
+  { href: "/brands/", label: "Top Brands" },
+  { href: "/gunsmithing/", label: "Gunsmithing" },
+  { href: "/ffl-transfers/", label: "FFL Transfers" },
+  { href: "/events/", label: "Events" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/apply/", label: "Apply" },
+  { href: "/contact/", label: "Contact" },
+] as const;
+
+export const FOOTER_LINKS = [
+  { href: "/showroom/", label: "Showroom" },
+  { href: "/brands/", label: "Top Brands" },
   { href: "/staccato/", label: "Staccato" },
   { href: "/suppressors/", label: "Suppressors" },
   { href: "/gunsmithing/", label: "Gunsmithing" },
   { href: "/ffl-transfers/", label: "FFL Transfers" },
   { href: "/events/", label: "Events" },
   { href: "/blog/", label: "Blog" },
-  { href: "/apply/", label: "Apply" },
-] as const;
-
-export const FOOTER_LINKS = [
   { href: "/about/", label: "About" },
   { href: "/our-stores/", label: "Our Stores" },
   { href: "/faq/", label: "FAQ" },
   { href: "/contact/", label: "Contact" },
   { href: "/apply/", label: "Apply" },
-  { href: "/blog/", label: "Blog" },
 ] as const;
 
 export const OTHER_STORES = [

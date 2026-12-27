@@ -32,7 +32,12 @@ export const STORE_FAQS: FaqItem[] = [
   {
     question: "Do you handle FFL transfers?",
     answer:
-      "Yes. We accept inbound FFL transfers at the OKC showroom. Call ahead with the make, model, and sending dealer so we can confirm requirements before your firearm arrives.",
+      "Yes. We accept inbound FFL transfers at the OKC showroom. A non-NFA firearm transfer is $35. An NFA / Class 3 transfer for suppressors, SBRs, and similar items is $75. Call ahead with the make, model, and sending dealer so we can confirm requirements before your firearm arrives.",
+  },
+  {
+    question: "How much does an FFL transfer cost at Rainier Arms OKC?",
+    answer:
+      "Non-NFA firearm transfers are $35. NFA / Class 3 transfers, including suppressors and SBRs, are $75. Call (405) 764-0750 before you ship so we can confirm the firearm and paperwork.",
   },
   {
     question: "What are your store hours?",

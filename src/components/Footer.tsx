@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   DIRECTIONS_URL,
+  FOOTER_LINKS,
   SITE_NAME,
   SOCIAL_LINKS,
   STORE_ADDRESS,
@@ -10,21 +11,6 @@ import {
   STORE_PHONE_TEL,
   STORE_RATING,
 } from "@/lib/site-config";
-
-const links = [
-  { href: "/showroom/", label: "Showroom" },
-  { href: "/staccato/", label: "Staccato" },
-  { href: "/suppressors/", label: "Suppressors" },
-  { href: "/gunsmithing/", label: "Gunsmithing" },
-  { href: "/ffl-transfers/", label: "FFL Transfers" },
-  { href: "/events/", label: "Events" },
-  { href: "/blog/", label: "Blog" },
-  { href: "/about/", label: "About" },
-  { href: "/our-stores/", label: "Our Stores" },
-  { href: "/faq/", label: "FAQ" },
-  { href: "/contact/", label: "Contact" },
-  { href: "/apply/", label: "Apply" },
-];
 
 export function Footer() {
   return (
@@ -57,7 +43,7 @@ export function Footer() {
         <div>
           <p className="kicker">Explore</p>
           <div className="mt-3 flex flex-col gap-2 text-sm">
-            {links.map((link) => (
+            {FOOTER_LINKS.map((link) => (
               <Link key={link.href} href={link.href}>
                 {link.label}
               </Link>

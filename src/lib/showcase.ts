@@ -63,6 +63,22 @@ export const SHOWCASE = {
     src: "/images/showcase/okc-showroom-counter-1.jpg",
     alt: "OKC showroom glass counter packed with optics and accessories",
   },
+  mezzanine: {
+    src: "/images/okc-mezzanine.jpg",
+    alt: "Two-story Rainier Arms OKC interior looking down from the mezzanine onto the showroom floor",
+  },
+  staccatoLineup: {
+    src: "/images/okc-staccato-lineup.jpg",
+    alt: "Staccato 2011 pistols lined up on a demo table inside Rainier Arms OKC",
+  },
+  suppressors: {
+    src: "/images/okc-suppressors.jpg",
+    alt: "Suppressors and a suppressed rifle displayed on the Rainier Arms OKC counter",
+  },
+  showroomRifleCrowd: {
+    src: "/images/okc-showroom-rifle-crowd.jpg",
+    alt: "Customers gathered around a scoped rifle on the packed Rainier Arms OKC showroom floor",
+  },
 } as const;
 
 export type ShowcaseImage = {
