@@ -27,6 +27,7 @@ type PageMetadataInput = {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  keywords?: string;
 };
 
 export function pageMetadata({
@@ -38,6 +39,7 @@ export function pageMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
+  keywords,
 }: PageMetadataInput): Metadata {
   const canonical = canonicalPath(path);
   const url = absoluteUrl(path);
@@ -47,6 +49,7 @@ export function pageMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
+    ...(keywords ? { keywords } : {}),
     alternates: { canonical },
     openGraph: {
       type,

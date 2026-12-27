@@ -4,8 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { PortableBody } from "@/components/PortableBody";
-import { getMergedPostBySlug, getMergedRelatedPosts, getSanityPostSlugs } from "@/lib/cms";
-import { pageMetadata } from "@/lib/metadata";
+import { getMergedPostBySlug, getMergedRelatedPosts, getSanityPostSlugs, metadataWithSeo } from "@/lib/cms";
 import { formatPostDate, getAllPosts } from "@/lib/posts";
 import { blogPostingSchema, breadcrumbListSchema } from "@/lib/schema";
 
@@ -30,15 +29,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getMergedPostBySlug(slug);
   if (!post) return {};
-  return pageMetadata({
-    title: post.title,
-    description: post.excerpt,
-    path: `/${post.slug}/`,
-    image: post.featuredImage,
-    type: "article",
-    publishedTime: post.date,
-    modifiedTime: post.modified,
-  });
+  return metadataWithSeo(
+    {
+      title: post.title,
+      description: post.excerpt,
+      path: `/${post.slug}/`,
+      image: post.featuredImage,
+      type: "article",
+      publishedTime: post.date,
+      modifiedTime: post.modified,
+    },
+    post.seo,
+  );
 }
 
 export default async function BlogPostPage({ params }: Props) {

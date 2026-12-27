@@ -22,7 +22,7 @@ Copy `.env.example` and set `RESEND_API_KEY`. Applications post to `/api/apply/`
 
 ## Sanity Studio
 
-Editors manage store updates, photos, events, and news at `/studio/`. The Studio uses Sanity project `ap78131q` and dataset `production` unless `NEXT_PUBLIC_SANITY_PROJECT_ID` or `NEXT_PUBLIC_SANITY_DATASET` is set.
+Editors manage store updates, photos, events, and news at `/studio/`. The Studio uses Sanity project `ap78l3lq` and dataset `production` unless `NEXT_PUBLIC_SANITY_PROJECT_ID` or `NEXT_PUBLIC_SANITY_DATASET` is set.
 
 Drafts stay private until someone clicks **Publish**. If Sanity has no published override yet, the website keeps the current static copy, photos, hours, and phone number.
 
@@ -33,7 +33,7 @@ Before the team can sign in on a deployed site, add these CORS origins in the Sa
 - `https://rainierarmsokc.com`
 - `https://www.rainierarmsokc.com`
 
-Invite John, Jonah, Jordan, Ari, Terry, and Daniel as project members. If the `production` dataset is missing, create it in the Sanity project first. Until that Sanity project is reachable, `/studio/` still loads and the public site keeps its current static content.
+Invite John, Jonah, Jordan, Ari, Terry, and Daniel as project members. Optional SEO fields on Store Settings, Events, and News posts override page titles, descriptions, and share images only after Publish. Empty SEO fields keep the current static metadata.
 
 ## Google reviews
 

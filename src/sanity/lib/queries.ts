@@ -10,7 +10,8 @@ export const STORE_SETTINGS_QUERY = defineQuery(`
     phoneOverride,
     heroEyebrowOverride,
     heroHeadlineOverride,
-    heroSubheadlineOverride
+    heroSubheadlineOverride,
+    seo
   }
 `);
 
@@ -37,7 +38,8 @@ export const EVENTS_QUERY = defineQuery(`
       ctaLabel,
       ctaUrl,
       featured,
-      coverImage
+      coverImage,
+      seo
     }
 `);
 
@@ -51,7 +53,8 @@ export const POSTS_QUERY = defineQuery(`
       publishedAt,
       excerpt,
       coverImage,
-      body
+      body,
+      seo
     }
 `);
 

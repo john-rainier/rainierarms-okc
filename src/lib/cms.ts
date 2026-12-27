@@ -8,6 +8,7 @@ import {
   STORE_PHONE_DISPLAY,
   STORE_PHONE_TEL,
 } from "@/lib/site-config";
+import { pageMetadata } from "@/lib/metadata";
 import { getAllPosts, type BlogPost } from "@/lib/posts";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { hotspotObjectPosition, urlForImage, type SanityImage } from "@/sanity/lib/image";
@@ -29,6 +30,14 @@ export type StoreSettings = {
   heroEyebrowOverride?: string;
   heroHeadlineOverride?: string;
   heroSubheadlineOverride?: string;
+  seo?: SeoFields | null;
+};
+
+export type SeoFields = {
+  title?: string;
+  description?: string;
+  focusKeyword?: string;
+  ogImage?: SanityImage | null;
 };
 
 export type StoreContact = {
@@ -57,11 +66,13 @@ export type OkcEvent = {
   ctaUrl?: string;
   featured: boolean;
   image?: FeaturedPhoto;
+  seo?: SeoFields | null;
 };
 
 export type CmsBlogPost = BlogPost & {
   author?: string;
   body?: PortableTextBlock[];
+  seo?: SeoFields | null;
   source: "static" | "sanity";
 };
 
@@ -82,6 +93,7 @@ type EventDoc = {
   ctaUrl?: string;
   featured?: boolean;
   coverImage?: SanityImage & { alt?: string };
+  seo?: SeoFields | null;
 };
 
 type NewsDoc = {
@@ -93,6 +105,7 @@ type NewsDoc = {
   excerpt?: string;
   coverImage?: SanityImage & { alt?: string };
   body?: PortableTextBlock[];
+  seo?: SeoFields | null;
 };
 
 const DEFAULT_HERO = {
@@ -225,6 +238,7 @@ export async function getActiveEvents(): Promise<OkcEvent[]> {
         ctaLabel: filled(doc.ctaLabel),
         ctaUrl: filled(doc.ctaUrl),
         featured: Boolean(doc.featured),
+        seo: doc.seo,
         image: imageSrc
           ? {
               src: imageSrc,
@@ -255,6 +269,7 @@ function toCmsPost(doc: NewsDoc): CmsBlogPost | null {
     tags: [],
     author: filled(doc.author),
     body: doc.body,
+    seo: doc.seo,
     source: "sanity",
   };
 }
@@ -301,6 +316,25 @@ export async function getMergedRelatedPosts(slug: string, limit = 3): Promise<Cm
 export async function getSanityPostSlugs(): Promise<string[]> {
   const docs = (await sanityFetch<{ slug?: string }[]>(POST_SLUGS_QUERY)) ?? [];
   return docs.map((doc) => filled(doc.slug)).filter((slug): slug is string => Boolean(slug));
+}
+
+export function metadataWithSeo(
+  base: Parameters<typeof pageMetadata>[0],
+  seo?: SeoFields | null,
+) {
+  const title = filled(seo?.title);
+  const description = filled(seo?.description);
+  const image = urlForImage(seo?.ogImage) ?? undefined;
+  const keywords = filled(seo?.focusKeyword);
+
+  return pageMetadata({
+    ...base,
+    title: title ?? base.title,
+    description: description ?? base.description,
+    image: image ?? base.image,
+    absoluteTitle: title ? true : base.absoluteTitle,
+    keywords,
+  });
 }
 
 export { DEFAULT_HERO_SLIDES };

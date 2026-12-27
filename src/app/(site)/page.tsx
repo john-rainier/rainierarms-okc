@@ -12,23 +12,29 @@ import {
   getHeroCopy,
   getMergedPosts,
   getStoreContact,
+  getStoreSettings,
+  metadataWithSeo,
   resolveGallery,
   resolvePhoto,
 } from "@/lib/cms";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
-import { pageMetadata } from "@/lib/metadata";
 import { formatPostDate } from "@/lib/posts";
 import { SHOWCASE } from "@/lib/showcase";
 import { DIRECTIONS_URL, formatStoreRatingLabel } from "@/lib/site-config";
 
-export const metadata = pageMetadata({
+const HOME_METADATA = {
   title: "Oklahoma City Gun Store & Gunsmith | Rainier Arms OKC",
   description:
     "Rainier Arms Oklahoma City is the flagship gun store and gunsmith at 3208 Cooke Way. Retail showroom, custom AR builds, FFL transfers, suppressors, and on-site gunsmithing. Serving Edmond, Norman, Moore, and the OKC metro.",
   path: "/",
   absoluteTitle: true,
-});
+} as const;
+
+export async function generateMetadata() {
+  const settings = await getStoreSettings();
+  return metadataWithSeo(HOME_METADATA, settings?.seo);
+}
 
 export default async function HomePage() {
   const [posts, reviews, contact, hero, photos, events] = await Promise.all([

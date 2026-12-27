@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { seoField } from "@/sanity/schemaTypes/seo";
 
 export const okcEvent = defineType({
   name: "okcEvent",
@@ -78,6 +79,7 @@ export const okcEvent = defineType({
       description: "Featured events appear on the homepage as well as the Events page.",
       initialValue: false,
     }),
+    seoField,
   ],
   preview: {
     select: {

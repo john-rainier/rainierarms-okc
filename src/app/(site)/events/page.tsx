@@ -1,16 +1,21 @@
 import { EventsBoard } from "@/components/EventsBoard";
 import { ServicePage } from "@/components/ServicePage";
-import { getActiveEvents, getFeaturedPhotoMap, resolvePhoto } from "@/lib/cms";
+import { getActiveEvents, getFeaturedPhotoMap, metadataWithSeo, resolvePhoto } from "@/lib/cms";
 import { EVENTS_FAQS } from "@/lib/faqs";
-import { pageMetadata } from "@/lib/metadata";
 import { SHOWCASE } from "@/lib/showcase";
 
-export const metadata = pageMetadata({
+const EVENTS_METADATA = {
   title: "Cars & Calibers and Demo Days in Oklahoma City",
   description:
     "Cars & Calibers and manufacturer demo days at Rainier Arms OKC. Car meets, Staccato, SilencerCo, Trijicon, Noveske, and HUXWRX events outside 3208 Cooke Way.",
   path: "/events/",
-});
+} as const;
+
+export async function generateMetadata() {
+  const events = await getActiveEvents();
+  const seoEvent = events.find((event) => event.featured && event.seo) ?? events.find((event) => event.seo);
+  return metadataWithSeo(EVENTS_METADATA, seoEvent?.seo);
+}
 
 export default async function EventsPage() {
   const [events, photos] = await Promise.all([getActiveEvents(), getFeaturedPhotoMap()]);

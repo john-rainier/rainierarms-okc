@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { seoField } from "@/sanity/schemaTypes/seo";
 
 export const okcNewsPost = defineType({
   name: "okcNewsPost",
@@ -74,6 +75,7 @@ export const okcNewsPost = defineType({
         },
       ],
     }),
+    seoField,
   ],
   preview: {
     select: {

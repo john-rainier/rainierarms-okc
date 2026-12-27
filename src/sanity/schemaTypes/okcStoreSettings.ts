@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { seoField } from "@/sanity/schemaTypes/seo";
 
 export const okcStoreSettings = defineType({
   name: "okcStoreSettings",
@@ -73,6 +74,7 @@ export const okcStoreSettings = defineType({
       rows: 4,
       description: "Paragraph under the homepage headline. Leave blank to keep the current copy.",
     }),
+    seoField,
   ],
   preview: {
     prepare() {
