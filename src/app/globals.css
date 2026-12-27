@@ -58,7 +58,8 @@ img:not([data-nimg]) {
   hyphens: none;
   letter-spacing: -0.045em;
   line-height: 0.9;
-  overflow-wrap: break-word;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   text-transform: uppercase;
   text-wrap: balance;
   word-break: normal;
@@ -118,13 +119,15 @@ img:not([data-nimg]) {
 
 .spec-table {
   width: 100%;
+  min-width: 0;
   border-top: 1px solid var(--hairline);
 }
 
 .spec-table div {
   display: grid;
-  grid-template-columns: minmax(7.5rem, 38%) 1fr;
+  grid-template-columns: minmax(7.5rem, 38%) minmax(0, 1fr);
   gap: 1rem;
+  min-width: 0;
   padding: 0.85rem 0;
   border-bottom: 1px solid var(--hairline);
 }
@@ -139,7 +142,9 @@ img:not([data-nimg]) {
 
 .spec-table dd {
   margin: 0;
+  min-width: 0;
   font-size: 0.98rem;
+  overflow-wrap: anywhere;
 }
 
 .prose-raokc {

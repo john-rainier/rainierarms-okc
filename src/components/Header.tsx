@@ -22,7 +22,7 @@ export function Header() {
             </span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-3 xl:flex xl:gap-4">
+        <nav className="hidden items-center gap-3 min-[1366px]:flex min-[1366px]:gap-4">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -32,13 +32,13 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <a className="btn btn-primary" href={`tel:${STORE_PHONE_TEL}`}>
+          <a className="btn btn-primary whitespace-nowrap" href={`tel:${STORE_PHONE_TEL}`}>
             {STORE_PHONE_DISPLAY}
           </a>
         </nav>
         <button
           type="button"
-          className="btn btn-ghost xl:hidden"
+          className="btn btn-ghost min-[1366px]:hidden"
           aria-expanded={open}
           aria-label="Toggle menu"
           onClick={() => setOpen((value) => !value)}
@@ -47,7 +47,7 @@ export function Header() {
         </button>
       </div>
       {open ? (
-        <div className="border-t border-hairline bg-charcoal xl:hidden">
+        <div className="border-t border-hairline bg-charcoal min-[1366px]:hidden">
           <nav className="container-pad flex flex-col gap-4 py-5">
             {NAV_LINKS.map((link) => (
               <Link key={link.href} href={link.href} className="font-display text-2xl" onClick={() => setOpen(false)}>
