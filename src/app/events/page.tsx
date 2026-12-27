@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import { ServicePage } from "@/components/ServicePage";
-import { STORE_FAQS } from "@/lib/faqs";
+import { EVENTS_FAQS } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/metadata";
 import { SHOWCASE } from "@/lib/showcase";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Cars & Calibers and Demo Days in Oklahoma City",
   description:
     "Cars & Calibers and manufacturer demo days at Rainier Arms OKC. Car meets, Staccato, SilencerCo, Trijicon, Noveske, and HUXWRX events outside 3208 Cooke Way.",
-  alternates: { canonical: "/events/" },
-};
+  path: "/events/",
+});
 
 export default function EventsPage() {
   return (
@@ -18,6 +18,8 @@ export default function EventsPage() {
       body="The OKC lot becomes a car meet, and the showroom fills with manufacturer booths. Follow the blog for the next Cars & Calibers date and partner demo day."
       image={SHOWCASE.carsCalibers1.src}
       imageAlt={SHOWCASE.carsCalibers1.alt}
+      path="/events/"
+      breadcrumbName="Events"
       specs={[
         { label: "Signature event", value: "Cars & Calibers" },
         { label: "Industry days", value: "Staccato, SilencerCo, Trijicon, Noveske, HUXWRX" },
@@ -59,11 +61,7 @@ export default function EventsPage() {
           ],
         },
       ]}
-      faqs={STORE_FAQS.filter((faq) =>
-        ["cars", "hours", "located", "showroom"].some((key) =>
-          `${faq.question} ${faq.answer}`.toLowerCase().includes(key),
-        ),
-      ).slice(0, 4)}
+      faqs={EVENTS_FAQS}
     />
   );
 }

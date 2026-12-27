@@ -6,7 +6,7 @@ import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
 import type { FaqItem } from "@/lib/faqs";
-import { faqSchema } from "@/lib/schema";
+import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
 import type { ShowcaseImage } from "@/lib/showcase";
 import { STORE_PHONE_DISPLAY, STORE_PHONE_TEL } from "@/lib/site-config";
 
@@ -33,6 +33,8 @@ export function ServicePage({
   faqs,
   splits = [],
   gallery,
+  path,
+  breadcrumbName,
 }: {
   kicker: string;
   title: string;
@@ -44,10 +46,20 @@ export function ServicePage({
   faqs: FaqItem[];
   splits?: ServiceSplit[];
   gallery?: { kicker: string; title: string; images: ShowcaseImage[] };
+  path: string;
+  breadcrumbName: string;
 }) {
   return (
     <>
-      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd
+        data={[
+          faqSchema(faqs),
+          breadcrumbListSchema([
+            { name: "Home", path: "/" },
+            { name: breadcrumbName, path },
+          ]),
+        ]}
+      />
       <PageHero kicker={kicker} title={title} body={body} image={image} imageAlt={imageAlt} />
       <VisitBar />
       {splits.map((split, index) => (

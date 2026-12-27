@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import { ServicePage } from "@/components/ServicePage";
-import { STORE_FAQS } from "@/lib/faqs";
+import { STACCATO_FAQS } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/metadata";
 import { SHOWCASE } from "@/lib/showcase";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Staccato 2011 Dealer in Oklahoma City",
   description:
     "Shop Staccato 2011 pistols at Rainier Arms OKC, 3208 Cooke Way. Optic-ready models, Nighthawk and high-end pistols, on-site setup, and Oklahoma City FFL support.",
-  alternates: { canonical: "/staccato/" },
-};
+  path: "/staccato/",
+});
 
 export default function StaccatoPage() {
   return (
@@ -18,6 +18,8 @@ export default function StaccatoPage() {
       body="Handle optic-ready Staccato pistols in a showroom built for high-end buyers. Compare models, talk optics, and leave with a setup that matches how you shoot."
       image={SHOWCASE.staccatoPair.src}
       imageAlt={SHOWCASE.staccatoPair.alt}
+      path="/staccato/"
+      breadcrumbName="Staccato"
       specs={[
         { label: "Dealer", value: "Staccato 2011, Oklahoma City" },
         { label: "Also on floor", value: "Nighthawk and other high-end pistols" },
@@ -59,11 +61,7 @@ export default function StaccatoPage() {
           ],
         },
       ]}
-      faqs={STORE_FAQS.filter((faq) =>
-        ["Staccato", "gunsmith", "hours", "located"].some((key) =>
-          faq.question.toLowerCase().includes(key.toLowerCase()) || faq.answer.toLowerCase().includes(key.toLowerCase()),
-        ),
-      ).slice(0, 4)}
+      faqs={STACCATO_FAQS}
     />
   );
 }

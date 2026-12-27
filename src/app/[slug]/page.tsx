@@ -3,13 +3,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/metadata";
 import { formatPostDate, getAllPosts, getPostBySlug, getRelatedPosts } from "@/lib/posts";
-import { blogPostingSchema } from "@/lib/schema";
-import { SITE_URL } from "@/lib/site-config";
+import { blogPostingSchema, breadcrumbListSchema } from "@/lib/schema";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+const STORE_SERVICE_LINKS = [
+  { href: "/gunsmithing/", label: "Gunsmithing and custom AR builds" },
+  { href: "/ffl-transfers/", label: "FFL transfers ($35 firearm / $75 NFA)" },
+  { href: "/suppressors/", label: "Suppressors and NFA support" },
+  { href: "/showroom/", label: "Showroom floor and custom builds" },
+] as const;
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -19,20 +26,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/${post.slug}/` },
-    openGraph: {
-      type: "article",
-      title: post.title,
-      description: post.excerpt,
-      url: `${SITE_URL}/${post.slug}/`,
-      images: [{ url: post.featuredImage }],
-      publishedTime: post.date,
-      modifiedTime: post.modified,
-    },
-  };
+    path: `/${post.slug}/`,
+    image: post.featuredImage,
+    type: "article",
+    publishedTime: post.date,
+    modifiedTime: post.modified,
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -43,7 +45,16 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <>
-      <JsonLd data={blogPostingSchema(post)} />
+      <JsonLd
+        data={[
+          blogPostingSchema(post),
+          breadcrumbListSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog/" },
+            { name: post.title, path: `/${post.slug}/` },
+          ]),
+        ]}
+      />
       <article>
         <header className="relative isolate min-h-[58svh] overflow-hidden">
           <Image src={post.featuredImage} alt={post.title} fill priority sizes="100vw" className="object-cover" />
@@ -72,6 +83,27 @@ export default async function BlogPostPage({ params }: Props) {
             </Link>
           </aside>
         </div>
+        <section className="border-t border-hairline">
+          <div className="container-pad grid gap-10 py-14 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <p className="kicker">OKC Store Services</p>
+              <h2 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">
+                Visit the Oklahoma City showroom
+              </h2>
+              <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
+                Rainier Arms OKC at 3208 Cooke Way handles gunsmithing, FFL transfers, suppressors, and
+                the retail floor. Call (405) 764-0750 or stop in Monday–Saturday, 10:00 AM–6:00 PM CT.
+              </p>
+            </div>
+            <div className="flex flex-col justify-center gap-4">
+              {STORE_SERVICE_LINKS.map((link) => (
+                <Link key={link.href} href={link.href} className="btn btn-ghost w-fit">
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
       </article>
     </>
   );

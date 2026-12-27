@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import { ServicePage } from "@/components/ServicePage";
-import { STORE_FAQS } from "@/lib/faqs";
+import { GUNSMITHING_FAQS } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/metadata";
 import { SHOWCASE } from "@/lib/showcase";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Gunsmithing & Custom AR Builds in Oklahoma City",
   description:
     "On-site gunsmithing at Rainier Arms OKC: triggers, sights, optics mounting, and custom AR builds. Cerakote, pin-and-weld, and slide milling coordinated from 3208 Cooke Way.",
-  alternates: { canonical: "/gunsmithing/" },
-};
+  path: "/gunsmithing/",
+});
 
 export default function GunsmithingPage() {
   return (
@@ -18,6 +18,8 @@ export default function GunsmithingPage() {
       body="Bring the rifle or pistol to 3208 Cooke Way. We install triggers, sights, and optics, build ARs, and coordinate Cerakote, pin-and-weld, and slide milling when the job needs a specialist."
       image={SHOWCASE.customAr.src}
       imageAlt={SHOWCASE.customAr.alt}
+      path="/gunsmithing/"
+      breadcrumbName="Gunsmithing"
       specs={[
         { label: "On site", value: "Triggers, sights, optics, AR builds" },
         { label: "Coordinated", value: "Cerakote, pin-and-weld, slide milling" },
@@ -59,11 +61,7 @@ export default function GunsmithingPage() {
           ],
         },
       ]}
-      faqs={STORE_FAQS.filter((faq) =>
-        ["gunsmith", "hours", "located", "showroom"].some((key) =>
-          `${faq.question} ${faq.answer}`.toLowerCase().includes(key),
-        ),
-      ).slice(0, 4)}
+      faqs={GUNSMITHING_FAQS}
     />
   );
 }

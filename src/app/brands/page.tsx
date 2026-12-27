@@ -1,23 +1,31 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
 import { BRAND_CATEGORIES } from "@/lib/brands";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
 import { STORE_PHONE_DISPLAY } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Top Brands We Carry",
   description:
     "Shop top enthusiast brands at Rainier Arms OKC: Staccato, Nighthawk Custom, Wilson Combat, Daniel Defense, Knight's Armament, Noveske, HUXWRX, SilencerCo, Nightforce, Aimpoint, and more at 3208 Cooke Way.",
-  alternates: { canonical: "/brands/" },
-};
+  path: "/brands/",
+});
 
 export default function BrandsPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbListSchema([
+          { name: "Home", path: "/" },
+          { name: "Top Brands", path: "/brands/" },
+        ])}
+      />
       <PageHero
         kicker="Top Brands · Oklahoma City"
         title="Top brands we carry"
@@ -84,7 +92,6 @@ export default function BrandsPage() {
               <div className="container-pad grid gap-10 py-14 lg:grid-cols-[0.8fr_1.2fr]">
                 <div>
                   <p className="kicker">{category.kicker}</p>
-                  <h2 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">{category.title}</h2>
                   {category.href && category.cta ? (
                     <Link className="btn btn-primary mt-8" href={category.href}>
                       {category.cta}

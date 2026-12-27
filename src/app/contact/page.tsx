@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
 import {
   DIRECTIONS_URL,
@@ -13,19 +15,25 @@ import {
   STORE_PHONE_TEL,
 } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Contact Rainier Arms OKC",
+export const metadata = pageMetadata({
+  title: "Contact Our Oklahoma City Gun Store",
   description:
-    "Contact Rainier Arms Oklahoma City at 3208 Cooke Way. Call (405) 764-0750 or email storefrontOKC@rainierarms.com. Mon–Sat 10–6 CT, closed Sunday.",
-  alternates: { canonical: "/contact/" },
-};
+    "Contact Rainier Arms Oklahoma City at 3208 Cooke Way. Call (405) 764-0750 or email storefrontOKC@rainierarms.com. Serving Edmond, Norman, Moore, and the OKC metro. Mon–Sat 10–6 CT, closed Sunday.",
+  path: "/contact/",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbListSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact/" },
+        ])}
+      />
       <PageHero
         kicker="Contact"
-        title="Talk to the OKC floor"
+        title="Visit or Contact Rainier Arms Oklahoma City"
         body="Call, email, or visit the showroom. We will help with inventory, transfers, gunsmithing, and event questions."
         image={SHOWCASE.buildingWide.src}
         imageAlt={SHOWCASE.buildingWide.alt}
@@ -34,7 +42,7 @@ export default function ContactPage() {
       <SplitSection
         kicker="Find the Store"
         title="Look for the Rainier Arms sign at 3208"
-        body="The entrance sits on the corner of the building under the Rainier Arms sign. Park in the lot, walk in, and the floor team will take it from there."
+        body="The entrance sits on the corner of the building under the Rainier Arms sign. Park in the lot, walk in, and the floor team will take it from there. Customers drive in from Edmond, Norman, Moore, Yukon, Mustang, Midwest City, Del City, and Bethany for transfers, gunsmithing, and the showroom floor."
         image={SHOWCASE.buildingEntrance.src}
         imageAlt={SHOWCASE.buildingEntrance.alt}
         href={DIRECTIONS_URL}
