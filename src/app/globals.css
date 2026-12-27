@@ -147,6 +147,13 @@ img:not([data-nimg]) {
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 520px) {
+  .spec-table div {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
+
 .prose-raokc {
   color: #d9d4c8;
   font-size: 1.05rem;
