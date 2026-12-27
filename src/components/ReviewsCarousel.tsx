@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { StarRating } from "@/components/ReviewStars";
 
 export type ReviewCarouselItem = {
@@ -12,6 +12,8 @@ export type ReviewCarouselItem = {
 
 const AUTO_SCROLL_PX_PER_FRAME = 0.45;
 const RESUME_DELAY_MS = 1800;
+const CARD_GAP_PX = 24;
+const DESKTOP_CARD_WIDTH_PX = 340;
 
 function reviewKey(review: ReviewCarouselItem, suffix: string) {
   return `${review.authorName}-${review.relativeTime}-${review.text.slice(0, 24)}-${suffix}`;
@@ -20,21 +22,70 @@ function reviewKey(review: ReviewCarouselItem, suffix: string) {
 function ReviewCard({
   review,
   clone = false,
+  onInteract,
 }: {
   review: ReviewCarouselItem;
   clone?: boolean;
+  onInteract: () => void;
 }) {
+  const quoteRef = useRef<HTMLDivElement>(null);
+  const [canScrollDown, setCanScrollDown] = useState(false);
+
+  const updateOverflow = useCallback(() => {
+    const node = quoteRef.current;
+    if (!node) return;
+    const remaining = node.scrollHeight - node.clientHeight - node.scrollTop;
+    setCanScrollDown(remaining > 2);
+  }, []);
+
+  useEffect(() => {
+    updateOverflow();
+    const node = quoteRef.current;
+    if (!node) return;
+
+    const observer = new ResizeObserver(updateOverflow);
+    observer.observe(node);
+    if (node.firstElementChild) observer.observe(node.firstElementChild);
+    return () => observer.disconnect();
+  }, [review.text, updateOverflow]);
+
   return (
     <blockquote
       data-review-card=""
       aria-hidden={clone || undefined}
-      className="flex w-[85vw] max-w-[400px] shrink-0 flex-col self-stretch border border-hairline bg-charcoal p-6 md:w-[380px]"
+      className="review-card flex h-[300px] w-[min(85vw,340px)] shrink-0 flex-col border border-hairline bg-charcoal p-5 md:h-[310px] md:w-[340px]"
+      onMouseEnter={onInteract}
+      onFocusCapture={onInteract}
     >
-      <StarRating rating={review.rating} label={`${review.rating} out of 5 stars`} />
-      <p className="mt-4 text-sm leading-7 text-bone/85">&ldquo;{review.text}&rdquo;</p>
-      <footer className="mt-auto border-t border-hairline pt-4">
-        <p className="font-display text-lg leading-tight">{review.authorName}</p>
-        {review.relativeTime ? <p className="kicker mt-2">{review.relativeTime}</p> : null}
+      <div className="flex shrink-0 items-center justify-between gap-3">
+        <StarRating rating={review.rating} label={`${review.rating} out of 5 stars`} />
+        {review.relativeTime ? (
+          <p className="shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-steel">
+            {review.relativeTime}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="relative mt-3 h-[9rem] shrink-0">
+        <div
+          ref={quoteRef}
+          className="review-quote h-full overflow-y-auto pr-1"
+          tabIndex={clone ? -1 : 0}
+          aria-label={clone ? undefined : `Review from ${review.authorName}`}
+          onScroll={() => {
+            onInteract();
+            updateOverflow();
+          }}
+          onWheel={onInteract}
+          onTouchStart={onInteract}
+        >
+          <p className="text-sm leading-6 text-bone/85">&ldquo;{review.text}&rdquo;</p>
+        </div>
+        {canScrollDown ? <div className="review-quote-fade" aria-hidden="true" /> : null}
+      </div>
+
+      <footer className="mt-auto shrink-0 border-t border-hairline pt-3">
+        <p className="truncate font-display text-lg leading-tight">{review.authorName}</p>
       </footer>
     </blockquote>
   );
@@ -43,6 +94,7 @@ function ReviewCard({
 export function ReviewsCarousel({ reviews }: { reviews: ReviewCarouselItem[] }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
+  const hoveringRef = useRef(false);
   const resumeTimerRef = useRef<number | null>(null);
   const scrollCarryRef = useRef(0);
   const skipWrapRef = useRef(false);
@@ -62,12 +114,15 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewCarouselItem[] }) 
       window.clearTimeout(resumeTimerRef.current);
     }
     resumeTimerRef.current = window.setTimeout(() => {
-      pausedRef.current = false;
+      if (!hoveringRef.current) {
+        pausedRef.current = false;
+      }
       resumeTimerRef.current = null;
     }, RESUME_DELAY_MS);
   }, []);
 
   const resumeNow = useCallback(() => {
+    if (hoveringRef.current) return;
     if (resumeTimerRef.current !== null) {
       window.clearTimeout(resumeTimerRef.current);
       resumeTimerRef.current = null;
@@ -94,7 +149,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewCarouselItem[] }) 
       pause();
       skipWrapRef.current = true;
       const card = node.querySelector<HTMLElement>("[data-review-card]");
-      const amount = (card?.offsetWidth ?? 380) + 24;
+      const amount = (card?.offsetWidth ?? DESKTOP_CARD_WIDTH_PX) + CARD_GAP_PX;
       const loopWidth = reviews.length > 1 ? node.scrollWidth / 2 : 0;
 
       if (loopWidth > 0 && direction < 0 && node.scrollLeft < amount) {
@@ -152,8 +207,14 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewCarouselItem[] }) 
   return (
     <div
       className="relative mt-10"
-      onMouseEnter={pause}
-      onMouseLeave={resumeNow}
+      onMouseEnter={() => {
+        hoveringRef.current = true;
+        pause();
+      }}
+      onMouseLeave={() => {
+        hoveringRef.current = false;
+        resumeNow();
+      }}
       onFocusCapture={pause}
       onBlurCapture={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
@@ -192,9 +253,13 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewCarouselItem[] }) 
         onPointerCancel={resumeSoon}
         onTouchStart={pause}
         onTouchEnd={resumeSoon}
-        onWheel={() => {
+        onWheel={(event) => {
           pause();
-          resumeSoon();
+          const quote = (event.target as HTMLElement | null)?.closest(".review-quote");
+          const verticalIntent = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+          if (!(quote && verticalIntent)) {
+            resumeSoon();
+          }
         }}
         onScroll={wrapScroll}
         onKeyDown={(event) => {
@@ -213,6 +278,7 @@ export function ReviewsCarousel({ reviews }: { reviews: ReviewCarouselItem[] }) 
             key={reviewKey(review, String(index))}
             review={review}
             clone={index >= reviews.length}
+            onInteract={pause}
           />
         ))}
       </div>

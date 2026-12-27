@@ -209,6 +209,52 @@ img:not([data-nimg]) {
   outline-offset: 4px;
 }
 
+.review-card {
+  height: 300px;
+}
+
+.review-quote {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 145, 152, 0.55) transparent;
+  overscroll-behavior-x: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.review-quote::-webkit-scrollbar {
+  width: 4px;
+}
+
+.review-quote::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.review-quote::-webkit-scrollbar-thumb {
+  background: rgba(139, 145, 152, 0.55);
+  border-radius: 999px;
+}
+
+.review-quote:focus-visible {
+  outline: 1px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+.review-quote-fade {
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2.5rem;
+  background: linear-gradient(to bottom, rgba(46, 50, 54, 0), var(--charcoal));
+}
+
+@media (min-width: 768px) {
+  .review-card {
+    height: 310px;
+  }
+}
+
 .reviews-carousel-arrow {
   display: inline-flex;
   align-items: center;
