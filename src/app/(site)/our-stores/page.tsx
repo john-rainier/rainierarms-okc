@@ -2,10 +2,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
+import { getStoreContact } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import { OTHER_STORES, STORE_HOURS, STORE_PHONE_DISPLAY } from "@/lib/site-config";
+import { OTHER_STORES } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Rainier Arms Store Locations",
@@ -14,7 +15,9 @@ export const metadata = pageMetadata({
   path: "/our-stores/",
 });
 
-export default function OurStoresPage() {
+export default async function OurStoresPage() {
+  const contact = await getStoreContact();
+
   return (
     <>
       <JsonLd
@@ -41,8 +44,8 @@ export default function OurStoresPage() {
         cta="Contact OKC"
         specs={[
           { label: "OKC", value: "3208 Cooke Way, Oklahoma City, OK 73179" },
-          { label: "Phone", value: STORE_PHONE_DISPLAY },
-          { label: "Hours", value: STORE_HOURS.display },
+          { label: "Phone", value: contact.phoneDisplay },
+          { label: "Hours", value: contact.hoursDisplay },
         ]}
       />
       <section className="container-pad grid gap-6 py-16 md:grid-cols-3">

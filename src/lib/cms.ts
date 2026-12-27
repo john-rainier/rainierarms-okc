@@ -1,0 +1,340 @@
+import "server-only";
+
+import type { PortableTextBlock } from "@portabletext/types";
+import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
+import { BUILD_GALLERY, SHOWCASE, type ShowcaseImage } from "@/lib/showcase";
+import {
+  STORE_HOURS,
+  STORE_PHONE_DISPLAY,
+  STORE_PHONE_TEL,
+} from "@/lib/site-config";
+import { pageMetadata } from "@/lib/metadata";
+import { getAllPosts, type BlogPost } from "@/lib/posts";
+import { sanityFetch } from "@/sanity/lib/fetch";
+import { hotspotObjectPosition, urlForImage, type SanityImage } from "@/sanity/lib/image";
+import {
+  EVENTS_QUERY,
+  FEATURED_PHOTOS_QUERY,
+  POST_SLUGS_QUERY,
+  POSTS_QUERY,
+  STORE_SETTINGS_QUERY,
+} from "@/sanity/lib/queries";
+
+export type StoreSettings = {
+  announcementEnabled?: boolean;
+  announcementMessage?: string;
+  announcementLinkLabel?: string;
+  announcementLinkUrl?: string;
+  hoursOverride?: string;
+  phoneOverride?: string;
+  heroEyebrowOverride?: string;
+  heroHeadlineOverride?: string;
+  heroSubheadlineOverride?: string;
+  seo?: SeoFields | null;
+};
+
+export type SeoFields = {
+  title?: string;
+  description?: string;
+  focusKeyword?: string;
+  ogImage?: SanityImage | null;
+};
+
+export type StoreContact = {
+  phoneDisplay: string;
+  phoneTel: string;
+  hoursDisplay: string;
+  hoursShort: string;
+  hoursOverridden: boolean;
+  phoneOverridden: boolean;
+};
+
+export type FeaturedPhoto = {
+  src: string;
+  alt: string;
+  caption?: string;
+  objectPosition?: string;
+};
+
+export type OkcEvent = {
+  id: string;
+  title: string;
+  slug: string;
+  dateTimeText?: string;
+  summary?: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+  featured: boolean;
+  image?: FeaturedPhoto;
+  seo?: SeoFields | null;
+};
+
+export type CmsBlogPost = BlogPost & {
+  author?: string;
+  body?: PortableTextBlock[];
+  seo?: SeoFields | null;
+  source: "static" | "sanity";
+};
+
+type FeaturedPhotoDoc = {
+  slot?: string;
+  alt?: string;
+  caption?: string;
+  image?: SanityImage;
+};
+
+type EventDoc = {
+  _id: string;
+  title?: string;
+  slug?: string;
+  dateTimeText?: string;
+  summary?: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+  featured?: boolean;
+  coverImage?: SanityImage & { alt?: string };
+  seo?: SeoFields | null;
+};
+
+type NewsDoc = {
+  _id: string;
+  title?: string;
+  slug?: string;
+  author?: string;
+  publishedAt?: string;
+  excerpt?: string;
+  coverImage?: SanityImage & { alt?: string };
+  body?: PortableTextBlock[];
+  seo?: SeoFields | null;
+};
+
+const DEFAULT_HERO = {
+  eyebrow: "Oklahoma City Retail Showroom & Gunsmith",
+  headline: "Oklahoma City Gun Store, Gunsmithing & FFL Transfers",
+  subheadline:
+    "Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near Will Rogers World Airport.",
+} as const;
+
+function filled(value?: string | null): string | undefined {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : undefined;
+}
+
+export function phoneToTel(display: string): string {
+  const digits = display.replace(/\D/g, "");
+  if (digits.length === 10) return `+1${digits}`;
+  if (digits.length === 11 && digits.startsWith("1")) return `+${digits}`;
+  if (display.trim().startsWith("+") && digits.length > 0) return `+${digits}`;
+  return STORE_PHONE_TEL;
+}
+
+export async function getStoreSettings(): Promise<StoreSettings | null> {
+  return sanityFetch<StoreSettings | null>(STORE_SETTINGS_QUERY);
+}
+
+export async function getStoreContact(): Promise<StoreContact> {
+  const settings = await getStoreSettings();
+  const phoneOverride = filled(settings?.phoneOverride);
+  const hoursOverride = filled(settings?.hoursOverride);
+  const phoneDisplay = phoneOverride ?? STORE_PHONE_DISPLAY;
+  return {
+    phoneDisplay,
+    phoneTel: phoneOverride ? phoneToTel(phoneDisplay) : STORE_PHONE_TEL,
+    hoursDisplay: hoursOverride ?? STORE_HOURS.display,
+    hoursShort: hoursOverride ?? STORE_HOURS.short,
+    hoursOverridden: Boolean(hoursOverride),
+    phoneOverridden: Boolean(phoneOverride),
+  };
+}
+
+export async function getHeroCopy(): Promise<{
+  eyebrow: string;
+  headline: string;
+  subheadline: string;
+  overridden: boolean;
+}> {
+  const settings = await getStoreSettings();
+  const eyebrow = filled(settings?.heroEyebrowOverride);
+  const headline = filled(settings?.heroHeadlineOverride);
+  const subheadline = filled(settings?.heroSubheadlineOverride);
+  return {
+    eyebrow: eyebrow ?? DEFAULT_HERO.eyebrow,
+    headline: headline ?? DEFAULT_HERO.headline,
+    subheadline: subheadline ?? DEFAULT_HERO.subheadline,
+    overridden: Boolean(eyebrow || headline || subheadline),
+  };
+}
+
+export async function getAnnouncement(): Promise<{
+  message: string;
+  linkLabel?: string;
+  linkUrl?: string;
+} | null> {
+  const settings = await getStoreSettings();
+  const message = filled(settings?.announcementMessage);
+  if (!settings?.announcementEnabled || !message) return null;
+  return {
+    message,
+    linkLabel: filled(settings.announcementLinkLabel),
+    linkUrl: filled(settings.announcementLinkUrl),
+  };
+}
+
+function toFeaturedPhoto(doc: FeaturedPhotoDoc, fallbackAlt: string): FeaturedPhoto | null {
+  const src = urlForImage(doc.image);
+  if (!src) return null;
+  return {
+    src,
+    alt: filled(doc.alt) ?? fallbackAlt,
+    caption: filled(doc.caption),
+    objectPosition: hotspotObjectPosition(doc.image),
+  };
+}
+
+export async function getFeaturedPhotoMap(): Promise<Record<string, FeaturedPhoto>> {
+  const docs = (await sanityFetch<FeaturedPhotoDoc[]>(FEATURED_PHOTOS_QUERY)) ?? [];
+  const map: Record<string, FeaturedPhoto> = {};
+  for (const doc of docs) {
+    const slot = filled(doc.slot);
+    if (!slot || map[slot]) continue;
+    const photo = toFeaturedPhoto(doc, "Rainier Arms OKC");
+    if (photo) map[slot] = photo;
+  }
+  return map;
+}
+
+export function resolvePhoto(
+  photos: Record<string, FeaturedPhoto>,
+  slot: string,
+  fallback: { src: string; alt: string },
+): FeaturedPhoto {
+  return photos[slot] ?? { src: fallback.src, alt: fallback.alt };
+}
+
+export function resolveGallery(photos: Record<string, FeaturedPhoto>): ShowcaseImage[] {
+  return BUILD_GALLERY.map((image, index) => {
+    const override = photos[`gallery-${index + 1}`];
+    if (!override) return image;
+    return {
+      src: override.src,
+      alt: override.alt,
+      label: override.caption || image.label,
+    };
+  });
+}
+
+export async function getActiveEvents(): Promise<OkcEvent[]> {
+  const docs = (await sanityFetch<EventDoc[]>(EVENTS_QUERY)) ?? [];
+  return docs
+    .filter((doc) => filled(doc.title) && filled(doc.slug))
+    .map((doc) => {
+      const imageSrc = urlForImage(doc.coverImage);
+      return {
+        id: doc._id,
+        title: doc.title!.trim(),
+        slug: doc.slug!.trim(),
+        dateTimeText: filled(doc.dateTimeText),
+        summary: filled(doc.summary),
+        ctaLabel: filled(doc.ctaLabel),
+        ctaUrl: filled(doc.ctaUrl),
+        featured: Boolean(doc.featured),
+        seo: doc.seo,
+        image: imageSrc
+          ? {
+              src: imageSrc,
+              alt: filled(doc.coverImage?.alt) ?? doc.title!.trim(),
+              objectPosition: hotspotObjectPosition(doc.coverImage),
+            }
+          : undefined,
+      };
+    });
+}
+
+function toCmsPost(doc: NewsDoc): CmsBlogPost | null {
+  const slug = filled(doc.slug);
+  const title = filled(doc.title);
+  if (!slug || !title) return null;
+  const published = filled(doc.publishedAt) ?? new Date().toISOString();
+  const imageSrc = urlForImage(doc.coverImage) ?? SHOWCASE.buildingFront.src;
+  return {
+    id: Number.parseInt(doc._id.replace(/\D/g, "").slice(0, 9), 10) || 0,
+    slug,
+    title,
+    date: published,
+    modified: published,
+    excerpt: filled(doc.excerpt) ?? title,
+    contentHtml: "",
+    featuredImage: imageSrc,
+    categories: [{ name: "OKC News", slug: "okc-news" }],
+    tags: [],
+    author: filled(doc.author),
+    body: doc.body,
+    seo: doc.seo,
+    source: "sanity",
+  };
+}
+
+export async function getSanityPosts(): Promise<CmsBlogPost[]> {
+  const docs = (await sanityFetch<NewsDoc[]>(POSTS_QUERY)) ?? [];
+  return docs.map(toCmsPost).filter((post): post is CmsBlogPost => post !== null);
+}
+
+export async function getMergedPosts(): Promise<CmsBlogPost[]> {
+  const sanityPosts = await getSanityPosts();
+  const staticPosts: CmsBlogPost[] = getAllPosts().map((post) => ({
+    ...post,
+    source: "static" as const,
+  }));
+
+  if (sanityPosts.length === 0) return staticPosts;
+
+  const sanitySlugs = new Set(sanityPosts.map((post) => post.slug));
+  return [...sanityPosts, ...staticPosts.filter((post) => !sanitySlugs.has(post.slug))];
+}
+
+export async function getMergedPostBySlug(slug: string): Promise<CmsBlogPost | undefined> {
+  const posts = await getMergedPosts();
+  return posts.find((post) => post.slug === slug);
+}
+
+export async function getMergedRelatedPosts(slug: string, limit = 3): Promise<CmsBlogPost[]> {
+  const posts = await getMergedPosts();
+  const current = posts.find((post) => post.slug === slug);
+  if (!current) return posts.slice(0, limit);
+  const currentCats = new Set(current.categories.map((category) => category.slug));
+  return posts
+    .filter((post) => post.slug !== slug)
+    .map((post) => ({
+      post,
+      score: post.categories.filter((category) => currentCats.has(category.slug)).length,
+    }))
+    .sort((a, b) => b.score - a.score || b.post.date.localeCompare(a.post.date))
+    .slice(0, limit)
+    .map((item) => item.post);
+}
+
+export async function getSanityPostSlugs(): Promise<string[]> {
+  const docs = (await sanityFetch<{ slug?: string }[]>(POST_SLUGS_QUERY)) ?? [];
+  return docs.map((doc) => filled(doc.slug)).filter((slug): slug is string => Boolean(slug));
+}
+
+export function metadataWithSeo(
+  base: Parameters<typeof pageMetadata>[0],
+  seo?: SeoFields | null,
+) {
+  const title = filled(seo?.title);
+  const description = filled(seo?.description);
+  const image = urlForImage(seo?.ogImage) ?? undefined;
+  const keywords = filled(seo?.focusKeyword);
+
+  return pageMetadata({
+    ...base,
+    title: title ?? base.title,
+    description: description ?? base.description,
+    image: image ?? base.image,
+    absoluteTitle: title ? true : base.absoluteTitle,
+    keywords,
+  });
+}
+
+export { DEFAULT_HERO_SLIDES };

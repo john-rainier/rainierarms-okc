@@ -2,41 +2,19 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { SHOWCASE } from "@/lib/showcase";
+import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 
 const SLIDE_MS = 5500;
 const IDLE_MS = 1400;
 
-const SLIDES = [
-  {
-    src: SHOWCASE.buildingFront.src,
-    alt: SHOWCASE.buildingFront.alt,
-    label: "EXTERIOR // 3208 COOKE WAY",
-    frame: "hero-frame-a",
-    kenBurns: "hero-kenburns-a",
-  },
-  {
-    src: SHOWCASE.packedShowroomFloor.src,
-    alt: SHOWCASE.packedShowroomFloor.alt,
-    label: "SHOWROOM // FLAGSHIP FLOOR",
-    frame: "hero-frame-b",
-    kenBurns: "hero-kenburns-b",
-  },
-  {
-    src: SHOWCASE.showroomCounter.src,
-    alt: SHOWCASE.showroomCounter.alt,
-    label: "OPTICS & PARTS // GLASS COUNTER",
-    frame: "hero-frame-c",
-    kenBurns: "hero-kenburns-c",
-  },
-  {
-    src: SHOWCASE.staccatoSuppressed.src,
-    alt: SHOWCASE.staccatoSuppressed.alt,
-    label: "STACCATO & NFA // 2011S",
-    frame: "hero-frame-d",
-    kenBurns: "hero-kenburns-d",
-  },
-] as const;
+export type HeroSlide = {
+  src: string;
+  alt: string;
+  label: string;
+  frame: string;
+  kenBurns: string;
+  objectPosition?: string;
+};
 
 type Plane = { x: number; y: number };
 
@@ -62,7 +40,8 @@ function getReducedMotionServerSnapshot() {
   return false;
 }
 
-export function HeroSlideshow() {
+export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: readonly HeroSlide[] }) {
+  const SLIDES = slides;
   const rootRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef({ x: 0, y: 0, active: false, lastMove: 0 });
   const planesRef = useRef({
@@ -90,7 +69,7 @@ export function HeroSlideshow() {
       setIndex(resolved);
       setLockTick((tick) => tick + 1);
     },
-    [index],
+    [index, SLIDES.length],
   );
 
   useEffect(() => {
@@ -104,7 +83,7 @@ export function HeroSlideshow() {
       setLockTick((tick) => tick + 1);
     }, SLIDE_MS);
     return () => window.clearInterval(timer);
-  }, [reducedMotion, paused, index]);
+  }, [reducedMotion, paused, index, SLIDES.length]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -222,6 +201,7 @@ export function HeroSlideshow() {
                   fetchPriority={slideIndex === 0 ? "high" : "low"}
                   loading={slideIndex === 0 ? undefined : "eager"}
                   className={`object-cover ${item.frame}`}
+                  style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
                 />
               </div>
             </div>

@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { getMergedPosts } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
-import { formatPostDate, getAllPosts } from "@/lib/posts";
+import { formatPostDate } from "@/lib/posts";
 import { breadcrumbListSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
@@ -13,8 +14,8 @@ export const metadata = pageMetadata({
   path: "/blog/",
 });
 
-export default function BlogPage() {
-  const posts = getAllPosts();
+export default async function BlogPage() {
+  const posts = await getMergedPosts();
 
   return (
     <>

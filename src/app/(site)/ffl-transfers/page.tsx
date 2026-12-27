@@ -4,16 +4,12 @@ import { PageHero } from "@/components/PageHero";
 import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
+import { getStoreContact } from "@/lib/cms";
 import { FFL_TRANSFER_FAQS } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import {
-  STORE_HOURS,
-  STORE_PHONE_DISPLAY,
-  STORE_PHONE_TEL,
-  TRANSFER_FEES,
-} from "@/lib/site-config";
+import { TRANSFER_FEES } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "FFL Transfers in Oklahoma City",
@@ -22,7 +18,9 @@ export const metadata = pageMetadata({
   path: "/ffl-transfers/",
 });
 
-export default function FflTransfersPage() {
+export default async function FflTransfersPage() {
+  const contact = await getStoreContact();
+
   return (
     <>
       <JsonLd
@@ -53,7 +51,7 @@ export default function FflTransfersPage() {
             <p className="mt-5 max-w-2xl text-base leading-8 text-bone/80">
               Rainier Arms OKC posts the transfer fee up front. A standard non-NFA firearm transfer is{" "}
               {TRANSFER_FEES.nonNfa}. An NFA / Class 3 transfer for suppressors, SBRs, and similar
-              items is {TRANSFER_FEES.nfa}. Call {STORE_PHONE_DISPLAY} before the firearm leaves the
+              items is {TRANSFER_FEES.nfa}. Call {contact.phoneDisplay} before the firearm leaves the
               seller so we can confirm it is a transfer we can accept.
             </p>
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
@@ -74,9 +72,9 @@ export default function FflTransfersPage() {
               { label: TRANSFER_FEES.nonNfaLabel, value: TRANSFER_FEES.nonNfa },
               { label: TRANSFER_FEES.nfaLabel, value: TRANSFER_FEES.nfa },
               { label: "FFL", value: "Inbound transfers accepted" },
-              { label: "Call first", value: STORE_PHONE_DISPLAY },
+              { label: "Call first", value: contact.phoneDisplay },
               { label: "Bring", value: "Government ID and any required paperwork" },
-              { label: "Hours", value: STORE_HOURS.display },
+              { label: "Hours", value: contact.hoursDisplay },
             ]}
           />
         </div>
@@ -92,7 +90,7 @@ export default function FflTransfersPage() {
           { label: "Non-NFA", value: `${TRANSFER_FEES.nonNfa} firearm transfer` },
           { label: "NFA / Class 3", value: `${TRANSFER_FEES.nfa} suppressor, SBR, and similar` },
           { label: "Address", value: "3208 Cooke Way, Oklahoma City, OK 73179" },
-          { label: "Phone", value: STORE_PHONE_DISPLAY },
+          { label: "Phone", value: contact.phoneDisplay },
         ]}
       />
 
@@ -109,8 +107,8 @@ export default function FflTransfersPage() {
         specs={[
           { label: "Non-NFA transfer", value: TRANSFER_FEES.nonNfa },
           { label: "NFA / Class 3 transfer", value: TRANSFER_FEES.nfa },
-          { label: "Hours", value: STORE_HOURS.short },
-          { label: "Ask", value: STORE_PHONE_DISPLAY },
+          { label: "Hours", value: contact.hoursShort },
+          { label: "Ask", value: contact.phoneDisplay },
         ]}
       />
 
@@ -133,8 +131,8 @@ export default function FflTransfersPage() {
               or {TRANSFER_FEES.nfa} fee applies.
             </p>
           </article>
-          <a className="btn btn-primary" href={`tel:${STORE_PHONE_TEL}`}>
-            Call {STORE_PHONE_DISPLAY}
+          <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
+            Call {contact.phoneDisplay}
           </a>
         </div>
         <aside>
@@ -143,8 +141,8 @@ export default function FflTransfersPage() {
             rows={[
               { label: TRANSFER_FEES.nonNfaLabel, value: TRANSFER_FEES.nonNfa },
               { label: TRANSFER_FEES.nfaLabel, value: TRANSFER_FEES.nfa },
-              { label: "Call first", value: STORE_PHONE_DISPLAY },
-              { label: "Hours", value: STORE_HOURS.display },
+              { label: "Call first", value: contact.phoneDisplay },
+              { label: "Hours", value: contact.hoursDisplay },
             ]}
           />
         </aside>

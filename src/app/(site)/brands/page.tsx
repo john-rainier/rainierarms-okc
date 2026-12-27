@@ -5,10 +5,10 @@ import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
 import { BRAND_CATEGORIES } from "@/lib/brands";
+import { getStoreContact } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import { STORE_PHONE_DISPLAY } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Top Brands We Carry",
@@ -17,7 +17,9 @@ export const metadata = pageMetadata({
   path: "/brands/",
 });
 
-export default function BrandsPage() {
+export default async function BrandsPage() {
+  const contact = await getStoreContact();
+
   return (
     <>
       <JsonLd
@@ -85,7 +87,7 @@ export default function BrandsPage() {
                 { label: "Category", value: category.kicker.replace(/^\d+\s+\/\s+/, "") },
                 { label: "Brands", value: category.brands.map((brand) => brand.name).join(", ") },
                 { label: "Where", value: "3208 Cooke Way, Oklahoma City" },
-                { label: "Ask", value: STORE_PHONE_DISPLAY },
+                { label: "Ask", value: contact.phoneDisplay },
               ]}
             />
             <section className="border-b border-hairline">
@@ -123,7 +125,7 @@ export default function BrandsPage() {
             </h2>
             <p className="mt-5 max-w-xl text-base leading-8 text-bone/80">
               After you pick a pistol, rifle, can, or optic, the OKC team can mount, fit, and transfer
-              the rest of the kit. Call {STORE_PHONE_DISPLAY} or visit 3208 Cooke Way.
+              the rest of the kit. Call {contact.phoneDisplay} or visit 3208 Cooke Way.
             </p>
           </div>
           <div className="flex flex-col justify-center gap-4">

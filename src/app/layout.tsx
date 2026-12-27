@@ -1,17 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, Martian_Mono } from "next/font/google";
-import Script from "next/script";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { JsonLd } from "@/components/JsonLd";
-import { getGoogleReviews } from "@/lib/google-reviews";
-import { localBusinessSchema } from "@/lib/schema";
-import {
-  GA_MEASUREMENT_ID,
-  SITE_NAME,
-  SITE_URL,
-  STORE_ADDRESS,
-} from "@/lib/site-config";
+import { SITE_NAME, SITE_URL, STORE_ADDRESS } from "@/lib/site-config";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -57,32 +46,10 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const reviews = await getGoogleReviews();
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${martian.variable} h-full`}>
-      <body className="min-h-full bg-graphite font-sans text-bone antialiased">
-        <JsonLd
-          data={localBusinessSchema({
-            value: reviews.rating,
-            count: reviews.reviewCount,
-          })}
-        />
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-          strategy="afterInteractive"
-        />
-        <Script id="ga-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_MEASUREMENT_ID}');`}
-        </Script>
-      </body>
+      <body className="min-h-full bg-graphite font-sans text-bone antialiased">{children}</body>
     </html>
   );
 }

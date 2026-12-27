@@ -8,7 +8,7 @@ import { VisitBar } from "@/components/VisitBar";
 import type { FaqItem } from "@/lib/faqs";
 import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
 import type { ShowcaseImage } from "@/lib/showcase";
-import { STORE_PHONE_DISPLAY, STORE_PHONE_TEL } from "@/lib/site-config";
+import { getStoreContact } from "@/lib/cms";
 
 type ServiceSplit = {
   kicker: string;
@@ -22,12 +22,13 @@ type ServiceSplit = {
   tone?: "graphite" | "charcoal" | "bone";
 };
 
-export function ServicePage({
+export async function ServicePage({
   kicker,
   title,
   body,
   image,
   imageAlt,
+  imageObjectPosition,
   specs,
   sections,
   faqs,
@@ -41,6 +42,7 @@ export function ServicePage({
   body: string;
   image: string;
   imageAlt: string;
+  imageObjectPosition?: string;
   specs: { label: string; value: string }[];
   sections: { heading: string; copy: string }[];
   faqs: FaqItem[];
@@ -49,6 +51,8 @@ export function ServicePage({
   path: string;
   breadcrumbName: string;
 }) {
+  const contact = await getStoreContact();
+
   return (
     <>
       <JsonLd
@@ -60,7 +64,14 @@ export function ServicePage({
           ]),
         ]}
       />
-      <PageHero kicker={kicker} title={title} body={body} image={image} imageAlt={imageAlt} />
+      <PageHero
+        kicker={kicker}
+        title={title}
+        body={body}
+        image={image}
+        imageAlt={imageAlt}
+        imageObjectPosition={imageObjectPosition}
+      />
       <VisitBar />
       {splits.map((split, index) => (
         <SplitSection key={split.title} {...split} reverse={index % 2 === 1} />
@@ -74,8 +85,8 @@ export function ServicePage({
               <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">{section.copy}</p>
             </article>
           ))}
-          <a className="btn btn-primary" href={`tel:${STORE_PHONE_TEL}`}>
-            Call {STORE_PHONE_DISPLAY}
+          <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
+            Call {contact.phoneDisplay}
           </a>
         </div>
         <aside>
