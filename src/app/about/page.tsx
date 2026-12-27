@@ -1,18 +1,20 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
 import { getGoogleReviews } from "@/lib/google-reviews";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
 import { formatStoreRatingLabel, STORE_HOURS } from "@/lib/site-config";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About Rainier Arms Oklahoma City",
   description:
     "Rainier Arms OKC is a premier Oklahoma City firearms retailer and FFL at 3208 Cooke Way, with a high-end showroom and on-site gunsmithing.",
-  alternates: { canonical: "/about/" },
-};
+  path: "/about/",
+});
 
 export default async function AboutPage() {
   const reviews = await getGoogleReviews();
@@ -20,9 +22,15 @@ export default async function AboutPage() {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbListSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about/" },
+        ])}
+      />
       <PageHero
         kicker="About RAOKC"
-        title="Enthusiasts building a better gun store"
+        title="About Rainier Arms Oklahoma City"
         body="Rainier Arms was started by enthusiasts for enthusiasts. If we will not use it, we will not sell it. The Oklahoma City showroom carries that standard into a two-story flagship floor."
         image={SHOWCASE.buildingEntrance.src}
         imageAlt={SHOWCASE.buildingEntrance.alt}

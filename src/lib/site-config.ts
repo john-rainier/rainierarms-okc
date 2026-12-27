@@ -126,7 +126,19 @@ export const OTHER_STORES = [
     role: "Training academy in Wichita",
     address: "2831 N Greenwich Rd, Wichita, KS 67226",
     phone: "",
-    href: "https://www.rainierarms.com/",
+    href: "https://www.rainierarmsfa.com/",
     current: false,
   },
+] as const;
+
+export const STORE_METRO_CITIES = [
+  "Oklahoma City",
+  "Edmond",
+  "Norman",
+  "Moore",
+  "Yukon",
+  "Mustang",
+  "Midwest City",
+  "Del City",
+  "Bethany",
 ] as const;

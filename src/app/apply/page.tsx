@@ -1,20 +1,28 @@
-import type { Metadata } from "next";
 import { ApplyForm } from "@/components/ApplyForm";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { VisitBar } from "@/components/VisitBar";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
 import { APPLY_TO_EMAIL } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Apply",
+export const metadata = pageMetadata({
+  title: "Careers at the Oklahoma City Showroom",
   description:
     "Apply to join Rainier Arms Oklahoma City. Submit your availability and resume for the flagship showroom team.",
-  alternates: { canonical: "/apply/" },
-};
+  path: "/apply/",
+});
 
 export default function ApplyPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbListSchema([
+          { name: "Home", path: "/" },
+          { name: "Apply", path: "/apply/" },
+        ])}
+      />
       <PageHero
         kicker="Careers"
         title="Work the OKC floor"

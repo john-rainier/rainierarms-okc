@@ -1,20 +1,28 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
 import { OTHER_STORES, STORE_HOURS, STORE_PHONE_DISPLAY } from "@/lib/site-config";
 
-export const metadata: Metadata = {
-  title: "Our Stores",
+export const metadata = pageMetadata({
+  title: "Rainier Arms Store Locations",
   description:
     "Rainier Arms has locations in Oklahoma City, Auburn, Washington, and Wichita, Kansas. Visit the OKC flagship at 3208 Cooke Way.",
-  alternates: { canonical: "/our-stores/" },
-};
+  path: "/our-stores/",
+});
 
 export default function OurStoresPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbListSchema([
+          { name: "Home", path: "/" },
+          { name: "Our Stores", path: "/our-stores/" },
+        ])}
+      />
       <PageHero
         kicker="Our Stores"
         title="Oklahoma City, Auburn, and Wichita"
