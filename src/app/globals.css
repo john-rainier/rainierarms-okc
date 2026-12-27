@@ -783,6 +783,12 @@ img:not([data-nimg]) {
   outline-offset: 3px;
 }
 
+@media (max-width: 639px) {
+  .hero-plane-optic {
+    display: none;
+  }
+}
+
 @media (max-width: 767px) {
   .hero-plane-optic {
     top: auto;

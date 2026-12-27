@@ -34,28 +34,28 @@ export default async function HomePage() {
     <>
       <section className="relative isolate min-h-[calc(100svh-73px)] w-full overflow-hidden">
         <HeroSlideshow />
-        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-28 pt-28 md:pb-16">
+        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-24 pt-16 sm:pb-28 sm:pt-28 md:pb-16">
           <p className="kicker">Oklahoma City Retail Showroom & Gunsmith</p>
-          <h1 className="display mt-5 max-w-3xl text-[clamp(2.8rem,6.4vw,6.2rem)]">
+          <h1 className="display mt-3 max-w-3xl text-[1.85rem] sm:mt-5 sm:text-[clamp(2.8rem,6.4vw,6.2rem)]">
             Oklahoma City Gun Store, Gunsmithing & FFL Transfers
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-bone/85">
+          <p className="mt-4 max-w-2xl text-base leading-6 text-bone/85 sm:mt-6 sm:text-lg sm:leading-8">
             Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded
             from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near
             Will Rogers World Airport. {ratingLabel}.
           </p>
-          <div className="pointer-events-auto mt-8 flex flex-wrap gap-3">
-            <a className="btn btn-primary" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
+          <div className="pointer-events-auto mt-5 flex flex-col gap-2 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
+            <a className="btn btn-primary w-full sm:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
               Visit the Showroom
             </a>
-            <a className="btn btn-ghost" href={`tel:${STORE_PHONE_TEL}`}>
+            <a className="btn btn-ghost w-full sm:w-auto" href={`tel:${STORE_PHONE_TEL}`}>
               Call {STORE_PHONE_DISPLAY}
             </a>
-            <Link className="btn btn-ghost" href="/brands/">
+            <Link className="btn btn-ghost w-full sm:w-auto" href="/brands/">
               Top Brands
             </Link>
           </div>
-          <p className="mt-6 font-mono text-sm text-steel">{STORE_HOURS.display}</p>
+          <p className="mt-4 font-mono text-sm text-steel sm:mt-6">{STORE_HOURS.display}</p>
         </div>
       </section>
 
