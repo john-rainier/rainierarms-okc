@@ -263,7 +263,7 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="grid md:container-pad md:grid-cols-3 md:gap-6 md:pb-16">
+        <div className="md-container-pad grid md:grid-cols-3 md:gap-6 md:pb-16">
           {latestPosts.map((post) => (
             <BlogCard
               key={post.slug}

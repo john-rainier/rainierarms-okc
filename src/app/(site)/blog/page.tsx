@@ -31,7 +31,7 @@ export default async function BlogPage() {
         imageAlt="Staccato, SilencerCo, and Trijicon booths inside Rainier Arms OKC"
       />
       <section className="py-10 md:py-16">
-        <div className="grid md:container-pad md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+        <div className="md-container-pad grid md:grid-cols-2 md:gap-6 xl:grid-cols-3">
           {posts.map((post) => (
             <BlogCard
               key={post.slug}

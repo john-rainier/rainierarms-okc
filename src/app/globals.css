@@ -227,6 +227,12 @@ img:not([data-nimg]) {
   padding-inline: clamp(1.1rem, 4vw, 3.5rem);
 }
 
+@media (min-width: 768px) {
+  .md-container-pad {
+    padding-inline: clamp(1.1rem, 4vw, 3.5rem);
+  }
+}
+
 .footer-site {
   --footer-muted: #c8ccd0;
   background: #171a1d;
