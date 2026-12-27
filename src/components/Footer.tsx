@@ -9,7 +9,6 @@ import {
   SITE_NAME,
   SOCIAL_LINKS,
   STORE_ADDRESS,
-  STORE_EMAIL,
   type SocialNetwork,
 } from "@/lib/site-config";
 
@@ -104,8 +103,8 @@ export async function Footer() {
               <a className="w-fit hover:text-white" href={`tel:${contact.phoneTel}`}>
                 {contact.phoneDisplay}
               </a>
-              <a className="w-fit break-all hover:text-white" href={`mailto:${STORE_EMAIL}`}>
-                {STORE_EMAIL}
+              <a className="w-fit break-all hover:text-white" href={`mailto:${contact.emailDisplay}`}>
+                {contact.emailDisplay}
               </a>
               <p>{contact.hoursDisplay}</p>
               <a

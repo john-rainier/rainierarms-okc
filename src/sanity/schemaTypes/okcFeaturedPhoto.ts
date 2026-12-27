@@ -1,49 +1,21 @@
 import { defineField, defineType } from "sanity";
+import { PHOTO_SLOTS } from "@/sanity/liveContent";
 
-export const PHOTO_SLOTS = [
-  { title: "Homepage hero slide 1 — building exterior", value: "hero-1" },
-  { title: "Homepage hero slide 2 — showroom floor", value: "hero-2" },
-  { title: "Homepage hero slide 3 — optics counter", value: "hero-3" },
-  { title: "Homepage hero slide 4 — Staccato / NFA", value: "hero-4" },
-  { title: "Homepage section 01 — About Us", value: "home-about" },
-  { title: "Homepage section 02 — Oklahoma City 2023", value: "home-flagship" },
-  { title: "Homepage section 03 — The Showroom", value: "home-showroom" },
-  { title: "Homepage section 04 — Top Brands", value: "home-brands" },
-  { title: "Homepage section 05 — Suppressed Rifles", value: "home-suppressors" },
-  { title: "Homepage section 06 — Staccato & Custom 2011s", value: "home-staccato" },
-  { title: "Homepage section 07 — Gunsmithing", value: "home-gunsmithing" },
-  { title: "Homepage section 08 — Community / Cars & Calibers", value: "home-community" },
-  { title: "Homepage gallery photo 1", value: "gallery-1" },
-  { title: "Homepage gallery photo 2", value: "gallery-2" },
-  { title: "Homepage gallery photo 3", value: "gallery-3" },
-  { title: "Homepage gallery photo 4", value: "gallery-4" },
-  { title: "Homepage gallery photo 5", value: "gallery-5" },
-  { title: "Homepage gallery photo 6", value: "gallery-6" },
-  { title: "Homepage gallery photo 7", value: "gallery-7" },
-  { title: "Homepage gallery photo 8", value: "gallery-8" },
-  { title: "Homepage gallery photo 9", value: "gallery-9" },
-  { title: "Showroom page hero", value: "showroom-hero" },
-  { title: "Showroom section 01 — Custom ARs", value: "showroom-1" },
-  { title: "Showroom section 02 — Suppressed hosts", value: "showroom-2" },
-  { title: "Showroom section 03 — Studio builds", value: "showroom-3" },
-  { title: "Showroom section 04 — Showroom rifles", value: "showroom-4" },
-  { title: "Showroom section 05 — Staccato", value: "showroom-5" },
-  { title: "Showroom section 06 — Custom 2011s", value: "showroom-6" },
-  { title: "Events page hero", value: "events-hero" },
-] as const;
+export { PHOTO_SLOTS };
 
 export const okcFeaturedPhoto = defineType({
   name: "okcFeaturedPhoto",
   title: "OKC Featured Photo",
   type: "document",
   description:
-    "Replace a specific homepage or showroom photo. Pick the slot, upload the image, add alt text, then Publish.",
+    "Replace one specific photo on the OKC website. Pick where it appears, upload the photo, add a short description, then Publish.",
   fields: [
     defineField({
       name: "slot",
-      title: "Where should this photo appear?",
+      title: "Where This Photo Appears on the Site",
       type: "string",
-      description: "Choose the website location this photo should replace.",
+      description:
+        "Choose the exact website spot this photo should fill, such as Homepage — 2011s, Lights & Optics Card.",
       options: { list: [...PHOTO_SLOTS], layout: "dropdown" },
       validation: (rule) => rule.required(),
     }),
@@ -51,33 +23,40 @@ export const okcFeaturedPhoto = defineType({
       name: "image",
       title: "Photo",
       type: "image",
-      description: "Upload the photo, then use the hotspot to keep the important part of the image in frame.",
+      description:
+        "Upload the photo customers should see in that spot. Use the hotspot circle to keep faces, guns, or the building sign in frame.",
       options: { hotspot: true },
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "alt",
-      title: "Alt text",
+      title: "Photo Description (for Google & Screen Readers)",
       type: "string",
-      description: "Short description of the photo for accessibility and search. Example: “Customers at the OKC counter.”",
+      description:
+        "A short sentence describing what is in the photo. Google and screen readers use this. Example: Customers at the OKC counter.",
+      placeholder: "Customers packed around the counter inside the Rainier Arms OKC showroom",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "caption",
-      title: "Caption",
+      title: "Short Label on the Photo (Optional)",
       type: "string",
-      description: "Optional short label. Used on gallery photos and hero slide labels when filled in.",
+      description:
+        "Optional. Used as the small label on homepage gallery photos and hero slides. Example: SHOWROOM // FLAGSHIP FLOOR",
+      placeholder: "SHOWROOM // FLAGSHIP FLOOR",
     }),
     defineField({
       name: "displayOrder",
-      title: "Display order",
+      title: "Sort Order",
       type: "number",
-      description: "Lower numbers appear first if more than one photo is assigned to the same slot.",
+      description:
+        "Lower numbers appear first in this Studio list. This does not move the photo to a different spot on the website.",
+      placeholder: "10",
       initialValue: 10,
     }),
     defineField({
       name: "active",
-      title: "Show this photo on the website",
+      title: "Show This Photo on the Website",
       type: "boolean",
       description: "Turn off to keep the photo in Studio without showing it on the live site.",
       initialValue: true,
@@ -85,16 +64,15 @@ export const okcFeaturedPhoto = defineType({
   ],
   preview: {
     select: {
-      title: "slot",
+      slot: "slot",
       media: "image",
       active: "active",
-      alt: "alt",
     },
-    prepare({ title, media, active, alt }) {
-      const slot = PHOTO_SLOTS.find((item) => item.value === title);
+    prepare({ slot, media, active }) {
+      const match = PHOTO_SLOTS.find((item) => item.value === slot);
       return {
-        title: slot?.title || title || "Featured photo",
-        subtitle: `${active === false ? "Hidden" : "Active"}${alt ? ` · ${alt}` : ""}`,
+        title: match?.title || "Featured photo",
+        subtitle: `${slot || "No spot selected"}${active === false ? " · Hidden" : ""}`,
         media,
       };
     },

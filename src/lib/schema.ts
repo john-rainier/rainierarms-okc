@@ -15,7 +15,12 @@ import type { FaqItem } from "@/lib/faqs";
 import { absoluteUrl } from "@/lib/metadata";
 import type { BlogPost } from "@/lib/posts";
 
-export function localBusinessSchema(rating?: { value: number; count: number }) {
+export function localBusinessSchema(rating?: {
+  value: number;
+  count: number;
+  telephone?: string;
+  email?: string;
+}) {
   const ratingValue = rating?.value ?? STORE_RATING.value;
   const reviewCount = rating?.count ?? STORE_RATING.count;
 
@@ -26,8 +31,8 @@ export function localBusinessSchema(rating?: { value: number; count: number }) {
     name: SITE_NAME,
     url: SITE_URL,
     image: `${SITE_URL}/images/showcase/okc-building-exterior-front.jpg`,
-    telephone: STORE_PHONE_TEL,
-    email: STORE_EMAIL,
+    telephone: rating?.telephone ?? STORE_PHONE_TEL,
+    email: rating?.email ?? STORE_EMAIL,
     priceRange: "$$$",
     address: {
       "@type": "PostalAddress",
