@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import {
   DIRECTIONS_URL,
   FOOTER_LINKS,
+  formatStoreRatingLabel,
   SITE_NAME,
   SOCIAL_LINKS,
   STORE_ADDRESS,
@@ -9,10 +11,12 @@ import {
   STORE_HOURS,
   STORE_PHONE_DISPLAY,
   STORE_PHONE_TEL,
-  STORE_RATING,
 } from "@/lib/site-config";
 
-export function Footer() {
+export async function Footer() {
+  const reviews = await getGoogleReviews();
+  const ratingLabel = formatStoreRatingLabel(reviews.rating, reviews.reviewCount, reviews.live);
+
   return (
     <footer className="border-t border-hairline bg-charcoal">
       <div className="container-pad grid gap-10 py-14 md:grid-cols-4">
@@ -23,7 +27,7 @@ export function Footer() {
             High-end firearms, Staccato and Nighthawk pistols, suppressors, FFL transfers, and on-site
             gunsmithing in southwest Oklahoma City.
           </p>
-          <p className="mt-4 font-mono text-sm">{STORE_RATING.label}</p>
+          <p className="mt-4 font-mono text-sm">{ratingLabel}</p>
         </div>
         <div>
           <p className="kicker">Visit</p>

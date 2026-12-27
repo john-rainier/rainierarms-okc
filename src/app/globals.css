@@ -193,3 +193,46 @@ img:not([data-nimg]) {
 .container-pad {
   padding-inline: clamp(1.1rem, 4vw, 3.5rem);
 }
+
+.reviews-carousel {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.reviews-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews-carousel:focus-visible {
+  outline: 1px solid var(--crimson);
+  outline-offset: 4px;
+}
+
+.reviews-carousel-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: var(--charcoal);
+  color: var(--bone);
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.reviews-carousel-arrow:hover,
+.reviews-carousel-arrow:focus-visible {
+  border-color: var(--crimson);
+  color: white;
+  background: #24282c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-carousel {
+    scroll-behavior: auto;
+  }
+}

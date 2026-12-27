@@ -3,8 +3,9 @@ import { PageHero } from "@/components/PageHero";
 import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { SHOWCASE } from "@/lib/showcase";
-import { STORE_HOURS, STORE_RATING } from "@/lib/site-config";
+import { formatStoreRatingLabel, STORE_HOURS } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "About Rainier Arms Oklahoma City",
@@ -13,7 +14,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about/" },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const reviews = await getGoogleReviews();
+  const ratingLabel = formatStoreRatingLabel(reviews.rating, reviews.reviewCount, reviews.live);
+
   return (
     <>
       <PageHero
@@ -35,7 +39,7 @@ export default function AboutPage() {
         specs={[
           { label: "Opened", value: "Rainier Arms OKC flagship showroom" },
           { label: "Company", value: "Founded 2005" },
-          { label: "Rating", value: STORE_RATING.label },
+          { label: "Rating", value: ratingLabel },
           { label: "Hours", value: STORE_HOURS.display },
         ]}
       />
@@ -60,7 +64,7 @@ export default function AboutPage() {
           rows={[
             { label: "Opened", value: "Rainier Arms OKC flagship showroom" },
             { label: "Company", value: "Founded 2005" },
-            { label: "Rating", value: STORE_RATING.label },
+            { label: "Rating", value: ratingLabel },
             { label: "Hours", value: STORE_HOURS.display },
             { label: "Services", value: "Retail, FFL, gunsmithing, NFA" },
           ]}
