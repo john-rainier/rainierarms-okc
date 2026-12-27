@@ -72,8 +72,8 @@ export default async function HomePage() {
         kicker="01  /  About Us"
         title="A gun store started by people who shoot"
         body="Rainier Arms was started by enthusiasts for enthusiasts. If we will not use it, we will not sell it. That standard traveled with the company from Washington, through Wichita, and into Oklahoma City, where the floor team still stands with you while you compare the product."
-        image={SHOWCASE.buildingEntrance.src}
-        imageAlt={SHOWCASE.buildingEntrance.alt}
+        image={SHOWCASE.packedShowroomFloor.src}
+        imageAlt={SHOWCASE.packedShowroomFloor.alt}
         href="/about/"
         cta="Our Story"
         specs={[
@@ -90,8 +90,8 @@ export default async function HomePage() {
         kicker="02  /  Oklahoma City, 2023"
         title="From Washington to a two-story OKC flagship"
         body="In 2023 Rainier Arms opened its Oklahoma City showroom at 3208 Cooke Way, southwest of downtown and near Will Rogers World Airport. The two-story floor was built so you can walk in, handle the rifles and pistols, and talk through the next setup without rushing the counter."
-        image={SHOWCASE.mezzanine.src}
-        imageAlt={SHOWCASE.mezzanine.alt}
+        image={SHOWCASE.showroomCounter.src}
+        imageAlt={SHOWCASE.showroomCounter.alt}
         href="/contact/"
         cta="Plan Your Visit"
         specs={[
@@ -106,8 +106,8 @@ export default async function HomePage() {
         kicker="03  /  The Showroom"
         title="A packed counter of optics, parts, and steel"
         body="OKC is a flagship product store. Glass cases hold optics and accessories, the walls carry current rifles, and the staff will walk you through fit, setup, and the next upgrade."
-        image={SHOWCASE.showroomCounter.src}
-        imageAlt={SHOWCASE.showroomCounter.alt}
+        image={SHOWCASE.packedShowroomCounter.src}
+        imageAlt={SHOWCASE.packedShowroomCounter.alt}
         href="/showroom/"
         cta="Tour the Floor"
         specs={[
@@ -124,8 +124,8 @@ export default async function HomePage() {
         kicker="04  /  Top Brands"
         title="The names enthusiasts come to handle"
         body="Staccato, Nighthawk Custom, Daniel Defense, Knight's Armament, HUXWRX, SilencerCo, Nightforce, and Aimpoint are part of the OKC mix. Start with the full brand list, then go deeper on Staccato or suppressors."
-        image={SHOWCASE.packedShowroomFloor.src}
-        imageAlt={SHOWCASE.packedShowroomFloor.alt}
+        image={SHOWCASE.customAr.src}
+        imageAlt={SHOWCASE.customAr.alt}
         href="/brands/"
         cta="Top Brands We Carry"
         specs={[

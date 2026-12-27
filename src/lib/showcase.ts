@@ -79,6 +79,14 @@ export const SHOWCASE = {
     src: "/images/okc-showroom-rifle-crowd.jpg",
     alt: "Customers gathered around a scoped rifle on the packed Rainier Arms OKC showroom floor",
   },
+  staccatoBooths: {
+    src: "/images/okc-staccato-sico-booths.jpg",
+    alt: "Staccato, SilencerCo, and Trijicon demo booths set up inside the Rainier Arms OKC showroom",
+  },
+  huxwrxDemoTable: {
+    src: "/blog-media/2025-07-huxwrx-demo-8.jpg",
+    alt: "HUXWRX suppressors and a suppressed rifle displayed on a demo table inside Rainier Arms OKC",
+  },
 } as const;
 
 export type ShowcaseImage = {
@@ -88,13 +96,13 @@ export type ShowcaseImage = {
 };
 
 export const BUILD_GALLERY: ShowcaseImage[] = [
-  { ...SHOWCASE.customAr, label: "Custom AR" },
-  { ...SHOWCASE.customArSuppressed, label: "Suppressed AR" },
+  { ...SHOWCASE.showroomRifleCrowd, label: "Showroom floor" },
+  { ...SHOWCASE.suppressors, label: "Suppressors" },
   { ...SHOWCASE.customArStudio, label: "FDE suppressed build" },
-  { ...SHOWCASE.showroomSuppressed2, label: "Magnifier and light" },
+  { ...SHOWCASE.staccatoLineup, label: "Staccato lineup" },
   { ...SHOWCASE.custom2011, label: "Custom 2011" },
-  { ...SHOWCASE.staccatoSuppressed, label: "Suppressed Staccato" },
   { ...SHOWCASE.engraved2011, label: "Engraved 2011" },
   { ...SHOWCASE.staccatoPair, label: "Staccato pair" },
-  { ...SHOWCASE.showroomCounter, label: "Optics counter" },
+  { ...SHOWCASE.staccatoBooths, label: "Demo booths" },
+  { ...SHOWCASE.huxwrxDemoTable, label: "HUXWRX demo" },
 ];
