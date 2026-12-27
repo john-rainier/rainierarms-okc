@@ -7,7 +7,7 @@ import { getStoreContact } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import { DIRECTIONS_URL, STORE_ADDRESS, STORE_EMAIL } from "@/lib/site-config";
+import { DIRECTIONS_URL, STORE_ADDRESS } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Contact Our Oklahoma City Gun Store",
@@ -46,7 +46,7 @@ export default async function ContactPage() {
         specs={[
           { label: "Address", value: STORE_ADDRESS.full },
           { label: "Phone", value: contact.phoneDisplay },
-          { label: "Email", value: STORE_EMAIL },
+          { label: "Email", value: contact.emailDisplay },
           { label: "Hours", value: contact.hoursDisplay },
         ]}
       />
@@ -61,7 +61,7 @@ export default async function ContactPage() {
             <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
               Call {contact.phoneDisplay}
             </a>
-            <a className="btn btn-ghost" href={`mailto:${STORE_EMAIL}`}>
+            <a className="btn btn-ghost" href={`mailto:${contact.emailDisplay}`}>
               Email the store
             </a>
             <a className="btn btn-ghost" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
@@ -73,7 +73,7 @@ export default async function ContactPage() {
           rows={[
             { label: "Address", value: STORE_ADDRESS.full },
             { label: "Phone", value: contact.phoneDisplay },
-            { label: "Email", value: STORE_EMAIL },
+            { label: "Email", value: contact.emailDisplay },
             { label: "Hours", value: contact.hoursDisplay },
             { label: "Landmark", value: "SW OKC, near Will Rogers World Airport" },
           ]}

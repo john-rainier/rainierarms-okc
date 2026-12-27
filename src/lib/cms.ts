@@ -4,10 +4,12 @@ import type { PortableTextBlock } from "@portabletext/types";
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 import { BUILD_GALLERY, SHOWCASE, type ShowcaseImage } from "@/lib/showcase";
 import {
+  STORE_EMAIL,
   STORE_HOURS,
   STORE_PHONE_DISPLAY,
   STORE_PHONE_TEL,
 } from "@/lib/site-config";
+import { DEFAULT_HERO_COPY } from "@/sanity/liveContent";
 import { pageMetadata } from "@/lib/metadata";
 import { getAllPosts, type BlogPost } from "@/lib/posts";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -27,6 +29,7 @@ export type StoreSettings = {
   announcementLinkUrl?: string;
   hoursOverride?: string;
   phoneOverride?: string;
+  emailOverride?: string;
   heroEyebrowOverride?: string;
   heroHeadlineOverride?: string;
   heroSubheadlineOverride?: string;
@@ -47,6 +50,8 @@ export type StoreContact = {
   hoursShort: string;
   hoursOverridden: boolean;
   phoneOverridden: boolean;
+  emailDisplay: string;
+  emailOverridden: boolean;
 };
 
 export type FeaturedPhoto = {
@@ -108,16 +113,22 @@ type NewsDoc = {
   seo?: SeoFields | null;
 };
 
-const DEFAULT_HERO = {
-  eyebrow: "Oklahoma City Retail Showroom & Gunsmith",
-  headline: "Oklahoma City Gun Store, Gunsmithing & FFL Transfers",
-  subheadline:
-    "Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near Will Rogers World Airport.",
-} as const;
-
 function filled(value?: string | null): string | undefined {
   const trimmed = value?.trim();
   return trimmed ? trimmed : undefined;
+}
+
+function isDefaultHours(value?: string): boolean {
+  if (!value) return true;
+  return value === STORE_HOURS.display || value === STORE_HOURS.short;
+}
+
+function isDefaultPhone(value?: string): boolean {
+  return !value || value === STORE_PHONE_DISPLAY;
+}
+
+function isDefaultEmail(value?: string): boolean {
+  return !value || value.toLowerCase() === STORE_EMAIL.toLowerCase();
 }
 
 export function phoneToTel(display: string): string {
@@ -136,14 +147,20 @@ export async function getStoreContact(): Promise<StoreContact> {
   const settings = await getStoreSettings();
   const phoneOverride = filled(settings?.phoneOverride);
   const hoursOverride = filled(settings?.hoursOverride);
+  const emailOverride = filled(settings?.emailOverride);
   const phoneDisplay = phoneOverride ?? STORE_PHONE_DISPLAY;
+  const hoursAreDefault = isDefaultHours(hoursOverride);
+  const phoneIsDefault = isDefaultPhone(phoneOverride);
+  const emailIsDefault = isDefaultEmail(emailOverride);
   return {
     phoneDisplay,
-    phoneTel: phoneOverride ? phoneToTel(phoneDisplay) : STORE_PHONE_TEL,
-    hoursDisplay: hoursOverride ?? STORE_HOURS.display,
-    hoursShort: hoursOverride ?? STORE_HOURS.short,
-    hoursOverridden: Boolean(hoursOverride),
-    phoneOverridden: Boolean(phoneOverride),
+    phoneTel: phoneIsDefault ? STORE_PHONE_TEL : phoneToTel(phoneDisplay),
+    hoursDisplay: hoursAreDefault ? STORE_HOURS.display : hoursOverride!,
+    hoursShort: hoursAreDefault ? STORE_HOURS.short : hoursOverride!,
+    hoursOverridden: !hoursAreDefault,
+    phoneOverridden: !phoneIsDefault,
+    emailDisplay: emailIsDefault ? STORE_EMAIL : emailOverride!,
+    emailOverridden: !emailIsDefault,
   };
 }
 
@@ -158,10 +175,14 @@ export async function getHeroCopy(): Promise<{
   const headline = filled(settings?.heroHeadlineOverride);
   const subheadline = filled(settings?.heroSubheadlineOverride);
   return {
-    eyebrow: eyebrow ?? DEFAULT_HERO.eyebrow,
-    headline: headline ?? DEFAULT_HERO.headline,
-    subheadline: subheadline ?? DEFAULT_HERO.subheadline,
-    overridden: Boolean(eyebrow || headline || subheadline),
+    eyebrow: eyebrow ?? DEFAULT_HERO_COPY.eyebrow,
+    headline: headline ?? DEFAULT_HERO_COPY.headline,
+    subheadline: subheadline ?? DEFAULT_HERO_COPY.subheadline,
+    overridden: Boolean(
+      (eyebrow && eyebrow !== DEFAULT_HERO_COPY.eyebrow) ||
+        (headline && headline !== DEFAULT_HERO_COPY.headline) ||
+        (subheadline && subheadline !== DEFAULT_HERO_COPY.subheadline),
+    ),
   };
 }
 

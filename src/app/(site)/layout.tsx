@@ -17,6 +17,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         data={localBusinessSchema({
           value: reviews.rating,
           count: reviews.reviewCount,
+          telephone: contact.phoneTel,
+          email: contact.emailDisplay,
         })}
       />
       <AnnouncementBanner />

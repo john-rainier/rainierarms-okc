@@ -2,45 +2,56 @@ import { defineField, defineType } from "sanity";
 
 export const seo = defineType({
   name: "seo",
-  title: "SEO",
+  title: "Google Search & Link Preview (Optional)",
   type: "object",
-  description: "Optional search and social overrides. Leave blank to keep the current website metadata.",
-  options: { collapsible: true, collapsed: false },
+  description:
+    "Leave blank to use the site's automatic default SEO. Fill these in only when you want to replace the Google title, search snippet, or share image for this page.",
+  options: { collapsible: true, collapsed: true },
   fields: [
     defineField({
       name: "title",
-      title: "SEO Title",
+      title: "Google Search Title",
       type: "string",
-      description: "Aim for 50–60 characters. Leave blank to keep the current page title.",
+      description:
+        "The blue headline people see in Google results and browser tabs. Leave blank to keep the automatic title. Ideal length is about 50–60 characters.",
+      placeholder: "Oklahoma City Gun Store & Gunsmith | Rainier Arms OKC",
       validation: (rule) =>
-        rule.max(60).warning("SEO titles usually work best at 50–60 characters."),
+        rule.max(60).warning("Google titles usually work best at 50–60 characters."),
     }),
     defineField({
       name: "description",
-      title: "Meta Description",
+      title: "Google Search Description",
       type: "text",
       rows: 3,
-      description: "Aim for 140–160 characters. Leave blank to keep the current page description.",
+      description:
+        "The short paragraph under the Google title. Leave blank to keep the automatic description. Ideal length is about 140–160 characters.",
+      placeholder:
+        "Rainier Arms Oklahoma City is the flagship gun store and gunsmith at 3208 Cooke Way.",
       validation: (rule) =>
-        rule.max(160).warning("Meta descriptions usually work best at 140–160 characters."),
+        rule.max(160).warning("Google descriptions usually work best at 140–160 characters."),
     }),
     defineField({
       name: "focusKeyword",
-      title: "Focus Keyword",
+      title: "Main Search Phrase",
       type: "string",
-      description: "Optional. The main phrase this page should be known for, such as “Oklahoma City gun store”.",
+      description:
+        "Optional. The main phrase this page should be known for. Example: Oklahoma City gun store.",
+      placeholder: "Oklahoma City gun store",
     }),
     defineField({
       name: "ogImage",
-      title: "Social Share Image (OG Image)",
+      title: "Link Preview Image",
       type: "image",
-      description: "Optional image used when this page is shared. Leave blank to keep the current share image.",
+      description:
+        "Optional picture shown when someone texts or shares this page on Facebook, iMessage, or Slack. Leave blank to keep the current share image.",
       options: { hotspot: true },
       fields: [
         defineField({
           name: "alt",
-          title: "Alt text",
+          title: "Photo Description (for Google & Screen Readers)",
           type: "string",
+          description: "Short description of the share image. Example: Front of the Rainier Arms OKC building.",
+          placeholder: "Front of the Rainier Arms OKC building with the store sign",
         }),
       ],
     }),
@@ -49,6 +60,7 @@ export const seo = defineType({
 
 export const seoField = defineField({
   name: "seo",
-  title: "SEO",
+  title: "Google Search & Link Preview (Optional)",
   type: "seo",
+  description: "Leave blank to use the site's automatic default SEO.",
 });

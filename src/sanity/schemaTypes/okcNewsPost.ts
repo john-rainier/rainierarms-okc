@@ -6,60 +6,71 @@ export const okcNewsPost = defineType({
   title: "OKC News or Blog Post",
   type: "document",
   description:
-    "Write a store update or journal story. Save a draft while you work, then Publish to add it to the website.",
+    "Write a new store update or journal story. The current blog stories already appear on the live site. Save a draft while you work, then Publish to add this story to /blog/.",
   fields: [
     defineField({
       name: "title",
-      title: "Title",
+      title: "Story Title",
       type: "string",
+      description: "The headline customers see on the Blog page and at the top of the story.",
+      placeholder: "Why Performance-Driven Shooters Choose Double Stack 1911 Pistols",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "slug",
-      title: "Slug",
+      title: "Page Web Address",
       type: "slug",
-      description: "This becomes the page URL. Click Generate after you enter the title.",
+      description:
+        "This becomes the page URL, such as rainierarmsokc.com/your-story-name/. Click Generate after you enter the title. Use lowercase words with dashes.",
       options: { source: "title", maxLength: 96 },
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "author",
-      title: "Author",
+      title: "Author Name",
       type: "string",
       description: "Name shown on the story. Example: Rainier Arms OKC.",
+      placeholder: "Rainier Arms OKC",
       initialValue: "Rainier Arms OKC",
     }),
     defineField({
       name: "publishedAt",
-      title: "Published date",
+      title: "Published Date",
       type: "datetime",
+      description: "The date shown on the story and used to sort the Blog page, newest first.",
       validation: (rule) => rule.required(),
     }),
     defineField({
       name: "coverImage",
-      title: "Cover image",
+      title: "Cover Photo",
       type: "image",
+      description: "The large photo at the top of the story and on the Blog listing card.",
       options: { hotspot: true },
       fields: [
         defineField({
           name: "alt",
-          title: "Alt text",
+          title: "Photo Description (for Google & Screen Readers)",
           type: "string",
+          description: "Short description of the cover photo. Example: Staccato pistols on the OKC counter.",
+          placeholder: "Staccato pistols displayed at Rainier Arms OKC",
         }),
       ],
     }),
     defineField({
       name: "excerpt",
-      title: "Excerpt",
+      title: "Short Summary",
       type: "text",
       rows: 3,
-      description: "Short summary used on the blog listing and homepage.",
+      description:
+        "One or two sentences used on the Blog listing and homepage story cards. Keep it under 280 characters.",
+      placeholder: "A quick look at why double-stack 1911 pistols are showing up on more OKC counters.",
       validation: (rule) => rule.required().max(280),
     }),
     defineField({
       name: "body",
-      title: "Story",
+      title: "Full Story",
       type: "array",
+      description: "The full article customers read after they open the story.",
       of: [
         { type: "block" },
         {
@@ -68,8 +79,10 @@ export const okcNewsPost = defineType({
           fields: [
             defineField({
               name: "alt",
-              title: "Alt text",
+              title: "Photo Description (for Google & Screen Readers)",
               type: "string",
+              description: "Short description of this photo inside the story.",
+              placeholder: "Shooter holding a suppressed rifle at an OKC demo day",
             }),
           ],
         },

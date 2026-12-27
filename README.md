@@ -26,6 +26,8 @@ Editors manage store updates, photos, events, and news at `/studio/`. The Studio
 
 Drafts stay private until someone clicks **Publish**. If Sanity has no published override yet, the website keeps the current static copy, photos, hours, and phone number.
 
+If OKC Featured Photos or OKC Store Settings look empty, open the **Load Live Site** tab in Studio and click **Load Current Live Photos & Settings into Studio**. That copies the current live photos and store details into Studio with thumbnails and clear spot names, and it never overwrites edits the team already made.
+
 Before the team can sign in on a deployed site, add these CORS origins in the Sanity project with credentials allowed:
 
 - `http://localhost:3000`

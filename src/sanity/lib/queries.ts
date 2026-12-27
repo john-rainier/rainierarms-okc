@@ -8,6 +8,7 @@ export const STORE_SETTINGS_QUERY = defineQuery(`
     announcementLinkUrl,
     hoursOverride,
     phoneOverride,
+    emailOverride,
     heroEyebrowOverride,
     heroHeadlineOverride,
     heroSubheadlineOverride,

@@ -5,6 +5,7 @@ import { structureTool } from "sanity/structure";
 import { dataset, projectId } from "./src/sanity/env";
 import { schemaTypes } from "./src/sanity/schemaTypes";
 import { structure } from "./src/sanity/structure";
+import { loadLiveContentTool } from "./src/sanity/tools/loadLiveContent";
 
 const SINGLETONS = new Set(["okcStoreSettings"]);
 
@@ -18,6 +19,7 @@ export default defineConfig({
     structureTool({
       structure,
     }),
+    loadLiveContentTool(),
   ],
   schema: {
     types: schemaTypes,

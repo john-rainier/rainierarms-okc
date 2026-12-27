@@ -1,40 +1,87 @@
 import { defineField, defineType } from "sanity";
-import { seoField } from "@/sanity/schemaTypes/seo";
+import { LIVE_STORE_SETTINGS } from "@/sanity/liveContent";
 
 export const okcStoreSettings = defineType({
   name: "okcStoreSettings",
   title: "OKC Store Settings",
   type: "document",
   description:
-    "One shared settings page for the Oklahoma City store. Save a draft while you edit, then Publish when the website should update.",
+    "One shared settings page for the Oklahoma City store. Use the tabs across the top. Save a draft while you edit, then Publish when the website should update.",
+  groups: [
+    { name: "store", title: "Store Info & Hours", default: true },
+    { name: "promo", title: "Top Promo / Holiday Bar" },
+    { name: "hero", title: "Homepage Hero" },
+    { name: "seo", title: "Google SEO (Optional)" },
+  ],
   fields: [
     defineField({
+      name: "hoursOverride",
+      title: "Store Hours",
+      type: "string",
+      group: "store",
+      description:
+        "Shown in the footer, Contact page, Visit bar, and other store-info spots. Type the hours the way customers should read them. Example format: Mon–Sat 10:00 AM – 6:00 PM CT | Sun Closed",
+      placeholder: "Mon–Sat 10:00 AM – 6:00 PM CT | Sun Closed",
+      initialValue: LIVE_STORE_SETTINGS.hoursOverride,
+    }),
+    defineField({
+      name: "phoneOverride",
+      title: "Store Phone Number",
+      type: "string",
+      group: "store",
+      description:
+        "Shown in the header, homepage Call button, footer, Contact page, and Visit bar. Use the same display format customers should see.",
+      placeholder: "(405) 764-0750",
+      initialValue: LIVE_STORE_SETTINGS.phoneOverride,
+    }),
+    defineField({
+      name: "emailOverride",
+      title: "Store Email",
+      type: "string",
+      group: "store",
+      description:
+        "Shown in the footer and on the Contact page. Customers tap this to email the OKC store.",
+      placeholder: "storefrontokc@rainierarms.com",
+      initialValue: LIVE_STORE_SETTINGS.emailOverride,
+    }),
+    defineField({
       name: "announcementEnabled",
-      title: "Show announcement banner",
+      title: "Turn On Top Promo / Holiday Bar",
       type: "boolean",
-      description: "Turn this on to show a banner at the top of the website. Leave it off to hide the banner.",
+      group: "promo",
+      description:
+        "Shows a slim announcement strip at the very top of every page on rainierarmsokc.com (great for holiday hours, sales, or closures). Leave OFF when you don't need a banner.",
       initialValue: false,
     }),
     defineField({
       name: "announcementMessage",
-      title: "Announcement message",
+      title: "Promo / Holiday Bar Message",
       type: "text",
       rows: 3,
-      description: "Holiday hours, weather closures, or a short store update. Keep it to one or two sentences.",
+      group: "promo",
+      description:
+        "The sentence customers read in the slim bar at the very top of every page. Keep it to one or two sentences.",
+      placeholder: "Holiday hours: we close at 4:00 PM CT on Christmas Eve. Merry Christmas from the OKC team.",
       hidden: ({ document }) => !document?.announcementEnabled,
     }),
     defineField({
       name: "announcementLinkLabel",
-      title: "Announcement link label",
+      title: "Promo Bar Button Text",
       type: "string",
-      description: "Optional button text, such as “See holiday hours”.",
+      group: "promo",
+      description:
+        "Optional button on the right side of the top promo bar. Leave blank if the message does not need a button.",
+      placeholder: "See holiday hours",
       hidden: ({ document }) => !document?.announcementEnabled,
     }),
     defineField({
       name: "announcementLinkUrl",
-      title: "Announcement link URL",
+      title: "Promo Bar Button Link",
       type: "url",
-      description: "Optional. Use a full https:// link or a site path such as /events/.",
+      group: "promo",
+      description:
+        "Where the promo bar button should go. Use a site path such as /events/ or a full https:// link.",
+      placeholder: "/events/",
       hidden: ({ document }) => !document?.announcementEnabled,
       validation: (rule) =>
         rule.uri({
@@ -43,38 +90,43 @@ export const okcStoreSettings = defineType({
         }),
     }),
     defineField({
-      name: "hoursOverride",
-      title: "Store hours override",
-      type: "string",
-      description:
-        "Leave blank to keep the regular hours: Mon–Sat 10:00 AM – 6:00 PM CT | Sun Closed. Fill this in only when hours change.",
-    }),
-    defineField({
-      name: "phoneOverride",
-      title: "Phone override",
-      type: "string",
-      description: "Leave blank to keep (405) 764-0750. Use the same display format customers should see.",
-    }),
-    defineField({
       name: "heroEyebrowOverride",
-      title: "Homepage hero eyebrow",
+      title: "Small Label Above Main Headline",
       type: "string",
-      description: "Small label above the homepage headline. Leave blank to keep the current wording.",
+      group: "hero",
+      description: "Shown at the very top of the homepage over the hero background, above the main headline.",
+      placeholder: "Oklahoma City Retail Showroom & Gunsmith",
+      initialValue: LIVE_STORE_SETTINGS.heroEyebrowOverride,
     }),
     defineField({
       name: "heroHeadlineOverride",
-      title: "Homepage hero headline",
+      title: "Main Homepage Headline",
       type: "string",
-      description: "Main homepage headline. Leave blank to keep the current SEO headline.",
+      group: "hero",
+      description: "Shown at the very top of the homepage over the hero background. This is the large homepage title.",
+      placeholder: "Oklahoma City Gun Store, Gunsmithing & FFL Transfers",
+      initialValue: LIVE_STORE_SETTINGS.heroHeadlineOverride,
     }),
     defineField({
       name: "heroSubheadlineOverride",
-      title: "Homepage hero subheadline",
+      title: "Homepage Subtitle",
       type: "text",
       rows: 4,
-      description: "Paragraph under the homepage headline. Leave blank to keep the current copy.",
+      group: "hero",
+      description:
+        "Shown at the very top of the homepage over the hero background, in the paragraph under the main headline.",
+      placeholder:
+        "Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near Will Rogers World Airport.",
+      initialValue: LIVE_STORE_SETTINGS.heroSubheadlineOverride,
     }),
-    seoField,
+    defineField({
+      name: "seo",
+      title: "Google Search & Link Preview (Optional)",
+      type: "seo",
+      group: "seo",
+      description:
+        "Leave blank to use the site's automatic default SEO. These fields only change the homepage Google title, search snippet, and share image.",
+    }),
   ],
   preview: {
     prepare() {
