@@ -5,14 +5,15 @@ import { GoogleReviews } from "@/components/GoogleReviews";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { formatPostDate, getAllPosts } from "@/lib/posts";
 import { BUILD_GALLERY, SHOWCASE } from "@/lib/showcase";
 import {
   DIRECTIONS_URL,
+  formatStoreRatingLabel,
   STORE_HOURS,
   STORE_PHONE_DISPLAY,
   STORE_PHONE_TEL,
-  STORE_RATING,
 } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -22,8 +23,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
   const posts = getAllPosts().slice(0, 3);
+  const reviews = await getGoogleReviews();
+  const ratingLabel = formatStoreRatingLabel(reviews.rating, reviews.reviewCount, reviews.live);
 
   return (
     <>
@@ -46,7 +49,7 @@ export default function HomePage() {
           <p className="mt-6 max-w-2xl text-lg leading-8 text-bone/85">
             Rainier Arms Oklahoma City is a store built by and for firearm enthusiasts. We expanded
             from Washington into Oklahoma City in 2023 and opened a two-story flagship showroom near
-            Will Rogers World Airport. {STORE_RATING.label}.
+            Will Rogers World Airport. {ratingLabel}.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a className="btn btn-primary" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
@@ -77,7 +80,7 @@ export default function HomePage() {
           { label: "Founded", value: "Rainier Arms, 2005" },
           { label: "Heritage", value: "Built by and for firearm enthusiasts" },
           { label: "Origin", value: "Auburn, Washington" },
-          { label: "Rating", value: STORE_RATING.label },
+          { label: "Rating", value: ratingLabel },
         ]}
       />
 
@@ -110,7 +113,7 @@ export default function HomePage() {
         specs={[
           { label: "Facility", value: "Two-story flagship retail showroom" },
           { label: "Focus", value: "High-end rifles, pistols, optics, parts" },
-          { label: "Rating", value: STORE_RATING.label },
+          { label: "Rating", value: ratingLabel },
           { label: "Hours", value: STORE_HOURS.short },
         ]}
       />

@@ -11,7 +11,7 @@ const PLACE_FIELD_MASK =
   "id,displayName,formattedAddress,rating,userRatingCount,reviews,googleMapsUri";
 const SEARCH_FIELD_MASK =
   "places.id,places.displayName,places.formattedAddress,places.rating,places.userRatingCount,places.reviews,places.googleMapsUri";
-const MAX_REVIEWS = 6;
+const MAX_REVIEWS = 10;
 const MIN_FIVE_STAR_REVIEWS = 3;
 
 export type GoogleReviewCard = {

@@ -37,6 +37,15 @@ export const STORE_RATING = {
   label: "4.9 / 5 Stars (286+ Google Reviews)",
 } as const;
 
+export function formatStoreRatingLabel(
+  rating: number,
+  reviewCount: number,
+  live: boolean,
+): string {
+  const countLabel = live ? `${reviewCount}` : `${reviewCount}+`;
+  return `${rating.toFixed(1)} / 5 Stars (${countLabel} Google Reviews)`;
+}
+
 export const GA_MEASUREMENT_ID = "G-SHE2GSYCKR";
 
 /** Careers applications are delivered here. */
