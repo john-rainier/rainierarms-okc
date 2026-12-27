@@ -83,48 +83,50 @@ export async function Footer() {
   const ratingLabel = formatStoreRatingLabel(reviews.rating, reviews.reviewCount, reviews.live);
 
   return (
-    <footer className="border-t border-hairline bg-charcoal">
-      <div className="container-pad grid items-start gap-x-10 gap-y-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12">
-        <div className="min-w-0">
-          <p className="kicker">Flagship Showroom</p>
-          <h2 className="display mt-3 text-[clamp(1.85rem,2.6vw,2.45rem)]">{SITE_NAME}</h2>
-          <p className="mt-3 font-mono text-xs tracking-[0.16em] text-steel uppercase">
-            Pursue with Passion
-          </p>
-          <p className="mt-4 max-w-sm text-sm leading-7 text-bone/75">
-            High-end firearms, Staccato and Nighthawk pistols, suppressors, FFL transfers, and on-site
-            gunsmithing in southwest Oklahoma City.
-          </p>
-          <p className="mt-4 font-mono text-sm leading-6">{ratingLabel}</p>
-        </div>
-
-        <div className="min-w-0">
-          <p className="kicker">Visit</p>
-          <div className="footer-visit mt-4 flex flex-col gap-2.5 text-sm leading-6">
-            <p>{STORE_ADDRESS.full}</p>
-            <a className="w-fit hover:text-white" href={`tel:${STORE_PHONE_TEL}`}>
-              {STORE_PHONE_DISPLAY}
-            </a>
-            <a className="w-fit break-all hover:text-white" href={`mailto:${STORE_EMAIL}`}>
-              {STORE_EMAIL}
-            </a>
-            <p>{STORE_HOURS.display}</p>
-            <a
-              className="mt-1 w-fit underline underline-offset-4 hover:text-white"
-              href={DIRECTIONS_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Directions
-            </a>
+    <footer className="footer-site">
+      <div className="footer-camo">
+        <div className="container-pad grid items-start gap-x-10 gap-y-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12">
+          <div className="min-w-0">
+            <p className="kicker">Flagship Showroom</p>
+            <h2 className="display mt-3 text-[clamp(1.85rem,2.6vw,2.45rem)]">{SITE_NAME}</h2>
+            <p className="mt-3 font-mono text-xs tracking-[0.16em] text-steel uppercase">
+              Pursue with Passion
+            </p>
+            <p className="mt-4 max-w-sm text-sm leading-7 text-bone/90">
+              High-end firearms, Staccato and Nighthawk pistols, suppressors, FFL transfers, and on-site
+              gunsmithing in southwest Oklahoma City.
+            </p>
+            <p className="mt-4 font-mono text-sm leading-6">{ratingLabel}</p>
           </div>
-        </div>
 
-        <FooterLinkColumn kicker="Store" links={FOOTER_STORE_LINKS} />
-        <FooterLinkColumn kicker="Info" links={FOOTER_INFO_LINKS} />
+          <div className="min-w-0">
+            <p className="kicker">Visit</p>
+            <div className="footer-visit mt-4 flex flex-col gap-2.5 text-sm leading-6">
+              <p>{STORE_ADDRESS.full}</p>
+              <a className="w-fit hover:text-white" href={`tel:${STORE_PHONE_TEL}`}>
+                {STORE_PHONE_DISPLAY}
+              </a>
+              <a className="w-fit break-all hover:text-white" href={`mailto:${STORE_EMAIL}`}>
+                {STORE_EMAIL}
+              </a>
+              <p>{STORE_HOURS.display}</p>
+              <a
+                className="mt-1 w-fit underline underline-offset-4 hover:text-white"
+                href={DIRECTIONS_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Directions
+              </a>
+            </div>
+          </div>
+
+          <FooterLinkColumn kicker="Store" links={FOOTER_STORE_LINKS} />
+          <FooterLinkColumn kicker="Info" links={FOOTER_INFO_LINKS} />
+        </div>
       </div>
 
-      <div className="container-pad flex flex-col gap-4 border-t border-hairline py-5 text-xs text-steel sm:flex-row sm:items-center sm:justify-between">
+      <div className="footer-legal container-pad flex flex-col gap-4 border-t border-hairline py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
         <p>© 2027 Rainier Arms Oklahoma City. All rights reserved.</p>
         <div className="footer-social flex items-center gap-1 self-end sm:self-auto">
           {SOCIAL_LINKS.map((link) => (
