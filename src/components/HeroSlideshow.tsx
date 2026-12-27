@@ -243,7 +243,7 @@ export function HeroSlideshow() {
 
       <div
         key={lockTick}
-        className={`hero-plane hero-plane-optic pointer-events-none absolute ${lockTick > 0 && !reducedMotion ? "is-locking" : ""}`}
+        className={`hero-plane hero-plane-optic pointer-events-none absolute hidden sm:block ${lockTick > 0 && !reducedMotion ? "is-locking" : ""}`}
         aria-hidden="true"
       >
         <svg className="hero-optic-svg" viewBox="0 0 220 220" fill="none">
