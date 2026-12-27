@@ -210,6 +210,22 @@ img:not([data-nimg]) {
   padding-inline: clamp(1.1rem, 4vw, 3.5rem);
 }
 
+.footer-social a {
+  color: color-mix(in srgb, var(--bone) 78%, var(--steel));
+}
+
+.footer-social a:hover,
+.footer-social a:focus-visible {
+  color: #db001f;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible,
+.footer-visit a:hover,
+.footer-visit a:focus-visible {
+  color: white;
+}
+
 .reviews-carousel {
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;

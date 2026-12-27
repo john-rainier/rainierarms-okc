@@ -58,12 +58,14 @@ export const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Rainier+Arms+OKC+3208+Cooke+Way+Oklahoma+City+OK+73179";
 
 export const SOCIAL_LINKS = [
-  { label: "Instagram", href: "https://www.instagram.com/rainierarms_okc/" },
-  { label: "Facebook", href: "https://www.facebook.com/Rainierarms/" },
-  { label: "YouTube", href: "https://www.youtube.com/rainierarms" },
-  { label: "X", href: "https://x.com/rainierarms" },
-  { label: "Yelp", href: "https://www.yelp.com/biz/rainier-arms-okc-oklahoma-city" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/rainierarms_okc/" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/Rainierarms/" },
+  { id: "youtube", label: "YouTube", href: "https://www.youtube.com/rainierarms" },
+  { id: "x", label: "X", href: "https://x.com/rainierarms" },
+  { id: "yelp", label: "Yelp", href: "https://www.yelp.com/biz/rainier-arms-okc-oklahoma-city" },
 ] as const;
+
+export type SocialNetwork = (typeof SOCIAL_LINKS)[number]["id"];
 
 export const TRANSFER_FEES = {
   nonNfa: "$35",
@@ -83,13 +85,16 @@ export const NAV_LINKS = [
   { href: "/contact/", label: "Contact" },
 ] as const;
 
-export const FOOTER_LINKS = [
+export const FOOTER_STORE_LINKS = [
   { href: "/showroom/", label: "Showroom" },
   { href: "/brands/", label: "Top Brands" },
   { href: "/staccato/", label: "Staccato" },
   { href: "/suppressors/", label: "Suppressors" },
   { href: "/gunsmithing/", label: "Gunsmithing" },
   { href: "/ffl-transfers/", label: "FFL Transfers" },
+] as const;
+
+export const FOOTER_INFO_LINKS = [
   { href: "/events/", label: "Events" },
   { href: "/blog/", label: "Blog" },
   { href: "/about/", label: "About" },
