@@ -16,9 +16,9 @@
   --color-steel: var(--steel);
   --color-crimson: var(--crimson);
   --color-hairline: var(--hairline);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-archivo);
   --font-display: var(--font-archivo);
-  --font-mono: var(--font-jetbrains);
+  --font-mono: var(--font-martian);
 }
 
 * {
@@ -33,7 +33,7 @@ body {
   margin: 0;
   background: var(--graphite);
   color: var(--bone);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-archivo), "Archivo", sans-serif;
   text-rendering: optimizeLegibility;
 }
 
@@ -53,15 +53,19 @@ img:not([data-nimg]) {
 }
 
 .display {
-  font-family: var(--font-archivo), Impact, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 0.92;
+  font-family: var(--font-archivo), "Archivo", sans-serif;
+  font-weight: 800;
+  hyphens: none;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  overflow-wrap: break-word;
+  text-transform: uppercase;
   text-wrap: balance;
+  word-break: normal;
 }
 
 .kicker {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-family: var(--font-martian), ui-monospace, monospace;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -81,7 +85,7 @@ img:not([data-nimg]) {
     padding: 0.85rem 1.25rem;
     border: 1px solid transparent;
     border-radius: 2px;
-    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-family: var(--font-martian), ui-monospace, monospace;
     font-size: 0.78rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -126,7 +130,7 @@ img:not([data-nimg]) {
 }
 
 .spec-table dt {
-  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-family: var(--font-martian), ui-monospace, monospace;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;

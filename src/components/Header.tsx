@@ -11,16 +11,24 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-hairline bg-graphite/90 backdrop-blur-md">
       <div className="container-pad flex h-[72px] items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <Image src="/brand/okc-logo.png" alt="Rainier Arms OKC" width={52} height={52} className="h-11 w-11 object-contain" />
+        <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
+          <Image src="/brand/okc-logo.png" alt="Rainier Arms OKC" width={52} height={52} className="h-11 w-11 shrink-0 object-contain" />
           <span className="leading-tight">
-            <span className="block font-display text-lg tracking-tight">Rainier Arms</span>
-            <span className="kicker">Oklahoma City</span>
+            <span className="block whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-[0.16em] text-bone sm:text-base">
+              Rainier Arms
+            </span>
+            <span className="block whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-bone/80">
+              Oklahoma City
+            </span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-4 xl:flex">
+        <nav className="hidden items-center gap-3 xl:flex xl:gap-4">
           {NAV_LINKS.map((link) => (
-            <Link key={link.href} href={link.href} className="kicker hover:text-bone">
+            <Link
+              key={link.href}
+              href={link.href}
+              className="whitespace-nowrap text-[13px] font-semibold uppercase tracking-[0.1em] text-bone hover:text-crimson"
+            >
               {link.label}
             </Link>
           ))}
