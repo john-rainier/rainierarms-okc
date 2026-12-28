@@ -45,12 +45,6 @@ export default async function AboutPage() {
         imageAlt={SHOWCASE.buildingWide.alt}
         href="/contact/"
         cta="Visit the Store"
-        specs={[
-          { label: "Opened", value: "Rainier Arms OKC flagship showroom" },
-          { label: "Company", value: "Founded 2005" },
-          { label: "Rating", value: ratingLabel },
-          { label: "Hours", value: contact.hoursDisplay },
-        ]}
       />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
         <div className="space-y-5 text-base leading-8 text-bone/80">

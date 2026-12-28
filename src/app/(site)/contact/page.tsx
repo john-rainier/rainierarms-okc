@@ -43,12 +43,6 @@ export default async function ContactPage() {
         imageAlt={SHOWCASE.buildingEntrance.alt}
         href={DIRECTIONS_URL}
         cta="Get Directions"
-        specs={[
-          { label: "Address", value: STORE_ADDRESS.full },
-          { label: "Phone", value: contact.phoneDisplay },
-          { label: "Email", value: contact.emailDisplay },
-          { label: "Hours", value: contact.hoursDisplay },
-        ]}
       />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
         <div>

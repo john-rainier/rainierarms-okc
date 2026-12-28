@@ -72,8 +72,7 @@ export default async function FflTransfersPage() {
           </div>
           <SpecTable
             rows={[
-              { label: TRANSFER_FEES.nonNfaLabel, value: TRANSFER_FEES.nonNfa },
-              { label: TRANSFER_FEES.nfaLabel, value: TRANSFER_FEES.nfa },
+              { label: "Ship to", value: "Rainier Arms OKC, 3208 Cooke Way, Oklahoma City, OK 73179" },
               { label: "FFL", value: "Inbound transfers accepted" },
               { label: "Call first", value: contact.phoneDisplay },
               { label: "Bring", value: "Government ID and any required paperwork" },
@@ -90,9 +89,9 @@ export default async function FflTransfersPage() {
         image={SHOWCASE.packedShowroomCounter.src}
         imageAlt={SHOWCASE.packedShowroomCounter.alt}
         specs={[
-          { label: "Non-NFA", value: `${TRANSFER_FEES.nonNfa} firearm transfer` },
-          { label: "NFA / Class 3", value: `${TRANSFER_FEES.nfa} suppressor, SBR, and similar` },
-          { label: "Address", value: "3208 Cooke Way, Oklahoma City, OK 73179" },
+          { label: "Ship to", value: "Rainier Arms OKC, 3208 Cooke Way" },
+          { label: "After arrival", value: "We contact you for pickup" },
+          { label: "Bring", value: "Government ID and required paperwork" },
           { label: "Phone", value: contact.phoneDisplay },
         ]}
       />
@@ -102,14 +101,13 @@ export default async function FflTransfersPage() {
         tone="charcoal"
         kicker="While You Are Here"
         title="Transfers, optics, and a suppressor conversation"
-        body="Most transfer customers also use the visit to handle optics, magazines, or a suppressor conversation. The showroom is built for that kind of one-stop stop. NFA / Class 3 transfers, including suppressors and SBRs, are $75."
+        body="Most transfer customers also use the visit to handle optics, magazines, or a suppressor conversation. The showroom is built for that kind of one-stop shop."
         image={SHOWCASE.suppressors.src}
         imageAlt={SHOWCASE.suppressors.alt}
         href="/suppressors/"
         cta="Suppressors & NFA"
         specs={[
-          { label: "Non-NFA transfer", value: TRANSFER_FEES.nonNfa },
-          { label: "NFA / Class 3 transfer", value: TRANSFER_FEES.nfa },
+          { label: "On the floor", value: "Optics, magazines, and suppressors" },
           { label: "Hours", value: contact.hoursShort },
           { label: "Ask", value: contact.phoneDisplay },
         ]}
@@ -142,10 +140,10 @@ export default async function FflTransfersPage() {
           <p className="kicker mb-4">OKC details</p>
           <SpecTable
             rows={[
-              { label: TRANSFER_FEES.nonNfaLabel, value: TRANSFER_FEES.nonNfa },
-              { label: TRANSFER_FEES.nfaLabel, value: TRANSFER_FEES.nfa },
+              { label: "Address", value: "3208 Cooke Way, Oklahoma City, OK 73179" },
               { label: "Call first", value: contact.phoneDisplay },
               { label: "Hours", value: contact.hoursDisplay },
+              { label: "Bring", value: "Government ID and any required paperwork" },
             ]}
           />
         </aside>

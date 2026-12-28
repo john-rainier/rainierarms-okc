@@ -4,11 +4,11 @@ import { PageHero } from "@/components/PageHero";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
-import { getFeaturedPhotoMap, getStoreContact, resolveGallery, resolvePhoto } from "@/lib/cms";
+import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
 import { SHOWROOM_FAQS } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
-import { SHOWCASE } from "@/lib/showcase";
+import { SHOWCASE, SHOWROOM_GALLERY } from "@/lib/showcase";
 
 export const metadata = pageMetadata({
   title: "OKC Showroom, Custom Builds & Featured Firearms",
@@ -51,7 +51,7 @@ export default async function ShowroomPage() {
       <SplitSection
         kicker="01  /  Custom ARs"
         title="Textured builds with a hard-use finish"
-        body="Custom AR work at OKC starts with the rifle in your hands. Compare furniture, triggers, and furniture texture, then let the bench finish the setup."
+        body="Custom AR work at OKC starts with the rifle in your hands. Compare ergonomics, triggers, and grip texture, then let the bench finish the setup."
         image={customAr.src}
         imageAlt={customAr.alt}
         imageObjectPosition={customAr.objectPosition}
@@ -147,7 +147,7 @@ export default async function ShowroomPage() {
       <PhotoMosaic
         kicker="Gallery"
         title="Custom builds and product photos"
-        images={resolveGallery(photos)}
+        images={SHOWROOM_GALLERY}
       />
 
       <section className="container-pad pb-20 pt-16">

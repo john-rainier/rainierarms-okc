@@ -32,8 +32,8 @@ export default async function BrandsPage() {
         kicker="Top Brands · Oklahoma City"
         title="Top brands we carry"
         body="Rainier Arms Oklahoma City stocks the pistols, rifles, suppressors, and optics enthusiasts actually ask to handle. Walk the floor, compare the names below, and talk with staff who shoot what they sell."
-        image={SHOWCASE.showroomCounter.src}
-        imageAlt={SHOWCASE.showroomCounter.alt}
+        image={SHOWCASE.mezzanine.src}
+        imageAlt={SHOWCASE.mezzanine.alt}
       />
       <VisitBar />
 

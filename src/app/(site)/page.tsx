@@ -14,8 +14,10 @@ import {
   getStoreContact,
   getStoreSettings,
   metadataWithSeo,
+  photoIdentity,
   resolveGallery,
   resolvePhoto,
+  takeUniquePhoto,
 } from "@/lib/cms";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
@@ -58,14 +60,75 @@ export default async function HomePage() {
       objectPosition: photo.objectPosition,
     };
   });
-  const aboutPhoto = resolvePhoto(photos, "home-about", SHOWCASE.packedShowroomFloor);
-  const flagshipPhoto = resolvePhoto(photos, "home-flagship", SHOWCASE.showroomCounter);
-  const showroomPhoto = resolvePhoto(photos, "home-showroom", SHOWCASE.packedShowroomCounter);
-  const brandsPhoto = resolvePhoto(photos, "home-brands", SHOWCASE.customAr);
-  const suppressorsPhoto = resolvePhoto(photos, "home-suppressors", SHOWCASE.customArSuppressed);
-  const staccatoPhoto = resolvePhoto(photos, "home-staccato", SHOWCASE.staccatoSilverOptics);
-  const gunsmithingPhoto = resolvePhoto(photos, "home-gunsmithing", SHOWCASE.showroomSuppressed2);
-  const communityPhoto = resolvePhoto(photos, "home-community", SHOWCASE.carsCalibers1);
+  const usedPhotos = new Set<string>();
+  for (const slide of heroSlides) {
+    usedPhotos.add(slide.src);
+    usedPhotos.add(photoIdentity(slide.src));
+  }
+  const aboutPhoto = takeUniquePhoto(
+    usedPhotos,
+    resolvePhoto(photos, "home-about", SHOWCASE.mezzanine),
+    SHOWCASE.mezzanine,
+  );
+  const flagshipPhoto = takeUniquePhoto(
+    usedPhotos,
+    resolvePhoto(photos, "home-flagship", SHOWCASE.buildingWide),
+    SHOWCASE.buildingWide,
+  );
+  const showroomPhoto = takeUniquePhoto(
+    usedPhotos,
+    resolvePhoto(photos, "home-showroom", SHOWCASE.packedShowroomCounter),
+    SHOWCASE.packedShowroomCounter,
+  );
+  const brandsPhoto = takeUniquePhoto(
+    usedPhotos,
+    resolvePhoto(photos, "home-brands", SHOWCASE.customAr),
+    SHOWCASE.customAr,
+  );
+  const suppressorsPhoto = takeUniquePhoto(
+    usedPhotos,
+    resolvePhoto(photos, "home-suppressors", SHOWCASE.customArSuppressed),
+    SHOWCASE.customArSuppressed,
+  );
+  const staccatoPhoto = takeUniquePhoto(
+    usedPhotos,
+    resolvePhoto(photos, "home-staccato", SHOWCASE.staccatoSilverOptics),
+    SHOWCASE.staccatoSilverOptics,
+  );
+  const gunsmithingPhoto = takeUniquePhoto(
+    usedPhotos,
+    resolvePhoto(photos, "home-gunsmithing", SHOWCASE.showroomSuppressed2),
+    SHOWCASE.showroomSuppressed2,
+  );
+  const communityPhoto = takeUniquePhoto(
+    usedPhotos,
+    resolvePhoto(photos, "home-community", SHOWCASE.carsCalibers1),
+    SHOWCASE.carsCalibers1,
+  );
+  for (const post of latestPosts) {
+    usedPhotos.add(post.featuredImage);
+    usedPhotos.add(photoIdentity(post.featuredImage));
+  }
+  const galleryImages = resolveGallery(photos)
+    .map((image) => {
+      const isRepeatedStaccatoPair =
+        image.src.includes("staccato-pair") ||
+        image.src.includes("db9c5fbc07a409f312ecb642522c2daf91515fe3") ||
+        /two staccato 2011 pistols/i.test(image.alt);
+      if (!isRepeatedStaccatoPair) return image;
+      return {
+        src: SHOWCASE.buildingEntrance.src,
+        alt: SHOWCASE.buildingEntrance.alt,
+        label: "Storefront",
+      };
+    })
+    .filter((image) => {
+      const identity = photoIdentity(image.src);
+      if (usedPhotos.has(image.src) || usedPhotos.has(identity)) return false;
+      usedPhotos.add(image.src);
+      usedPhotos.add(identity);
+      return true;
+    });
 
   return (
     <>
@@ -248,7 +311,7 @@ export default async function HomePage() {
       <PhotoMosaic
         kicker="Featured Firearms"
         title="The OKC floor, up close"
-        images={resolveGallery(photos)}
+        images={galleryImages}
       />
 
       <section className="border-t border-hairline bg-charcoal">
