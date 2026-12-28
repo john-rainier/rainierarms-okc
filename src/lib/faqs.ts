@@ -79,7 +79,7 @@ export const GUNSMITHING_FAQS: FaqItem[] = [
   {
     question: "Do you offer Cerakote, pin-and-weld, or slide milling?",
     answer:
-      "Those jobs are coordinated off site. Rainier Arms OKC still manages the process from drop-off to pickup so you are not chasing vendors yourself.",
+      "Those jobs are coordinated off site.",
   },
   {
     question: "How long does gunsmithing take?",

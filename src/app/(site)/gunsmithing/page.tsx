@@ -84,14 +84,11 @@ export default async function GunsmithingPage() {
               Cerakote, pinning and welding, and slide milling are handled off site. We still manage
               the entire process from drop-off to pickup so you are not chasing vendors yourself.
               Posted bench prices start at $15. Open the{" "}
-              <Link href={GUNSMITHING_PRICING_PATH} className="underline decoration-crimson/70 underline-offset-4">
+              <Link href={GUNSMITHING_PRICING_PATH} className="inline-prose-link">
                 full Oklahoma City price list
               </Link>{" "}
               for every published job, or{" "}
-              <a
-                href={GUNSMITHING_PRICE_SHEET_HREF}
-                className="underline decoration-crimson/70 underline-offset-4"
-              >
+              <a href={GUNSMITHING_PRICE_SHEET_HREF} className="inline-prose-link">
                 download the PDF
               </a>{" "}
               before you visit 3208 Cooke Way.
