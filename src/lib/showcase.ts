@@ -106,7 +106,7 @@ export const BUILD_GALLERY: ShowcaseImage[] = [
   { ...SHOWCASE.staccatoLineup, label: "Staccato lineup" },
   { ...SHOWCASE.custom2011, label: "Custom 2011" },
   { ...SHOWCASE.engraved2011, label: "Engraved 2011" },
-  { ...SHOWCASE.staccatoPair, label: "Staccato pair" },
+  { ...SHOWCASE.buildingEntrance, label: "Storefront" },
   { ...SHOWCASE.staccatoBooths, label: "Demo booths" },
   { ...SHOWCASE.huxwrxDemoTable, label: "HUXWRX demo" },
 ];

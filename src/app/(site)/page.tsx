@@ -105,13 +105,30 @@ export default async function HomePage() {
     resolvePhoto(photos, "home-community", SHOWCASE.carsCalibers1),
     SHOWCASE.carsCalibers1,
   );
-  const galleryImages = resolveGallery(photos).filter((image) => {
-    const identity = photoIdentity(image.src);
-    if (usedPhotos.has(image.src) || usedPhotos.has(identity)) return false;
-    usedPhotos.add(image.src);
-    usedPhotos.add(identity);
-    return true;
-  });
+  for (const post of latestPosts) {
+    usedPhotos.add(post.featuredImage);
+    usedPhotos.add(photoIdentity(post.featuredImage));
+  }
+  const galleryImages = resolveGallery(photos)
+    .map((image) => {
+      const isRepeatedStaccatoPair =
+        image.src.includes("staccato-pair") ||
+        image.src.includes("db9c5fbc07a409f312ecb642522c2daf91515fe3") ||
+        /two staccato 2011 pistols/i.test(image.alt);
+      if (!isRepeatedStaccatoPair) return image;
+      return {
+        src: SHOWCASE.buildingEntrance.src,
+        alt: SHOWCASE.buildingEntrance.alt,
+        label: "Storefront",
+      };
+    })
+    .filter((image) => {
+      const identity = photoIdentity(image.src);
+      if (usedPhotos.has(image.src) || usedPhotos.has(identity)) return false;
+      usedPhotos.add(image.src);
+      usedPhotos.add(identity);
+      return true;
+    });
 
   return (
     <>

@@ -44,7 +44,7 @@ export const PHOTO_SLOTS = [
   { title: "Homepage — Gallery Photo 4 (Staccato Lineup)", value: "gallery-4" },
   { title: "Homepage — Gallery Photo 5 (Custom 2011)", value: "gallery-5" },
   { title: "Homepage — Gallery Photo 6 (Engraved 2011)", value: "gallery-6" },
-  { title: "Homepage — Gallery Photo 7 (Staccato Pair)", value: "gallery-7" },
+  { title: "Homepage — Gallery Photo 7 (Storefront)", value: "gallery-7" },
   { title: "Homepage — Gallery Photo 8 (Demo Booths)", value: "gallery-8" },
   { title: "Homepage — Gallery Photo 9 (HUXWRX Demo)", value: "gallery-9" },
   { title: "Showroom — Page Hero Background", value: "showroom-hero" },
