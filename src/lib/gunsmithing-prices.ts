@@ -205,14 +205,14 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
     previewSummary: "Drop-in and fitted forced-reset trigger installs for compatible hosts.",
     startingAt: "$35",
     previewImage: {
-      src: "/images/showcase/okc-engraved-2011-pistol-1.jpg",
-      alt: "Engraved blue 2011 pistol with a Trijicon SRO red dot, shown in profile at Rainier Arms OKC",
-      objectPosition: "center 46%",
+      src: "/images/showcase/okc-frt-shooter-range.jpg",
+      alt: "Shooter firing an AR-15 at an outdoor range, muzzle smoke drifting downrange",
+      objectPosition: "40% 40%",
     },
     bannerImage: {
-      src: "/images/showcase/okc-engraved-2011-pistol-1.jpg",
-      alt: "Engraved 2011 pistol with optic, ready for trigger and fire-control work at Rainier Arms OKC",
-      objectPosition: "center 50%",
+      src: "/images/showcase/okc-frt-shooter-range.jpg",
+      alt: "Operator running an AR-15 at the range, the kind of rifle we fit with forced-reset triggers at Rainier Arms OKC",
+      objectPosition: "40% 45%",
     },
     items: [
       { name: "Atrius Drop-In", price: { kind: "fixed", amount: 35, display: "$35" } },
