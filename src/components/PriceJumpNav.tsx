@@ -3,8 +3,24 @@
 import { useEffect, useState } from "react";
 import { GUNSMITHING_PRICE_GROUPS } from "@/lib/gunsmithing-prices";
 
+function stickyOffset() {
+  const headerH =
+    Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) ||
+    72;
+  const jump = document.querySelector(".price-jump-bar");
+  const jumpH = jump instanceof HTMLElement ? jump.getBoundingClientRect().height : 66;
+  return headerH + jumpH;
+}
+
 export function PriceJumpNav() {
   const [activeId, setActiveId] = useState(GUNSMITHING_PRICE_GROUPS[0]?.id ?? "");
+
+  useEffect(() => {
+    const active = document.querySelector(".price-jump-pill.is-active");
+    if (active instanceof HTMLElement) {
+      active.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    }
+  }, [activeId]);
 
   useEffect(() => {
     const sections = GUNSMITHING_PRICE_GROUPS.map((group) =>
@@ -13,35 +29,34 @@ export function PriceJumpNav() {
 
     if (sections.length === 0) return;
 
+    const syncActive = () => {
+      const offset = stickyOffset() + 8;
+      let current = sections[0]?.id ?? "";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= offset) {
+          current = section.id;
+        }
+      }
+      setActiveId(current);
+    };
+
     const syncFromHash = () => {
       const hash = window.location.hash.replace("#", "");
       if (hash && sections.some((section) => section.id === hash)) {
         setActiveId(hash);
+      } else {
+        syncActive();
       }
     };
 
     syncFromHash();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          setActiveId(visible.target.id);
-        }
-      },
-      {
-        rootMargin: "-30% 0px -55% 0px",
-        threshold: [0.15, 0.35, 0.6],
-      },
-    );
-
-    sections.forEach((section) => observer.observe(section));
+    window.addEventListener("scroll", syncActive, { passive: true });
+    window.addEventListener("resize", syncActive);
     window.addEventListener("hashchange", syncFromHash);
 
     return () => {
-      observer.disconnect();
+      window.removeEventListener("scroll", syncActive);
+      window.removeEventListener("resize", syncActive);
       window.removeEventListener("hashchange", syncFromHash);
     };
   }, []);

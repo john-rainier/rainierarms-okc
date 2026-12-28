@@ -54,12 +54,12 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
     startingAt: "$15",
     previewImage: {
       src: "/images/showcase/okc-custom-ar-suppressed-2.jpg",
-      alt: "FDE AR-15 with optic, vertical grip, and suppressor in a studio shot at Rainier Arms OKC",
+      alt: "FDE AR-15 with optic, vertical grip, and suppressor photographed at Rainier Arms OKC",
       objectPosition: "center center",
     },
     bannerImage: {
       src: "/images/showcase/okc-custom-ar-build-1.jpg",
-      alt: "Custom AR-15 with textured furniture resting on a weathered ammo crate",
+      alt: "Custom AR-15 with textured furniture resting on a weathered ammo crate at Rainier Arms OKC",
       objectPosition: "center 45%",
     },
     items: [
@@ -103,12 +103,12 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
     startingAt: "$25",
     previewImage: {
       src: "/images/showcase/okc-showroom-counter-1.jpg",
-      alt: "OKC showroom glass counter packed with optics, red dots, and accessories",
+      alt: "Glass showroom counter packed with optics, red dots, and accessories at Rainier Arms OKC",
       objectPosition: "center 62%",
     },
     bannerImage: {
       src: "/images/showcase/okc-2011-silver-optics.jpg",
-      alt: "Silver-slide 2011 pistol with a red dot optic and weapon light",
+      alt: "Silver-slide 2011 pistol with a red dot optic and weapon light at Rainier Arms OKC",
       objectPosition: "center 48%",
     },
     items: [
@@ -127,12 +127,12 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
     startingAt: "$15",
     previewImage: {
       src: "/images/showcase/okc-staccato-suppressed-1.jpg",
-      alt: "Staccato 2011 P with red dot, weapon light, and suppressor on a wood bench",
+      alt: "Staccato 2011 P with red dot, weapon light, and suppressor on a wood bench at Rainier Arms OKC",
       objectPosition: "center 42%",
     },
     bannerImage: {
       src: "/images/showcase/okc-custom-2011-pistol-1.jpg",
-      alt: "Black custom 2011 with red dot and gold magazine on a star-cut metal plate",
+      alt: "Black custom 2011 with red dot and gold magazine on a star-cut metal plate at Rainier Arms OKC",
       objectPosition: "center 40%",
     },
     items: [
@@ -152,13 +152,13 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
     startingAt: "$25",
     previewImage: {
       src: "/images/showcase/okc-staccato-pair-1.jpg",
-      alt: "Two Staccato 2011 pistols, one with a weapon light, resting on a dark mat",
+      alt: "Two Staccato 2011 pistols, one with a weapon light, resting on a dark mat at Rainier Arms OKC",
       objectPosition: "center center",
     },
     bannerImage: {
-      src: "/images/showcase/okc-staccato-pair-1.jpg",
-      alt: "Pair of Staccato 2011 pistols on a dark mat after bench work",
-      objectPosition: "center 55%",
+      src: "/images/okc-suppressors.jpg",
+      alt: "Suppressors and a rifle laid out on the counter at Rainier Arms OKC",
+      objectPosition: "center 48%",
     },
     items: [
       { name: "Field Strip & Clean", price: { kind: "range", min: 25, max: 60, display: "$25–60" } },
@@ -179,12 +179,12 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
     startingAt: "$25",
     previewImage: {
       src: "/images/okc-showroom-empty.jpg",
-      alt: "Empty two-story Rainier Arms OKC showroom floor and gunsmithing retail space",
+      alt: "Empty two-story showroom floor and gunsmithing retail space at Rainier Arms OKC",
       objectPosition: "center 58%",
     },
     bannerImage: {
       src: "/images/okc-showroom-floor.jpg",
-      alt: "Open Rainier Arms OKC showroom floor looking toward the mezzanine and rifle wall",
+      alt: "Open showroom floor looking toward the mezzanine and rifle wall at Rainier Arms OKC",
       objectPosition: "center 48%",
     },
     items: [
@@ -206,12 +206,12 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
     startingAt: "$35",
     previewImage: {
       src: "/images/showcase/okc-engraved-2011-pistol-1.jpg",
-      alt: "Engraved blue 2011 pistol with a Trijicon SRO red dot, shown in profile",
+      alt: "Engraved blue 2011 pistol with a Trijicon SRO red dot, shown in profile at Rainier Arms OKC",
       objectPosition: "center 46%",
     },
     bannerImage: {
       src: "/images/showcase/okc-engraved-2011-pistol-1.jpg",
-      alt: "Engraved 2011 pistol with optic, ready for trigger and fire-control work",
+      alt: "Engraved 2011 pistol with optic, ready for trigger and fire-control work at Rainier Arms OKC",
       objectPosition: "center 50%",
     },
     items: [

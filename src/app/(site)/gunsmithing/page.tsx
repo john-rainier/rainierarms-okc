@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { GunsmithingPricePreview } from "@/components/GunsmithingPricePreview";
 import { JsonLd } from "@/components/JsonLd";
@@ -41,7 +42,7 @@ export default async function GunsmithingPage() {
         title="Gunsmithing and custom AR builds in OKC"
         body="Bring the rifle or pistol to 3208 Cooke Way. We install triggers, sights, and optics, build ARs, and coordinate Cerakote, pin-and-weld, and slide milling when the job needs a specialist."
         image={SHOWCASE.customAr.src}
-        imageAlt="Custom AR-15 with textured finish resting on a weathered ammo crate at Rainier Arms OKC"
+        imageAlt="Custom AR-15 with textured furniture resting on a weathered ammo crate at Rainier Arms OKC"
         secondaryCta={{ href: GUNSMITHING_PRICING_PATH, label: "View Pricing" }}
       />
       <VisitBar />
@@ -50,7 +51,7 @@ export default async function GunsmithingPage() {
         title="A finished AR on the bench"
         body="Custom AR builds at OKC are meant to be handled. Texture, furniture, and a complete setup matter as much as the parts list."
         image={SHOWCASE.customArSuppressed.src}
-        imageAlt="Tan suppressed AR with holographic sight and suppressed pistol on a wood bench"
+        imageAlt="Tan suppressed AR-15 with holographic sight and a suppressed pistol on a wood bench at Rainier Arms OKC"
         specs={[
           { label: "Builds", value: "Custom AR rifles and pistols" },
           { label: "On site", value: "Optics, lights, triggers" },
@@ -63,7 +64,7 @@ export default async function GunsmithingPage() {
         title="Counter displays ready to compare"
         body="Suppressed ARs on the OKC counter let you compare optic height, light placement, and furniture before the gunsmith starts work."
         image={SHOWCASE.showroomSuppressed2.src}
-        imageAlt="Black suppressed AR with magnifier and light on a showroom counter stand"
+        imageAlt="Black suppressed AR with magnifier and light on a showroom counter stand at Rainier Arms OKC"
         specs={[
           { label: "Display", value: "Showroom counter rifles" },
           { label: "Ask", value: contact.phoneDisplay },
@@ -79,6 +80,11 @@ export default async function GunsmithingPage() {
             <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
               Cerakote, pinning and welding, and slide milling are handled off site. We still manage
               the entire process from drop-off to pickup so you are not chasing vendors yourself.
+              Posted bench prices start at $15. Open the{" "}
+              <Link href={GUNSMITHING_PRICING_PATH} className="underline decoration-crimson/70 underline-offset-4">
+                full Oklahoma City price list
+              </Link>{" "}
+              for every published job, or download the PDF before you visit 3208 Cooke Way.
             </p>
           </article>
           <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>

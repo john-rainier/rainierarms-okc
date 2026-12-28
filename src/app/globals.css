@@ -28,7 +28,6 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
-  scroll-padding-top: calc(var(--header-h, 72px) + 0.75rem);
 }
 
 body {
@@ -232,6 +231,7 @@ img:not([data-nimg]) {
 .price-page-header,
 .price-list {
   --price-steel: #c5c9ce;
+  --price-jump-h: 4.15rem;
 }
 
 .price-preview {
@@ -425,7 +425,7 @@ img:not([data-nimg]) {
 
 .price-group {
   min-width: 0;
-  scroll-margin-top: calc(var(--header-h, 72px) + 4.6rem);
+  scroll-margin-top: calc(var(--header-h, 72px) + var(--price-jump-h, 4.15rem));
   border-top: 2px solid var(--crimson);
 }
 

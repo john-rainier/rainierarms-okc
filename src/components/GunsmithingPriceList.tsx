@@ -3,11 +3,14 @@ import { PriceJumpNav } from "@/components/PriceJumpNav";
 import { GUNSMITHING_PRICE_GROUPS } from "@/lib/gunsmithing-prices";
 
 function ServiceName({ name }: { name: string }) {
-  const parts = name.split(/(AR-15|AR-10|\.300 BLK)/g);
+  const parts = name.split(/(\(AR-15 \/ AR-10\)|AR-15|AR-10|\.300 BLK)/g);
   return (
     <span>
       {parts.map((part, index) =>
-        part === "AR-15" || part === "AR-10" || part === ".300 BLK" ? (
+        part === "(AR-15 / AR-10)" ||
+        part === "AR-15" ||
+        part === "AR-10" ||
+        part === ".300 BLK" ? (
           <span key={`${part}-${index}`} className="whitespace-nowrap">
             {part}
           </span>
