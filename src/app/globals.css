@@ -228,11 +228,18 @@ img:not([data-nimg]) {
 }
 
 .price-section {
+  --price-steel: #a8aeb4;
   scroll-margin-top: calc(var(--header-h, 72px) + 0.75rem);
   background:
     linear-gradient(180deg, #1c1f22 0%, #2e3236 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.price-section .kicker,
+.price-asof,
+.price-note {
+  color: var(--price-steel);
 }
 
 .price-jump {
@@ -319,7 +326,6 @@ img:not([data-nimg]) {
   margin-top: 0.3rem;
   font-size: 0.82rem;
   line-height: 1.45;
-  color: var(--steel);
 }
 
 .price-table dd {

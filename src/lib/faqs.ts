@@ -64,7 +64,7 @@ export const GUNSMITHING_FAQS: FaqItem[] = [
   {
     question: "What gunsmithing work do you do on site in Oklahoma City?",
     answer:
-      "Yes. Drop the rifle or pistol at the Oklahoma City showroom. The gunsmithing price list on this page covers AR-15 platform jobs, optics, handgun work, cleaning, diagnostics, and FRT installs.",
+      "On-site work includes trigger installs, sight installs, optics mounting, and custom AR builds.",
   },
   {
     question: "Can you mount optics on pistols and rifles?",

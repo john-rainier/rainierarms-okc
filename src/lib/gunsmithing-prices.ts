@@ -3,7 +3,15 @@ export const GUNSMITHING_PRICE_SHEET_HREF = "/docs/okc-gunsmithing-price-sheet.p
 export type GunsmithingPriceValue =
   | { kind: "fixed"; amount: number; display: string }
   | { kind: "range"; min: number; max: number; display: string }
-  | { kind: "pair"; first: number; second: number; display: string };
+  | {
+      kind: "pair";
+      first: number;
+      second: number;
+      firstName: string;
+      secondName: string;
+      display: string;
+    }
+  | { kind: "addon"; min: number; max: number; display: string };
 
 export type GunsmithingPriceItem = {
   name: string;
@@ -29,7 +37,14 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
       { name: "Lower Assembly / Disassembly", price: { kind: "fixed", amount: 45, display: "$45" } },
       {
         name: "Upper Assembly (AR-15 / AR-10)",
-        price: { kind: "pair", first: 125, second: 150, display: "$125 / $150" },
+        price: {
+          kind: "pair",
+          first: 125,
+          second: 150,
+          firstName: "Upper Assembly (AR-15)",
+          secondName: "Upper Assembly (AR-10)",
+          display: "$125 / $150",
+        },
       },
       {
         name: "Upper Disassembly (AR-15 / AR-10)",
@@ -81,7 +96,7 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
       { name: "Field Strip & Clean", price: { kind: "range", min: 25, max: 60, display: "$25–60" } },
       {
         name: "Add Deep Clean & Lube (DCL)",
-        price: { kind: "range", min: 40, max: 100, display: "+$40–100" },
+        price: { kind: "addon", min: 40, max: 100, display: "+$40–100" },
         note: "Additional charge on top of Field Strip & Clean",
       },
     ],

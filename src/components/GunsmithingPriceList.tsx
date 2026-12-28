@@ -2,7 +2,6 @@ import {
   GUNSMITHING_PRICE_GROUPS,
   GUNSMITHING_PRICE_SHEET_HREF,
 } from "@/lib/gunsmithing-prices";
-import { STORE_PHONE_DISPLAY, STORE_PHONE_TEL } from "@/lib/site-config";
 
 function ServiceName({ name }: { name: string }) {
   const parts = name.split(/(AR-15|AR-10|\.300 BLK)/g);
@@ -46,18 +45,12 @@ export function GunsmithingPriceList() {
             <h2 className="display mt-3 text-[clamp(2rem,5vw,3.6rem)]">
               Gunsmithing Prices in Oklahoma City
             </h2>
-            <p className="mt-4 font-mono text-sm tracking-[0.08em] text-steel uppercase">
+            <p className="price-asof mt-4 font-mono text-sm tracking-[0.08em] uppercase">
               Prices as of December 2026
             </p>
             <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
               Trigger installs, sight installs, optics mounting, and AR building happen on the OKC
-              bench. The posted prices below are grouped by platform and service.
-            </p>
-            <p className="mt-3 text-sm leading-7 text-bone/70">
-              Call the store with questions.{" "}
-              <a className="tap-link underline underline-offset-4" href={`tel:${STORE_PHONE_TEL}`}>
-                {STORE_PHONE_DISPLAY}
-              </a>
+              bench.
             </p>
           </div>
           <a className="btn btn-ghost w-full shrink-0 sm:w-auto" href={GUNSMITHING_PRICE_SHEET_HREF}>

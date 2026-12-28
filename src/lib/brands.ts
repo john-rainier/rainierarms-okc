@@ -68,8 +68,6 @@ export const BRAND_CATEGORIES: BrandCategory[] = [
     title: "Glass, dots, and lights on a packed counter",
     body: "The glass cases hold Nightforce, Aimpoint, Trijicon, and EOTech optics, with SureFire lights and the mounts that finish a rifle or pistol. Compare eye relief, reticle, and durability before the gunsmith mounts anything.",
     imageKey: "showroomCounter",
-    href: "/gunsmithing/#pricing",
-    cta: "See gunsmithing prices",
     brands: [
       { name: "Nightforce", note: "Precision rifle scopes" },
       { name: "Aimpoint", note: "Duty red dots and magnifiers" },

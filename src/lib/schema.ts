@@ -14,6 +14,7 @@ import {
 import type { FaqItem } from "@/lib/faqs";
 import {
   GUNSMITHING_PRICE_GROUPS,
+  type GunsmithingPriceGroup,
   type GunsmithingPriceValue,
 } from "@/lib/gunsmithing-prices";
 import { absoluteUrl } from "@/lib/metadata";
@@ -138,18 +139,69 @@ function offerPriceFields(price: GunsmithingPriceValue) {
     };
   }
 
-  const minPrice = price.kind === "range" ? price.min : price.first;
-  const maxPrice = price.kind === "range" ? price.max : price.second;
+  if (price.kind === "range" || price.kind === "addon") {
+    return {
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: price.min,
+        maxPrice: price.max,
+        priceCurrency: "USD",
+      },
+    };
+  }
 
   return {
     priceCurrency: "USD",
-    priceSpecification: {
-      "@type": "PriceSpecification",
-      minPrice,
-      maxPrice,
-      priceCurrency: "USD",
-    },
   };
+}
+
+function serviceOffer(name: string, price: GunsmithingPriceValue, extra?: Record<string, unknown>) {
+  return {
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "Service",
+      name,
+    },
+    ...offerPriceFields(price),
+    ...extra,
+  };
+}
+
+function catalogOffers(group: GunsmithingPriceGroup) {
+  const offers: Record<string, unknown>[] = [];
+
+  for (const item of group.items) {
+    if (item.price.kind === "pair") {
+      offers.push(
+        serviceOffer(item.price.firstName, { kind: "fixed", amount: item.price.first, display: "" }),
+      );
+      offers.push(
+        serviceOffer(item.price.secondName, {
+          kind: "fixed",
+          amount: item.price.second,
+          display: "",
+        }),
+      );
+      continue;
+    }
+
+    if (item.price.kind === "addon") {
+      const addOnOffer = serviceOffer(item.name, item.price, {
+        description: item.note,
+      });
+      const baseOffer = offers.at(-1);
+      if (baseOffer) {
+        baseOffer.addOn = addOnOffer;
+      }
+      offers.push(addOnOffer);
+      continue;
+    }
+
+    offers.push(serviceOffer(item.name, item.price));
+  }
+
+  return offers;
 }
 
 export function gunsmithingServiceSchema() {
@@ -169,14 +221,7 @@ export function gunsmithingServiceSchema() {
       itemListElement: GUNSMITHING_PRICE_GROUPS.map((group) => ({
         "@type": "OfferCatalog",
         name: group.heading,
-        itemListElement: group.items.map((item) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: item.name,
-          },
-          ...offerPriceFields(item.price),
-        })),
+        itemListElement: catalogOffers(group),
       })),
     },
   };
