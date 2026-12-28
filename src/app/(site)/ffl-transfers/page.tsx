@@ -106,7 +106,7 @@ export default async function FflTransfersPage() {
         imageAlt={SHOWCASE.suppressors.alt}
         href="/suppressors/"
         cta="Suppressors & NFA"
-        secondaryHref="/gunsmithing/#pricing"
+        secondaryHref="/gunsmithing/pricing/"
         secondaryCta="See gunsmithing prices"
         specs={[
           { label: "On the floor", value: "Optics, magazines, and suppressors" },
