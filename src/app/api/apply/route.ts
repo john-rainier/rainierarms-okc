@@ -4,9 +4,30 @@ import { APPLY_TO_EMAIL } from "@/lib/site-config";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const ALLOWED_EXT = /\.(pdf|docx?)$/i;
+const DEFAULT_APPLY_CC_EMAIL = "john@rainierarms.com";
 
 function bad(message: string, status = 400) {
   return NextResponse.json({ error: message }, { status });
+}
+
+function recipientAddresses(to: string): string[] {
+  return to
+    .split(",")
+    .map((address) => address.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+function resolveApplyCc(to: string): string | undefined {
+  const configured = process.env.APPLY_CC_EMAIL;
+  const raw = configured === undefined ? DEFAULT_APPLY_CC_EMAIL : configured.trim();
+  const normalized = raw.toLowerCase();
+  if (!raw || normalized === "none" || normalized === "false") {
+    return undefined;
+  }
+  if (recipientAddresses(to).includes(normalized)) {
+    return undefined;
+  }
+  return raw;
 }
 
 export async function POST(request: Request) {
@@ -50,6 +71,7 @@ export async function POST(request: Request) {
 
   const to = process.env.APPLY_TO_EMAIL || APPLY_TO_EMAIL;
   const from = process.env.APPLY_FROM_EMAIL || "Rainier Arms OKC <beth.t@example.com>";
+  const cc = resolveApplyCc(to);
   const buffer = Buffer.from(await resume.arrayBuffer());
 
   try {
@@ -57,6 +79,7 @@ export async function POST(request: Request) {
     const { error } = await resend.emails.send({
       from,
       to,
+      ...(cc ? { cc } : {}),
       replyTo: email,
       subject: `RAOKC application: ${fullName}`,
       text: [
