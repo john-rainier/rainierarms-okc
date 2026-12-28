@@ -1,67 +1,105 @@
-import { ServicePage } from "@/components/ServicePage";
+import { FaqList } from "@/components/FaqList";
+import { GunsmithingPriceList } from "@/components/GunsmithingPriceList";
+import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
+import { SpecTable } from "@/components/SpecTable";
+import { SplitSection } from "@/components/SplitSection";
+import { VisitBar } from "@/components/VisitBar";
+import { getStoreContact } from "@/lib/cms";
 import { GUNSMITHING_FAQS } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbListSchema, faqSchema, gunsmithingServiceSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
+import { STORE_ADDRESS } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
-  title: "Gunsmithing & Custom AR Builds in Oklahoma City",
+  title: "Gunsmithing in Oklahoma City | Prices & Services",
   description:
-    "On-site gunsmithing at Rainier Arms OKC: triggers, sights, optics mounting, and custom AR builds. Cerakote, pin-and-weld, and slide milling coordinated from 3208 Cooke Way.",
+    "OKC gunsmithing prices for AR-15 builds, optic mounting, handgun work, and cleaning from $15. Full price list at 3208 Cooke Way, Oklahoma City, OK 73179.",
   path: "/gunsmithing/",
 });
 
-export default function GunsmithingPage() {
+export default async function GunsmithingPage() {
+  const contact = await getStoreContact();
+
   return (
-    <ServicePage
-      kicker="On-Site Gunsmithing · Oklahoma City"
-      title="Gunsmithing and custom AR builds in OKC"
-      body="Bring the rifle or pistol to 3208 Cooke Way. We install triggers, sights, and optics, build ARs, and coordinate Cerakote, pin-and-weld, and slide milling when the job needs a specialist."
-      image={SHOWCASE.customAr.src}
-      imageAlt={SHOWCASE.customAr.alt}
-      path="/gunsmithing/"
-      breadcrumbName="Gunsmithing"
-      specs={[
-        { label: "On site", value: "Triggers, sights, optics, AR builds" },
-        { label: "Coordinated", value: "Cerakote, pin-and-weld, slide milling" },
-        { label: "Facility", value: "Retail showroom + on-site gunsmithing" },
-        { label: "Phone", value: "(405) 764-0750" },
-      ]}
-      sections={[
-        {
-          heading: "Work that happens on site",
-          copy: "The most requested jobs are trigger installs, sight installs, optics mounting, and AR building services. Talk through parts in the showroom, then let the bench handle the install.",
-        },
-        {
-          heading: "Finishes and specialty machine work",
-          copy: "Cerakote, pinning and welding, and slide milling are handled off site. We still manage the entire process from drop-off to pickup so you are not chasing vendors yourself.",
-        },
-      ]}
-      splits={[
-        {
-          kicker: "Custom Builds",
-          title: "A finished AR on the bench",
-          body: "Custom AR builds at OKC are meant to be handled. Texture, furniture, and a complete setup matter as much as the parts list.",
-          image: SHOWCASE.customArSuppressed.src,
-          imageAlt: SHOWCASE.customArSuppressed.alt,
-          specs: [
-            { label: "Builds", value: "Custom AR rifles and pistols" },
-            { label: "On site", value: "Optics, lights, triggers" },
-          ],
-        },
-        {
-          kicker: "Showroom Rifles",
-          title: "Counter displays ready to compare",
-          body: "Suppressed ARs on the OKC counter let you compare optic height, light placement, and furniture before the gunsmith starts work.",
-          image: SHOWCASE.showroomSuppressed2.src,
-          imageAlt: SHOWCASE.showroomSuppressed2.alt,
-          tone: "charcoal",
-          specs: [
-            { label: "Display", value: "Showroom counter rifles" },
-            { label: "Ask", value: "(405) 764-0750" },
-          ],
-        },
-      ]}
-      faqs={GUNSMITHING_FAQS}
-    />
+    <>
+      <JsonLd
+        data={[
+          gunsmithingServiceSchema(),
+          faqSchema(GUNSMITHING_FAQS),
+          breadcrumbListSchema([
+            { name: "Home", path: "/" },
+            { name: "Gunsmithing", path: "/gunsmithing/" },
+          ]),
+        ]}
+      />
+      <PageHero
+        kicker="On-Site Gunsmithing · Oklahoma City"
+        title="Gunsmithing and custom AR builds in OKC"
+        body="Bring the rifle or pistol to 3208 Cooke Way. We install triggers, sights, and optics, build ARs, and coordinate Cerakote, pin-and-weld, and slide milling when the job needs a specialist."
+        image={SHOWCASE.customAr.src}
+        imageAlt={SHOWCASE.customAr.alt}
+        secondaryCta={{ href: "#pricing", label: "View Pricing" }}
+      />
+      <VisitBar />
+      <SplitSection
+        kicker="Custom Builds"
+        title="A finished AR on the bench"
+        body="Custom AR builds at OKC are meant to be handled. Texture, furniture, and a complete setup matter as much as the parts list."
+        image={SHOWCASE.customArSuppressed.src}
+        imageAlt={SHOWCASE.customArSuppressed.alt}
+        specs={[
+          { label: "Builds", value: "Custom AR rifles and pistols" },
+          { label: "On site", value: "Optics, lights, triggers" },
+        ]}
+      />
+      <SplitSection
+        reverse
+        tone="charcoal"
+        kicker="Showroom Rifles"
+        title="Counter displays ready to compare"
+        body="Suppressed ARs on the OKC counter let you compare optic height, light placement, and furniture before the gunsmith starts work."
+        image={SHOWCASE.showroomSuppressed2.src}
+        imageAlt={SHOWCASE.showroomSuppressed2.alt}
+        specs={[
+          { label: "Display", value: "Showroom counter rifles" },
+          { label: "Ask", value: contact.phoneDisplay },
+        ]}
+      />
+      <GunsmithingPriceList />
+      <section className="container-pad grid gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="space-y-10">
+          <article>
+            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">
+              Finishes and specialty machine work
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+              Cerakote, pinning and welding, and slide milling are handled off site. We still manage
+              the entire process from drop-off to pickup so you are not chasing vendors yourself.
+            </p>
+          </article>
+          <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
+            Call {contact.phoneDisplay}
+          </a>
+        </div>
+        <aside>
+          <p className="kicker mb-4">OKC details</p>
+          <SpecTable
+            rows={[
+              { label: "Address", value: STORE_ADDRESS.full },
+              { label: "Hours", value: contact.hoursDisplay },
+              { label: "Phone", value: contact.phoneDisplay },
+              { label: "Facility", value: "Retail showroom with an on-site bench" },
+            ]}
+          />
+        </aside>
+      </section>
+      <section className="container-pad pb-20">
+        <p className="kicker">FAQ</p>
+        <h2 className="display mt-3 mb-8 text-[clamp(2rem,4vw,3.2rem)]">Questions we hear in store</h2>
+        <FaqList items={GUNSMITHING_FAQS} />
+      </section>
+    </>
   );
 }

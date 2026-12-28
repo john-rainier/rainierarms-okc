@@ -12,6 +12,11 @@ import {
   STORE_RATING,
 } from "@/lib/site-config";
 import type { FaqItem } from "@/lib/faqs";
+import {
+  GUNSMITHING_PRICE_GROUPS,
+  type GunsmithingPriceGroup,
+  type GunsmithingPriceValue,
+} from "@/lib/gunsmithing-prices";
 import { absoluteUrl } from "@/lib/metadata";
 import type { BlogPost } from "@/lib/posts";
 
@@ -123,6 +128,102 @@ export function blogPostingSchema(post: BlogPost) {
       },
     },
     mainEntityOfPage: `${SITE_URL}/${post.slug}/`,
+  };
+}
+
+function offerPriceFields(price: GunsmithingPriceValue) {
+  if (price.kind === "fixed") {
+    return {
+      price: price.amount,
+      priceCurrency: "USD",
+    };
+  }
+
+  if (price.kind === "range" || price.kind === "addon") {
+    return {
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: price.min,
+        maxPrice: price.max,
+        priceCurrency: "USD",
+      },
+    };
+  }
+
+  return {
+    priceCurrency: "USD",
+  };
+}
+
+function serviceOffer(name: string, price: GunsmithingPriceValue, extra?: Record<string, unknown>) {
+  return {
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "Service",
+      name,
+    },
+    ...offerPriceFields(price),
+    ...extra,
+  };
+}
+
+function catalogOffers(group: GunsmithingPriceGroup) {
+  const offers: Record<string, unknown>[] = [];
+
+  for (const item of group.items) {
+    if (item.price.kind === "pair") {
+      offers.push(
+        serviceOffer(item.price.firstName, { kind: "fixed", amount: item.price.first, display: "" }),
+      );
+      offers.push(
+        serviceOffer(item.price.secondName, {
+          kind: "fixed",
+          amount: item.price.second,
+          display: "",
+        }),
+      );
+      continue;
+    }
+
+    if (item.price.kind === "addon") {
+      const addOnOffer = serviceOffer(item.name, item.price, {
+        description: item.note,
+      });
+      const baseOffer = offers.at(-1);
+      if (baseOffer) {
+        baseOffer.addOn = addOnOffer;
+      }
+      offers.push(addOnOffer);
+      continue;
+    }
+
+    offers.push(serviceOffer(item.name, item.price));
+  }
+
+  return offers;
+}
+
+export function gunsmithingServiceSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Gunsmithing",
+    serviceType: "Gunsmithing",
+    url: absoluteUrl("/gunsmithing/"),
+    provider: {
+      "@id": `${SITE_URL}/#store`,
+    },
+    areaServed: "Oklahoma City, OK",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Gunsmithing Price List",
+      itemListElement: GUNSMITHING_PRICE_GROUPS.map((group) => ({
+        "@type": "OfferCatalog",
+        name: group.heading,
+        itemListElement: catalogOffers(group),
+      })),
+    },
   };
 }
 

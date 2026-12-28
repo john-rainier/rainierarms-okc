@@ -12,6 +12,8 @@ type SplitSectionProps = {
   reverse?: boolean;
   href?: string;
   cta?: string;
+  secondaryHref?: string;
+  secondaryCta?: string;
   tone?: "graphite" | "charcoal" | "bone";
 };
 
@@ -26,6 +28,8 @@ export function SplitSection({
   reverse = false,
   href,
   cta,
+  secondaryHref,
+  secondaryCta,
   tone = "graphite",
 }: SplitSectionProps) {
   const panel =
@@ -57,6 +61,14 @@ export function SplitSection({
         {href && cta ? (
           <a className="btn btn-primary mt-6 w-fit lg:mt-8" href={href}>
             {cta}
+          </a>
+        ) : null}
+        {secondaryHref && secondaryCta ? (
+          <a
+            className={`btn btn-ghost w-fit ${href && cta ? "mt-3" : "mt-6 lg:mt-8"}`}
+            href={secondaryHref}
+          >
+            {secondaryCta}
           </a>
         ) : null}
       </div>

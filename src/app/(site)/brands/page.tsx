@@ -83,6 +83,8 @@ export default async function BrandsPage() {
               imageAlt={image.alt}
               href={category.href}
               cta={category.cta}
+              secondaryHref={category.id === "optics" ? "/gunsmithing/#pricing" : undefined}
+              secondaryCta={category.id === "optics" ? "See gunsmithing prices" : undefined}
               specs={[
                 { label: "Category", value: category.kicker.replace(/^\d+\s+\/\s+/, "") },
                 { label: "Brands", value: category.brands.map((brand) => brand.name).join(", ") },
