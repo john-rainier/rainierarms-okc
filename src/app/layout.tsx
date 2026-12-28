@@ -48,7 +48,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} ${martian.variable} h-full`}>
+    <html
+      lang="en"
+      className={`${archivo.variable} ${martian.variable} h-full`}
+      data-scroll-behavior="smooth"
+    >
       <body className="min-h-full bg-graphite font-sans text-bone antialiased">{children}</body>
     </html>
   );

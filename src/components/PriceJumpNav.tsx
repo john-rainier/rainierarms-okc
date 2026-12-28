@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GUNSMITHING_PRICE_GROUPS } from "@/lib/gunsmithing-prices";
 
 function stickyOffset() {
@@ -12,14 +12,33 @@ function stickyOffset() {
   return headerH + jumpH;
 }
 
+function scrollActivePillInContainer(container: HTMLElement) {
+  const active = container.querySelector(".price-jump-pill.is-active");
+  if (!(active instanceof HTMLElement)) return;
+
+  const containerRect = container.getBoundingClientRect();
+  const pillRect = active.getBoundingClientRect();
+  const nextLeft =
+    container.scrollLeft +
+    (pillRect.left - containerRect.left) -
+    (container.clientWidth - pillRect.width) / 2;
+  const maxLeft = Math.max(0, container.scrollWidth - container.clientWidth);
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  container.scrollTo({
+    left: Math.max(0, Math.min(nextLeft, maxLeft)),
+    behavior: reduceMotion ? "auto" : "smooth",
+  });
+}
+
 export function PriceJumpNav() {
+  const scrollerRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState(GUNSMITHING_PRICE_GROUPS[0]?.id ?? "");
 
   useEffect(() => {
-    const active = document.querySelector(".price-jump-pill.is-active");
-    if (active instanceof HTMLElement) {
-      active.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
-    }
+    const container = scrollerRef.current;
+    if (!container) return;
+    scrollActivePillInContainer(container);
   }, [activeId]);
 
   useEffect(() => {
@@ -63,7 +82,7 @@ export function PriceJumpNav() {
 
   return (
     <nav className="price-jump-bar" aria-label="Price list categories">
-      <div className="price-jump">
+      <div className="price-jump" ref={scrollerRef}>
         {GUNSMITHING_PRICE_GROUPS.map((group) => {
           const isActive = activeId === group.id;
           return (

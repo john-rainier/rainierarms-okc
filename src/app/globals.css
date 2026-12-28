@@ -450,6 +450,7 @@ img:not([data-nimg]) {
   margin-top: 0.45rem;
   color: white;
   font-size: clamp(1.55rem, 4vw, 2.4rem);
+  scroll-margin-top: calc(var(--header-h, 72px) + var(--price-jump-h, 4.15rem) + 0.75rem);
   text-shadow: 0 1px 16px rgba(28, 31, 34, 0.85);
 }
 

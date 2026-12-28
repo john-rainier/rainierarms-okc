@@ -8,7 +8,10 @@ import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
 import { getStoreContact } from "@/lib/cms";
 import { GUNSMITHING_FAQS } from "@/lib/faqs";
-import { GUNSMITHING_PRICING_PATH } from "@/lib/gunsmithing-prices";
+import {
+  GUNSMITHING_PRICE_SHEET_HREF,
+  GUNSMITHING_PRICING_PATH,
+} from "@/lib/gunsmithing-prices";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema, faqSchema, gunsmithingServiceSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
@@ -84,7 +87,14 @@ export default async function GunsmithingPage() {
               <Link href={GUNSMITHING_PRICING_PATH} className="underline decoration-crimson/70 underline-offset-4">
                 full Oklahoma City price list
               </Link>{" "}
-              for every published job, or download the PDF before you visit 3208 Cooke Way.
+              for every published job, or{" "}
+              <a
+                href={GUNSMITHING_PRICE_SHEET_HREF}
+                className="underline decoration-crimson/70 underline-offset-4"
+              >
+                download the PDF
+              </a>{" "}
+              before you visit 3208 Cooke Way.
             </p>
           </article>
           <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { PriceJumpNav } from "@/components/PriceJumpNav";
+import { PricingPageScroll } from "@/components/PricingPageScroll";
 import { GUNSMITHING_PRICE_GROUPS } from "@/lib/gunsmithing-prices";
 
 function ServiceName({ name }: { name: string }) {
@@ -25,6 +26,7 @@ function ServiceName({ name }: { name: string }) {
 export function GunsmithingPriceList() {
   return (
     <div className="price-list">
+      <PricingPageScroll />
       <PriceJumpNav />
       {GUNSMITHING_PRICE_GROUPS.map((group) => (
         <section key={group.id} id={group.id} className="price-group">
