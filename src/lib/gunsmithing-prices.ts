@@ -212,7 +212,7 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
     bannerImage: {
       src: "/images/showcase/okc-frt-shooter-range.jpg",
       alt: "Operator running an AR-15 at the range, the kind of rifle we fit with forced-reset triggers at Rainier Arms OKC",
-      objectPosition: "40% 32%",
+      objectPosition: "40% 36%",
     },
     items: [
       { name: "Atrius Drop-In", price: { kind: "fixed", amount: 35, display: "$35" } },
