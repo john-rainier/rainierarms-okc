@@ -92,8 +92,8 @@ export const LIVE_FEATURED_PHOTOS: LiveFeaturedPhoto[] = [
   ...DEFAULT_HERO_SLIDES.map((slide, index) =>
     photo(slide.slot, slide, (index + 1) * 10, slide.label),
   ),
-  photo("home-about", SHOWCASE.packedShowroomFloor, 50),
-  photo("home-flagship", SHOWCASE.showroomCounter, 60),
+  photo("home-about", SHOWCASE.mezzanine, 50),
+  photo("home-flagship", SHOWCASE.buildingWide, 60),
   photo("home-showroom", SHOWCASE.packedShowroomCounter, 70),
   photo("home-brands", SHOWCASE.customAr, 80),
   photo("home-suppressors", SHOWCASE.customArSuppressed, 90),

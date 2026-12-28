@@ -50,3 +50,29 @@ export function formatPostDate(iso: string): string {
     timeZone: "America/Chicago",
   }).format(new Date(iso));
 }
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function stripFeaturedImageFromHtml(html: string, featuredImage: string): string {
+  if (!html || !featuredImage) return html;
+
+  const src = escapeRegExp(featuredImage);
+  let next = html.replace(new RegExp(`<img\\b[^>]*\\bsrc=["']${src}["'][^>]*/?>`, "gi"), "");
+
+  next = next.replace(
+    /<div class="gallery-col col"[\s\S]*?(?=<div class="gallery-col col"|$)/gi,
+    (block) => (block.includes(featuredImage) && !/<img\b/i.test(block) ? "" : block),
+  );
+  next = next.replace(
+    /<p>\s*<div class="img has-hover[\s\S]*?<\/style>\s*<\/div>/gi,
+    (block) => (/<img\b/i.test(block) ? block : ""),
+  );
+  next = next.replace(/<a\b[^>]*>\s*<\/a>/gi, "");
+  next = next.replace(/<figure\b[^>]*>\s*(?:<figcaption\b[^>]*>[\s\S]*?<\/figcaption>)?\s*<\/figure>/gi, "");
+  next = next.replace(/<p\b[^>]*>\s*<\/p>/gi, "");
+  next = next.replace(/<h([1-6])\b[^>]*>\s*<\/h\1>/gi, "");
+
+  return next;
+}

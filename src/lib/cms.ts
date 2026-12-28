@@ -241,6 +241,27 @@ export function resolvePhoto(
   return photos[slot] ?? { src: fallback.src, alt: fallback.alt };
 }
 
+export function photoIdentity(src: string): string {
+  const sanityAsset = src.match(/\/([a-f0-9]{40}-[^/?#]+)/i);
+  if (sanityAsset) return sanityAsset[1].toLowerCase();
+  return src.split("?")[0] ?? src;
+}
+
+export function takeUniquePhoto(
+  used: Set<string>,
+  photo: FeaturedPhoto,
+  fallback: { src: string; alt: string },
+): FeaturedPhoto {
+  const resolvedId = photoIdentity(photo.src);
+  const next =
+    used.has(resolvedId) || used.has(photo.src)
+      ? { src: fallback.src, alt: fallback.alt }
+      : photo;
+  used.add(photoIdentity(next.src));
+  used.add(next.src);
+  return next;
+}
+
 export function resolveGallery(photos: Record<string, FeaturedPhoto>): ShowcaseImage[] {
   return BUILD_GALLERY.map((image, index) => {
     const override = photos[`gallery-${index + 1}`];

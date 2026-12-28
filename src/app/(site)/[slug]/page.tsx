@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { PortableBody } from "@/components/PortableBody";
 import { getMergedPostBySlug, getMergedRelatedPosts, getSanityPostSlugs, metadataWithSeo } from "@/lib/cms";
-import { formatPostDate, getAllPosts } from "@/lib/posts";
+import { formatPostDate, getAllPosts, stripFeaturedImageFromHtml } from "@/lib/posts";
 import { blogPostingSchema, breadcrumbListSchema } from "@/lib/schema";
 
 type Props = {
@@ -85,7 +85,12 @@ export default async function BlogPostPage({ params }: Props) {
           {post.source === "sanity" && post.body ? (
             <PortableBody value={post.body} />
           ) : (
-            <div className="prose-raokc" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+            <div
+              className="prose-raokc"
+              dangerouslySetInnerHTML={{
+                __html: stripFeaturedImageFromHtml(post.contentHtml, post.featuredImage),
+              }}
+            />
           )}
           <aside className="h-fit border border-hairline p-5">
             <p className="kicker">More from OKC</p>

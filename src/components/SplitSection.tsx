@@ -8,7 +8,7 @@ type SplitSectionProps = {
   image: string;
   imageAlt: string;
   imageObjectPosition?: string;
-  specs: { label: string; value: string }[];
+  specs?: { label: string; value: string }[];
   reverse?: boolean;
   href?: string;
   cta?: string;
@@ -49,9 +49,11 @@ export function SplitSection({
         <p className={`mt-4 max-w-xl text-base leading-7 lg:mt-5 ${tone === "bone" ? "text-charcoal" : "text-bone/80"}`}>
           {body}
         </p>
-        <div className="mt-6 lg:mt-8">
-          <SpecTable rows={specs} />
-        </div>
+        {specs && specs.length > 0 ? (
+          <div className="mt-6 lg:mt-8">
+            <SpecTable rows={specs} />
+          </div>
+        ) : null}
         {href && cta ? (
           <a className="btn btn-primary mt-6 w-fit lg:mt-8" href={href}>
             {cta}
