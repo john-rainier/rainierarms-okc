@@ -57,6 +57,8 @@ export default async function ShowroomPage() {
         imageObjectPosition={customAr.objectPosition}
         href="/gunsmithing/"
         cta="Talk Builds"
+        secondaryHref="/gunsmithing/#pricing"
+        secondaryCta="See gunsmithing prices"
         specs={[
           { label: "Platform", value: "Custom AR rifles" },
           { label: "On site", value: "Triggers, sights, optics" },

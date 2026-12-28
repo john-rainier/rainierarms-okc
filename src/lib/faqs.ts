@@ -64,7 +64,7 @@ export const GUNSMITHING_FAQS: FaqItem[] = [
   {
     question: "What gunsmithing work do you do on site in Oklahoma City?",
     answer:
-      "On-site work includes trigger installs, sight installs, optics mounting, and custom AR builds. Bring the firearm to 3208 Cooke Way and the bench team will quote the job before work starts.",
+      "Yes. Drop the rifle or pistol at the Oklahoma City showroom. The gunsmithing price list on this page covers AR-15 platform jobs, optics, handgun work, cleaning, diagnostics, and FRT installs.",
   },
   {
     question: "Can you mount optics on pistols and rifles?",

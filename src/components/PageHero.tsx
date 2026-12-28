@@ -9,6 +9,7 @@ export async function PageHero({
   image,
   imageAlt,
   imageObjectPosition,
+  secondaryCta,
 }: {
   kicker: string;
   title: string;
@@ -16,6 +17,7 @@ export async function PageHero({
   image: string;
   imageAlt: string;
   imageObjectPosition?: string;
+  secondaryCta?: { href: string; label: string };
 }) {
   const contact = await getStoreContact();
 
@@ -43,14 +45,20 @@ export async function PageHero({
           <a className="btn btn-primary w-full sm:w-auto" href={`tel:${contact.phoneTel}`}>
             Call {contact.phoneDisplay}
           </a>
-          <a
-            className="btn btn-ghost w-full sm:w-auto"
-            href={DIRECTIONS_URL}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Get Directions
-          </a>
+          {secondaryCta ? (
+            <a className="btn btn-ghost w-full sm:w-auto" href={secondaryCta.href}>
+              {secondaryCta.label}
+            </a>
+          ) : (
+            <a
+              className="btn btn-ghost w-full sm:w-auto"
+              href={DIRECTIONS_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Get Directions
+            </a>
+          )}
         </div>
       </div>
     </section>

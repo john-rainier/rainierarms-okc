@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pages.map((path) => ({
       url: `${SITE_URL}${path || "/"}`,
-      lastModified: now,
+      lastModified: path === "/gunsmithing/" ? new Date("2026-12-28") : now,
       changeFrequency: "weekly" as const,
       priority: path === "" ? 1 : 0.8,
     })),

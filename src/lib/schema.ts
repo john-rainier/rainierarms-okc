@@ -12,6 +12,10 @@ import {
   STORE_RATING,
 } from "@/lib/site-config";
 import type { FaqItem } from "@/lib/faqs";
+import {
+  GUNSMITHING_PRICE_GROUPS,
+  type GunsmithingPriceValue,
+} from "@/lib/gunsmithing-prices";
 import { absoluteUrl } from "@/lib/metadata";
 import type { BlogPost } from "@/lib/posts";
 
@@ -123,6 +127,58 @@ export function blogPostingSchema(post: BlogPost) {
       },
     },
     mainEntityOfPage: `${SITE_URL}/${post.slug}/`,
+  };
+}
+
+function offerPriceFields(price: GunsmithingPriceValue) {
+  if (price.kind === "fixed") {
+    return {
+      price: price.amount,
+      priceCurrency: "USD",
+    };
+  }
+
+  const minPrice = price.kind === "range" ? price.min : price.first;
+  const maxPrice = price.kind === "range" ? price.max : price.second;
+
+  return {
+    priceCurrency: "USD",
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      minPrice,
+      maxPrice,
+      priceCurrency: "USD",
+    },
+  };
+}
+
+export function gunsmithingServiceSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Gunsmithing",
+    serviceType: "Gunsmithing",
+    url: absoluteUrl("/gunsmithing/"),
+    provider: {
+      "@id": `${SITE_URL}/#store`,
+    },
+    areaServed: "Oklahoma City, OK",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Gunsmithing Price List",
+      itemListElement: GUNSMITHING_PRICE_GROUPS.map((group) => ({
+        "@type": "OfferCatalog",
+        name: group.heading,
+        itemListElement: group.items.map((item) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: item.name,
+          },
+          ...offerPriceFields(item.price),
+        })),
+      })),
+    },
   };
 }
 
