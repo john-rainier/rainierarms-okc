@@ -4,6 +4,23 @@ import {
 } from "@/lib/gunsmithing-prices";
 import { STORE_PHONE_DISPLAY, STORE_PHONE_TEL } from "@/lib/site-config";
 
+function ServiceName({ name }: { name: string }) {
+  const parts = name.split(/(AR-15|AR-10|\.300 BLK)/g);
+  return (
+    <span>
+      {parts.map((part, index) =>
+        part === "AR-15" || part === "AR-10" || part === ".300 BLK" ? (
+          <span key={`${part}-${index}`} className="whitespace-nowrap">
+            {part}
+          </span>
+        ) : (
+          <span key={`${part}-${index}`}>{part}</span>
+        ),
+      )}
+    </span>
+  );
+}
+
 function PriceJumpStrip() {
   return (
     <nav className="price-jump" aria-label="Price list categories">
@@ -74,7 +91,7 @@ export function GunsmithingPriceList() {
                 {group.items.map((item) => (
                   <div key={`${group.id}-${item.name}`}>
                     <dt>
-                      <span>{item.name}</span>
+                      <ServiceName name={item.name} />
                       {item.note ? <span className="price-note">{item.note}</span> : null}
                     </dt>
                     <dd>{item.price.display}</dd>

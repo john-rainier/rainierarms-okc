@@ -310,6 +310,8 @@ img:not([data-nimg]) {
   font-size: 0.98rem;
   line-height: 1.4;
   color: var(--bone);
+  overflow-wrap: break-word;
+  hyphens: none;
 }
 
 .price-note {
