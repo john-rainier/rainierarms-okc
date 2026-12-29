@@ -35,6 +35,7 @@ export default async function AboutPage() {
         body="Rainier Arms was started by enthusiasts for enthusiasts. If we will not use it, we will not sell it. The Oklahoma City showroom carries that standard into a two-story flagship floor."
         image={SHOWCASE.buildingEntrance.src}
         imageAlt={SHOWCASE.buildingEntrance.alt}
+        showDirections={false}
       />
       <VisitBar />
       <SplitSection

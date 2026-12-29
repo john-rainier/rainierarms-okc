@@ -25,12 +25,12 @@ import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 import { GUNSMITHING_PRICING_PATH } from "@/lib/gunsmithing-prices";
 import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import { DIRECTIONS_URL, TRANSFER_FEES, formatStoreRatingLabel } from "@/lib/site-config";
+import { TRANSFER_FEES, formatStoreRatingLabel } from "@/lib/site-config";
 
 const HOME_METADATA = {
   title: "Rainier Arms OKC - Oklahoma City Gun Store",
   description:
-    "Oklahoma City gun store with Staccato 2011s, suppressors, custom AR builds, on-site gunsmithing and FFL transfers. 3208 Cooke Way, OKC.",
+    "Oklahoma City gun store with Staccato 2011s, suppressors, custom AR builds, on-site gunsmithing and FFL transfers. Visit the store at 3208 Cooke Way, OKC.",
   path: "/",
   absoluteTitle: true,
 } as const;
@@ -166,9 +166,9 @@ export default async function HomePage() {
             {ratingLabel}
           </p>
           <div className="pointer-events-auto mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
-            <a className="btn btn-primary w-full sm:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
-              Visit the Showroom
-            </a>
+            <Link className="btn btn-primary w-full sm:w-auto" href="/contact/">
+              Plan your visit
+            </Link>
             <a className="btn btn-ghost w-full sm:w-auto" href={`tel:${contact.phoneTel}`}>
               Call {contact.phoneDisplay}
             </a>

@@ -31,6 +31,7 @@ export default function FaqPage() {
         body="Hours, gunsmithing, transfers, Staccato, suppressors, training, and visiting the OKC showroom from across the metro."
         image="/images/okc-counter-crowd.jpg"
         imageAlt="Customers asking questions at the Rainier Arms OKC counter"
+        showDirections={false}
       />
       <VisitBar />
       <section className="container-pad py-16">

@@ -71,6 +71,7 @@ export async function ServicePage({
         image={image}
         imageAlt={imageAlt}
         imageObjectPosition={imageObjectPosition}
+        showDirections={false}
       />
       <VisitBar />
       {splits.map((split, index) => (

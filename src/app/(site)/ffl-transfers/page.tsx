@@ -38,6 +38,7 @@ export default async function FflTransfersPage() {
         body="Bought a firearm online or from another dealer? Have it sent to our Oklahoma City FFL. Non-NFA firearm transfers are $35. NFA / Class 3 transfers are $75. Call ahead so we can confirm the firearm, the sending party, and what you need to bring."
         image={SHOWCASE.showroomCounter.src}
         imageAlt={SHOWCASE.showroomCounter.alt}
+        showDirections={false}
       />
       <VisitBar />
 

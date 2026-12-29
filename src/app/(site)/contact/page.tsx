@@ -33,6 +33,7 @@ export default async function ContactPage() {
         body="Call, email, or visit the showroom. We will help with inventory, transfers, gunsmithing, and event questions."
         image={SHOWCASE.buildingWide.src}
         imageAlt={SHOWCASE.buildingWide.alt}
+        showDirections={false}
       />
       <VisitBar />
       <SplitSection
