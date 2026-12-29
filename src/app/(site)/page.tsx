@@ -46,11 +46,13 @@ export async function generateMetadata() {
       ...metadata.openGraph,
       title: HOME_METADATA.title,
       description: HOME_METADATA.description,
+      images: [{ url: "/images/og-home-1200x630.jpg", width: 1200, height: 630 }],
     },
     twitter: {
       ...metadata.twitter,
       title: HOME_METADATA.title,
       description: HOME_METADATA.description,
+      images: ["/images/og-home-1200x630.jpg"],
     },
   };
 }
@@ -220,7 +222,7 @@ export default async function HomePage() {
       />
 
       <SplitSection
-        kicker="03  /  The Showroom"
+        kicker="03  /  The Store"
         title="A packed counter of optics, parts, and steel"
         body="Walk the two-story OKC floor for custom ARs, Staccato and engraved 2011s, and a glass counter packed with optics, parts, and steel. Staff will walk you through fit, setup, and the next upgrade."
         image={showroomPhoto.src}

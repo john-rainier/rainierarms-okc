@@ -100,7 +100,7 @@ export type ShowcaseImage = {
 };
 
 export const BUILD_GALLERY: ShowcaseImage[] = [
-  { ...SHOWCASE.showroomRifleCrowd, label: "Showroom floor" },
+  { ...SHOWCASE.showroomRifleCrowd, label: "Store floor" },
   { ...SHOWCASE.suppressors, label: "Suppressors" },
   { ...SHOWCASE.customArStudio, label: "FDE suppressed build" },
   { ...SHOWCASE.staccatoLineup, label: "Staccato lineup" },

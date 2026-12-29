@@ -8,9 +8,9 @@ import { SHOWCASE } from "@/lib/showcase";
 import { APPLY_TO_EMAIL } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
-  title: "Careers at the Oklahoma City Showroom",
+  title: "Careers at Rainier Arms Oklahoma City",
   description:
-    "Apply to join Rainier Arms Oklahoma City. Submit your availability and resume for the flagship showroom team.",
+    "Apply to join Rainier Arms Oklahoma City. Submit your availability and resume for the Oklahoma City store team.",
   path: "/apply/",
 });
 

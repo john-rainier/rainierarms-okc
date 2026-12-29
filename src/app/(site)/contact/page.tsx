@@ -7,7 +7,7 @@ import { getStoreContact } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import { DIRECTIONS_URL, STORE_ADDRESS } from "@/lib/site-config";
+import { STORE_ADDRESS } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Contact Our Oklahoma City Gun Store",
@@ -42,8 +42,6 @@ export default async function ContactPage() {
         body="The entrance sits on the corner of the building under the Rainier Arms sign. Park in the lot, walk in, and the floor team will take it from there. Customers drive in from Edmond, Norman, Moore, Yukon, Mustang, Midwest City, Del City, and Bethany for transfers, gunsmithing, and the showroom floor."
         image={SHOWCASE.buildingEntrance.src}
         imageAlt={SHOWCASE.buildingEntrance.alt}
-        href={DIRECTIONS_URL}
-        cta="Get Directions"
       />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
         <div>
@@ -58,9 +56,6 @@ export default async function ContactPage() {
             </a>
             <a className="btn btn-ghost" href={`mailto:${contact.emailDisplay}`}>
               Email the store
-            </a>
-            <a className="btn btn-ghost" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
-              Directions
             </a>
           </div>
         </div>

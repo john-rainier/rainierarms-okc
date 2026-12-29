@@ -38,13 +38,13 @@ export default function SuppressorsPage() {
       ]}
       splits={[
         {
-          kicker: "Showroom Hosts",
+          kicker: "Store Hosts",
           title: "Cans on the Rainier mat",
           body: "See the can on the gun, not just on a shelf. OKC counter displays put complete suppressor setups in front of the gun wall so you can judge length, balance, and furniture.",
           image: SHOWCASE.showroomSuppressed2.src,
           imageAlt: SHOWCASE.showroomSuppressed2.alt,
           specs: [
-            { label: "Display", value: "Showroom suppressor setups" },
+            { label: "Display", value: "Store suppressor setups" },
             { label: "Kit", value: "Magnifier, light, can" },
           ],
         },

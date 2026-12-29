@@ -143,6 +143,22 @@ img:not([data-nimg]) {
   }
 }
 
+.btn-primary,
+a.btn-primary,
+button.btn-primary {
+  color: #fff;
+}
+
+.bg-bone .kicker,
+.bg-bone .spec-table dt {
+  color: #5c6166;
+}
+
+.bg-charcoal .kicker,
+.bg-charcoal .spec-table dt {
+  color: #9aa0a6;
+}
+
 .spec-table {
   width: 100%;
   min-width: 0;

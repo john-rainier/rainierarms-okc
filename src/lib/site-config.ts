@@ -105,7 +105,7 @@ export const FOOTER_INFO_LINKS = [
 export const OTHER_STORES = [
   {
     name: "Rainier Arms OKC",
-    role: "Flagship Retail Showroom + On-Site Gunsmithing",
+    role: "Flagship Retail Store + On-Site Gunsmithing",
     address: "3208 Cooke Way, Oklahoma City, OK 73179",
     phone: "(405) 764-0750",
     href: "/",
