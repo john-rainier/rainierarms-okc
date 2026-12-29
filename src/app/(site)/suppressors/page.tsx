@@ -38,20 +38,20 @@ export default function SuppressorsPage() {
       ]}
       splits={[
         {
-          kicker: "Showroom Hosts",
-          title: "Suppressed rifles on the Rainier mat",
-          body: "See the can on the gun, not just on a shelf. OKC counter displays put suppressed rifles in front of the gun wall so you can judge length, balance, and furniture.",
+          kicker: "Store Hosts",
+          title: "Cans on the Rainier mat",
+          body: "See the can on the gun, not just on a shelf. OKC counter displays put complete suppressor setups in front of the gun wall so you can judge length, balance, and furniture.",
           image: SHOWCASE.showroomSuppressed2.src,
           imageAlt: SHOWCASE.showroomSuppressed2.alt,
           specs: [
-            { label: "Display", value: "Showroom suppressed rifles" },
+            { label: "Display", value: "Store suppressor setups" },
             { label: "Kit", value: "Magnifier, light, can" },
           ],
         },
         {
           kicker: "Complete Setups",
           title: "FDE suppressed AR, optic, and light",
-          body: "A finished suppressed rifle is easier to understand in person. Compare a studio-clean FDE host with the rifles already staged on the OKC floor.",
+          body: "A finished suppressor host is easier to understand in person. Compare a studio-clean FDE host with the rifles already staged on the OKC floor.",
           image: SHOWCASE.customArStudio.src,
           imageAlt: SHOWCASE.customArStudio.alt,
           tone: "charcoal",

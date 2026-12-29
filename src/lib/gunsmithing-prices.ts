@@ -53,9 +53,9 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
     previewSummary: "Lower and upper work, triggers, muzzle devices, and full custom builds.",
     startingAt: "$15",
     previewImage: {
-      src: "/images/showcase/okc-custom-ar-suppressed-2.jpg",
-      alt: "FDE AR-15 with optic, vertical grip, and suppressor photographed at Rainier Arms OKC",
-      objectPosition: "center center",
+      src: "/images/showcase/okc-gunsmithing-workshop-bench-overview-01.jpg",
+      alt: "Rainier Arms OKC gunsmith working on an AR-15 upper at the bench",
+      objectPosition: "62% 40%",
     },
     bannerImage: {
       src: "/images/showcase/okc-custom-ar-build-1.jpg",
@@ -151,14 +151,14 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithingPriceGroup[] = [
     previewSummary: "Field-strip service, with deep clean and lube available as an add-on.",
     startingAt: "$25",
     previewImage: {
-      src: "/images/showcase/okc-staccato-pair-1.jpg",
-      alt: "Two Staccato 2011 pistols, one with a weapon light, resting on a dark mat at Rainier Arms OKC",
-      objectPosition: "center center",
+      src: "/images/showcase/okc-gunsmithing-rifle-cleaning-spray-01.jpg",
+      alt: "Rainier Arms OKC gunsmith cleaning an AR-15 barrel",
+      objectPosition: "53% 50%",
     },
     bannerImage: {
-      src: "/images/okc-suppressors.jpg",
-      alt: "Suppressors and a rifle laid out on the counter at Rainier Arms OKC",
-      objectPosition: "center 48%",
+      src: "/images/showcase/okc-gunsmithing-rifle-cleaning-spray-01.jpg",
+      alt: "Rainier Arms OKC gunsmith cleaning an AR-15 barrel",
+      objectPosition: "53% 0%",
     },
     items: [
       { name: "Field Strip & Clean", price: { kind: "range", min: 25, max: 60, display: "$25–60" } },

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Script from "next/script";
 import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { Footer } from "@/components/Footer";
@@ -19,9 +20,12 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           count: reviews.reviewCount,
           telephone: contact.phoneTel,
           email: contact.emailDisplay,
+          reviews: reviews.reviews,
         })}
       />
-      <AnnouncementBanner />
+      <Suspense fallback={null}>
+        <AnnouncementBanner />
+      </Suspense>
       <Header phoneDisplay={contact.phoneDisplay} phoneTel={contact.phoneTel} />
       <main>{children}</main>
       <Footer />

@@ -10,6 +10,7 @@ export async function PageHero({
   imageAlt,
   imageObjectPosition,
   secondaryCta,
+  showDirections = true,
 }: {
   kicker: string;
   title: string;
@@ -18,6 +19,7 @@ export async function PageHero({
   imageAlt: string;
   imageObjectPosition?: string;
   secondaryCta?: { href: string; label: string };
+  showDirections?: boolean;
 }) {
   const contact = await getStoreContact();
 
@@ -49,7 +51,7 @@ export async function PageHero({
             <a className="btn btn-ghost w-full sm:w-auto" href={secondaryCta.href}>
               {secondaryCta.label}
             </a>
-          ) : (
+          ) : showDirections ? (
             <a
               className="btn btn-ghost w-full sm:w-auto"
               href={DIRECTIONS_URL}
@@ -58,7 +60,7 @@ export async function PageHero({
             >
               Get Directions
             </a>
-          )}
+          ) : null}
         </div>
       </div>
     </section>

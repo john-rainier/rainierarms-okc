@@ -24,13 +24,13 @@ export function GunsmithingPricePreview() {
             <Link
               key={group.id}
               href={`${GUNSMITHING_PRICING_PATH}#${group.id}`}
-              className="price-preview-card"
+              className={`price-preview-card price-preview-card-${group.id}`}
             >
               <Image
                 src={group.previewImage.src}
                 alt={group.previewImage.alt}
                 fill
-                sizes="(max-width: 767px) 100vw, 33vw"
+                sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
                 className="object-cover"
                 style={
                   group.previewImage.objectPosition

@@ -16,7 +16,7 @@ const STORE_SERVICE_LINKS = [
   { href: "/gunsmithing/", label: "Gunsmithing and custom AR builds" },
   { href: "/ffl-transfers/", label: "FFL transfers ($35 firearm / $75 NFA)" },
   { href: "/suppressors/", label: "Suppressors and NFA support" },
-  { href: "/showroom/", label: "Showroom floor and custom builds" },
+  { href: "/contact/", label: "Visit the Oklahoma City store" },
 ] as const;
 
 export async function generateStaticParams() {
@@ -115,7 +115,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div>
               <p className="kicker">OKC Store Services</p>
               <h2 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">
-                Visit the Oklahoma City showroom
+                Visit the Oklahoma City store
               </h2>
               <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
                 Rainier Arms OKC at 3208 Cooke Way handles gunsmithing, FFL transfers, suppressors, and

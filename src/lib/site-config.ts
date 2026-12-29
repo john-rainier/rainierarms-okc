@@ -75,7 +75,6 @@ export const TRANSFER_FEES = {
 } as const;
 
 export const NAV_LINKS = [
-  { href: "/showroom/", label: "Showroom" },
   { href: "/brands/", label: "Top Brands" },
   { href: "/gunsmithing/", label: "Gunsmithing" },
   { href: "/ffl-transfers/", label: "FFL Transfers" },
@@ -86,7 +85,6 @@ export const NAV_LINKS = [
 ] as const;
 
 export const FOOTER_STORE_LINKS = [
-  { href: "/showroom/", label: "Showroom" },
   { href: "/brands/", label: "Top Brands" },
   { href: "/staccato/", label: "Staccato" },
   { href: "/suppressors/", label: "Suppressors" },
@@ -107,7 +105,7 @@ export const FOOTER_INFO_LINKS = [
 export const OTHER_STORES = [
   {
     name: "Rainier Arms OKC",
-    role: "Flagship Retail Showroom + On-Site Gunsmithing",
+    role: "Flagship Retail Store + On-Site Gunsmithing",
     address: "3208 Cooke Way, Oklahoma City, OK 73179",
     phone: "(405) 764-0750",
     href: "/",

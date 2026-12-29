@@ -3,6 +3,7 @@ import { BlogCard } from "@/components/BlogCard";
 import { EventsBoard } from "@/components/EventsBoard";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
+import { JsonLd } from "@/components/JsonLd";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
@@ -21,20 +22,39 @@ import {
 } from "@/lib/cms";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
+import { GUNSMITHING_PRICING_PATH } from "@/lib/gunsmithing-prices";
+import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import { DIRECTIONS_URL, formatStoreRatingLabel } from "@/lib/site-config";
+import { TRANSFER_FEES, formatStoreRatingLabel } from "@/lib/site-config";
 
 const HOME_METADATA = {
-  title: "Oklahoma City Gun Store & Gunsmith | Rainier Arms OKC",
+  title: "Rainier Arms OKC - Oklahoma City Gun Store",
   description:
-    "Rainier Arms Oklahoma City is the flagship gun store and gunsmith at 3208 Cooke Way. Retail showroom, custom AR builds, FFL transfers, suppressors, and on-site gunsmithing. Serving Edmond, Norman, Moore, and the OKC metro.",
+    "Oklahoma City gun store with Staccato 2011s, suppressors, custom AR builds, on-site gunsmithing and FFL transfers. Visit the store at 3208 Cooke Way, OKC.",
   path: "/",
   absoluteTitle: true,
 } as const;
 
 export async function generateMetadata() {
   const settings = await getStoreSettings();
-  return metadataWithSeo(HOME_METADATA, settings?.seo);
+  const metadata = metadataWithSeo(HOME_METADATA, settings?.seo);
+  return {
+    ...metadata,
+    title: { absolute: HOME_METADATA.title },
+    description: HOME_METADATA.description,
+    openGraph: {
+      ...metadata.openGraph,
+      title: HOME_METADATA.title,
+      description: HOME_METADATA.description,
+      images: [{ url: "/images/og-home-1200x630.jpg", width: 1200, height: 630 }],
+    },
+    twitter: {
+      ...metadata.twitter,
+      title: HOME_METADATA.title,
+      description: HOME_METADATA.description,
+      images: ["/images/og-home-1200x630.jpg"],
+    },
+  };
 }
 
 export default async function HomePage() {
@@ -132,6 +152,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbListSchema([{ name: "Home", path: "/" }])} />
       <section className="relative isolate min-h-[calc(100svh-73px)] w-full overflow-hidden">
         <HeroSlideshow slides={heroSlides} />
         <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-[7.25rem] pt-16 sm:pb-28 sm:pt-28 md:pb-16">
@@ -147,9 +168,9 @@ export default async function HomePage() {
             {ratingLabel}
           </p>
           <div className="pointer-events-auto mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
-            <a className="btn btn-primary w-full sm:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
-              Visit the Showroom
-            </a>
+            <Link className="btn btn-primary w-full sm:w-auto" href="/contact/">
+              Plan your visit
+            </Link>
             <a className="btn btn-ghost w-full sm:w-auto" href={`tel:${contact.phoneTel}`}>
               Call {contact.phoneDisplay}
             </a>
@@ -201,14 +222,14 @@ export default async function HomePage() {
       />
 
       <SplitSection
-        kicker="03  /  The Showroom"
+        kicker="03  /  The Store"
         title="A packed counter of optics, parts, and steel"
-        body="OKC is a flagship product store. Glass cases hold optics and accessories, the walls carry current rifles, and the staff will walk you through fit, setup, and the next upgrade."
+        body="Walk the two-story OKC floor for custom ARs, Staccato and engraved 2011s, and a glass counter packed with optics, parts, and steel. Staff will walk you through fit, setup, and the next upgrade."
         image={showroomPhoto.src}
         imageAlt={showroomPhoto.alt}
         imageObjectPosition={showroomPhoto.objectPosition}
-        href="/showroom/"
-        cta="Tour the Floor"
+        href="/contact/"
+        cta="Plan Your Visit"
         specs={[
           { label: "Facility", value: "Two-story flagship retail showroom" },
           { label: "Focus", value: "High-end rifles, pistols, optics, parts" },
@@ -237,19 +258,19 @@ export default async function HomePage() {
       />
 
       <SplitSection
-        kicker="05  /  Suppressed Rifles"
-        title="Quiet hosts, lights, and glass"
-        body="Suppressed ARs live on the OKC counter with the mounts, lights, and optics that make them complete. Compare a studio-clean FDE build against a rifle already staged on the showroom stand."
+        kicker="05  /  Suppressors"
+        title="Firearm Suppressors from Top Brands"
+        body="Browse a wide selection of firearm suppressors from top brands. Our staff will walk you through every step of buying the right suppressor for you."
         image={suppressorsPhoto.src}
         imageAlt={suppressorsPhoto.alt}
         imageObjectPosition={suppressorsPhoto.objectPosition}
         href="/suppressors/"
         cta="Suppressors in OKC"
         specs={[
-          { label: "Hosts", value: "Suppressed rifles and pistols" },
-          { label: "NFA", value: "Suppressors and paperwork support" },
-          { label: "Add-ons", value: "Mounts, lights, magnifiers" },
-          { label: "Phone", value: contact.phoneDisplay },
+          { label: "Top Brands", value: "Huxwrx, SilencerCo, Dead Air Armament, Ridgeback Defense" },
+          { label: "Services", value: "Powered By Silencer Shop Dealer, Form 4 and 4473 Walkthrough" },
+          { label: "NFA Transfer", value: `${TRANSFER_FEES.nfa}` },
+          { label: "Suppressor Accessories", value: "Muzzle Devices and Suppressor Hub Adapters" },
         ]}
       />
 
@@ -257,35 +278,37 @@ export default async function HomePage() {
         reverse
         tone="bone"
         kicker="06  /  Staccato & Custom 2011s"
-        title="2011s with optics, lights, and engraving"
-        body="Staccato and custom 2011 pistols are a reason people drive to this floor. Handle optic-ready guns, suppressed setups, and engraved showpieces before you pick the one that fits your hand."
+        title="Shop 2011 and Double Stack 1911"
+        body="Staccato and custom 2011 pistols are a reason people drive to this floor. At Rainier Arms OKC, we have an unrivaled selection of the top 2011 brands."
         image={staccatoPhoto.src}
         imageAlt={staccatoPhoto.alt}
         imageObjectPosition={staccatoPhoto.objectPosition}
         href="/staccato/"
         cta="See Staccato in OKC"
         specs={[
-          { label: "Pistols", value: "Staccato, Nighthawk, custom 2011s" },
-          { label: "Setup", value: "Red dots, lights, suppressors" },
-          { label: "Transfers", value: "Inbound FFL transfers welcome" },
-          { label: "Booths", value: "Staccato, SilencerCo, Trijicon demo days" },
+          { label: "Top Brands", value: "Staccato, Atlas Gunworks, Nighthawk, Race City Defense, BUL Armory" },
+          { label: "Services", value: "Optic Install and Bore Sighting" },
+          { label: "Transfers", value: `Inbound FFL transfers welcome - ${TRANSFER_FEES.nonNfa} Transfer Fee` },
+          { label: "Accessories", value: "Optics, Flashlights, Magazines, and Holsters" },
         ]}
       />
 
       <SplitSection
         kicker="07  /  On-Site Gunsmithing"
-        title="Triggers, sights, optics, and AR builds"
+        title="On-site Gunsmithing Services Available"
         body="Most popular gunsmithing work happens here: trigger installs, sight installs, optics mounting, and custom AR builds. Cerakote, pin-and-weld, and slide milling are coordinated off site, and we manage the whole job."
         image={gunsmithingPhoto.src}
         imageAlt={gunsmithingPhoto.alt}
         imageObjectPosition={gunsmithingPhoto.objectPosition}
         href="/gunsmithing/"
         cta="Gunsmithing Services"
+        secondaryHref={GUNSMITHING_PRICING_PATH}
+        secondaryCta="Gunsmithing Price List"
         specs={[
-          { label: "On site", value: "Triggers, sights, optics, AR builds" },
-          { label: "Coordinated", value: "Cerakote, pin-and-weld, slide milling" },
+          { label: "Services", value: "Upper/Lower Install, Trigger Install, Optic Install, Muzzle Device Install" },
+          { label: "Off Site", value: "Cerakote, Slide Milling, and Pin and Weld" },
           { label: "Turnaround", value: "Quoted in store before work starts" },
-          { label: "Ask", value: contact.phoneDisplay },
+          { label: "Price", value: "Gunsmithing Price List", href: GUNSMITHING_PRICING_PATH },
         ]}
       />
 
@@ -319,7 +342,7 @@ export default async function HomePage() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="kicker">Journal</p>
-              <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)]">From the OKC floor</h2>
+              <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)]">From the OKC blog</h2>
             </div>
             <Link href="/blog/" className="btn btn-ghost w-fit">
               All {posts.length} stories

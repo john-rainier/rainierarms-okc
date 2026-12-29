@@ -25,7 +25,7 @@ export default async function BlogPage() {
       />
       <PageHero
         kicker="Journal"
-        title="Notes from the OKC showroom"
+        title="Notes from the OKC store"
         body="Product launches, event recaps, and practical guides from the Rainier Arms Oklahoma City floor."
         image="/images/okc-staccato-sico-booths.jpg"
         imageAlt="Staccato, SilencerCo, and Trijicon booths inside Rainier Arms OKC"

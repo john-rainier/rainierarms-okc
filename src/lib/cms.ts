@@ -9,8 +9,13 @@ import {
   STORE_PHONE_DISPLAY,
   STORE_PHONE_TEL,
 } from "@/lib/site-config";
-import { DEFAULT_HERO_COPY } from "@/sanity/liveContent";
+import {
+  HOLIDAY_BANNER_MESSAGE,
+  isHolidayAnnouncement,
+  isHolidayBannerActive,
+} from "@/lib/holiday-banner";
 import { pageMetadata } from "@/lib/metadata";
+import { DEFAULT_HERO_COPY } from "@/sanity/liveContent";
 import { getAllPosts, type BlogPost } from "@/lib/posts";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { hotspotObjectPosition, urlForImage, type SanityImage } from "@/sanity/lib/image";
@@ -199,10 +204,16 @@ export async function getAnnouncement(): Promise<{
   message: string;
   linkLabel?: string;
   linkUrl?: string;
+  holiday?: boolean;
 } | null> {
+  if (isHolidayBannerActive()) {
+    return { message: HOLIDAY_BANNER_MESSAGE, holiday: true };
+  }
+
   const settings = await getStoreSettings();
   const message = filled(settings?.announcementMessage);
   if (!settings?.announcementEnabled || !message) return null;
+  if (isHolidayAnnouncement(message)) return null;
   return {
     message,
     linkLabel: filled(settings.announcementLinkLabel),

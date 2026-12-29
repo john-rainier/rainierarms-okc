@@ -143,6 +143,22 @@ img:not([data-nimg]) {
   }
 }
 
+.btn-primary,
+a.btn-primary,
+button.btn-primary {
+  color: #fff;
+}
+
+.bg-bone .kicker,
+.bg-bone .spec-table dt {
+  color: #5c6166;
+}
+
+.bg-charcoal .kicker,
+.bg-charcoal .spec-table dt {
+  color: #9aa0a6;
+}
+
 .spec-table {
   width: 100%;
   min-width: 0;
@@ -174,6 +190,29 @@ img:not([data-nimg]) {
   line-height: 1.35;
   overflow-wrap: anywhere;
   text-align: right;
+}
+
+.spec-table dd:has(.spec-email) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.spec-email {
+  max-width: 100%;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+@media (max-width: 639px) {
+  .spec-table div:has(.spec-email) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spec-table div:has(.spec-email) dd,
+  .spec-email {
+    text-align: left;
+    justify-content: flex-start;
+  }
 }
 
 .tap-link {
@@ -304,6 +343,39 @@ img:not([data-nimg]) {
     rgba(28, 31, 34, 0.28) 38%,
     rgba(28, 31, 34, 0.92) 100%
   );
+}
+
+.price-preview-card-cleaning .price-preview-scrim,
+.price-group-cleaning .price-banner-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 31, 34, 0.08) 0%,
+    rgba(28, 31, 34, 0.14) 42%,
+    rgba(28, 31, 34, 0.78) 72%,
+    rgba(28, 31, 34, 0.94) 100%
+  );
+}
+
+/* Taller card keeps the scoped upper and vise above the copy. */
+.price-preview-card-ar-15 {
+  min-height: 600px;
+}
+
+.price-preview-card-ar-15 .price-preview-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 31, 34, 0.04) 0%,
+    rgba(28, 31, 34, 0.08) 58%,
+    rgba(28, 31, 34, 0.62) 74%,
+    rgba(28, 31, 34, 0.92) 100%
+  );
+}
+
+.price-preview-card-ar-15 .price-preview-title,
+.price-preview-card-ar-15 .price-preview-summary,
+.price-preview-card-ar-15 .price-preview-eyebrow,
+.price-preview-card-ar-15 .price-preview-count {
+  text-shadow: 0 1px 14px rgba(28, 31, 34, 0.9);
 }
 
 .price-preview-copy {
@@ -455,6 +527,10 @@ img:not([data-nimg]) {
   overflow: hidden;
 }
 
+.price-group-cleaning .price-banner {
+  height: max(10rem, 28vw);
+}
+
 .price-banner-copy {
   position: relative;
   z-index: 1;
@@ -520,15 +596,43 @@ img:not([data-nimg]) {
 
 @media (min-width: 768px) {
   .price-preview-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .price-preview-card {
     min-height: 460px;
   }
 
+  .price-preview-card-ar-15 {
+    min-height: 640px;
+  }
+
   .price-banner {
     height: 13rem;
+  }
+
+  .price-group-cleaning .price-banner {
+    height: max(13rem, 28vw);
+  }
+}
+
+/* Wide single-column cards crop these landscape photos on the vertical axis. */
+@media (min-width: 640px) and (max-width: 767px) {
+  .price-preview-card-cleaning img {
+    object-position: 53% 0% !important;
+  }
+}
+
+/* Two-column cards at this width need a slight rightward crop to keep the face in frame. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .price-preview-card-ar-15 img {
+    object-position: 64% 40% !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .price-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

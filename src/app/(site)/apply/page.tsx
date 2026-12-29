@@ -8,9 +8,9 @@ import { SHOWCASE } from "@/lib/showcase";
 import { APPLY_TO_EMAIL } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
-  title: "Careers at the Oklahoma City Showroom",
+  title: "Careers at Rainier Arms Oklahoma City",
   description:
-    "Apply to join Rainier Arms Oklahoma City. Submit your availability and resume for the flagship showroom team.",
+    "Apply to join Rainier Arms Oklahoma City. Submit your availability and resume for the Oklahoma City store team.",
   path: "/apply/",
 });
 
@@ -29,6 +29,7 @@ export default function ApplyPage() {
         body="Rainier Arms OKC hires people who know the product and treat customers like fellow shooters. Send a short application and a resume."
         image={SHOWCASE.buildingEntrance.src}
         imageAlt={SHOWCASE.buildingEntrance.alt}
+        showDirections={false}
       />
       <VisitBar />
       <section id="application" className="container-pad grid gap-12 py-16 lg:grid-cols-[0.9fr_1.1fr]">

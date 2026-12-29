@@ -37,6 +37,8 @@ export const BRAND_CATEGORIES: BrandCategory[] = [
     title: "Hard-use rifles from the names enthusiasts ask for",
     body: "Rainier Arms built its name on rifles. The OKC floor carries Daniel Defense, Knight's Armament, Noveske, LMT, Radian, and Rainier Arms carbines so you can compare furniture, barrels, and intended use in person.",
     imageKey: "showroomRifleCrowd",
+    href: "/contact/",
+    cta: "Plan your visit",
     brands: [
       { name: "Daniel Defense", note: "Duty-grade AR rifles and carbines" },
       { name: "Knight's Armament", note: "KAC rifles, rails, and suppressor hosts" },
@@ -68,6 +70,8 @@ export const BRAND_CATEGORIES: BrandCategory[] = [
     title: "Glass, dots, and lights on a packed counter",
     body: "The glass cases hold Nightforce, Aimpoint, Trijicon, and EOTech optics, with SureFire lights and the mounts that finish a rifle or pistol. Compare eye relief, reticle, and durability before the gunsmith mounts anything.",
     imageKey: "showroomCounter",
+    href: "/contact/",
+    cta: "Plan your visit",
     brands: [
       { name: "Nightforce", note: "Precision rifle scopes" },
       { name: "Aimpoint", note: "Duty red dots and magnifiers" },

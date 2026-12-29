@@ -32,6 +32,7 @@ export default async function OurStoresPage() {
         body="Come visit us. The OKC flagship is the high-end showroom and gunsmithing floor for Oklahoma."
         image={SHOWCASE.buildingFront.src}
         imageAlt={SHOWCASE.buildingFront.alt}
+        showDirections={false}
       />
       <VisitBar />
       <SplitSection
