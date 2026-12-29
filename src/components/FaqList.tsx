@@ -4,11 +4,11 @@ import { STORE_PHONE_DISPLAY, STORE_PHONE_TEL } from "@/lib/site-config";
 function FaqAnswer({ text }: { text: string }) {
   const parts = text.split(STORE_PHONE_DISPLAY);
   if (parts.length === 1) {
-    return <p className="mt-3 max-w-3xl text-sm leading-7 text-bone/75">{text}</p>;
+    return <p className="mt-3 max-w-3xl text-base leading-[26px] text-bone/75">{text}</p>;
   }
 
   return (
-    <p className="mt-3 max-w-3xl text-sm leading-7 text-bone/75">
+    <p className="mt-3 max-w-3xl text-base leading-[26px] text-bone/75">
       {parts.map((part, index) => (
         <span key={`${part}-${index}`}>
           {part}

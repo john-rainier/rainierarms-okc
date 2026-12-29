@@ -26,6 +26,41 @@ function padSlide(value: number) {
   return String(value).padStart(2, "0");
 }
 
+function HeroScopeLines() {
+  const ticks = [];
+  for (let position = 80; position <= 920; position += 20) {
+    const major = position % 100 === 0;
+    const length = major ? 11 : 6;
+    const opacity = major ? 0.9 : 0.55;
+    ticks.push(
+      <line key={`t-${position}`} x1={position} y1="10" x2={position} y2={10 + length} opacity={opacity} vectorEffect="non-scaling-stroke" />,
+      <line key={`b-${position}`} x1={position} y1="990" x2={position} y2={990 - length} opacity={opacity} vectorEffect="non-scaling-stroke" />,
+      <line key={`l-${position}`} x1="10" y1={position} x2={10 + length} y2={position} opacity={opacity} vectorEffect="non-scaling-stroke" />,
+      <line key={`r-${position}`} x1="990" y1={position} x2={990 - length} y2={position} opacity={opacity} vectorEffect="non-scaling-stroke" />,
+    );
+  }
+
+  return (
+    <svg className="hero-scope-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <g className="hero-reticle-ticks" fill="none" stroke="rgba(244,244,245,0.42)" strokeWidth="1" vectorEffect="non-scaling-stroke">
+        {ticks}
+      </g>
+      <g fill="none" stroke="rgba(244,244,245,0.72)" strokeWidth="1" vectorEffect="non-scaling-stroke">
+        <path d="M28 78 V28 H78" vectorEffect="non-scaling-stroke" />
+        <path d="M922 28 H972 V78" vectorEffect="non-scaling-stroke" />
+        <path d="M28 922 V972 H78" vectorEffect="non-scaling-stroke" />
+        <path d="M922 972 H972 V922" vectorEffect="non-scaling-stroke" />
+      </g>
+      <g fill="none" stroke="#DB001F" strokeWidth="1" vectorEffect="non-scaling-stroke">
+        <path d="M28 52 V28 H52" vectorEffect="non-scaling-stroke" />
+        <path d="M948 28 H972 V52" vectorEffect="non-scaling-stroke" />
+        <path d="M28 948 V972 H52" vectorEffect="non-scaling-stroke" />
+        <path d="M948 972 H972 V948" vectorEffect="non-scaling-stroke" />
+      </g>
+    </svg>
+  );
+}
+
 function subscribeReducedMotion(onStoreChange: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
   media.addEventListener("change", onStoreChange);
@@ -151,8 +186,8 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       planes.bg.y = lerp(planes.bg.y, -targetY * 8, ease);
       planes.hud.x = lerp(planes.hud.x, targetX * 4, ease);
       planes.hud.y = lerp(planes.hud.y, targetY * 4, ease);
-      planes.optic.x = lerp(planes.optic.x, targetX * 18, ease * 0.85);
-      planes.optic.y = lerp(planes.optic.y, targetY * 18, ease * 0.85);
+      planes.optic.x = lerp(planes.optic.x, targetX * 6, ease * 0.85);
+      planes.optic.y = lerp(planes.optic.y, targetY * 6, ease * 0.85);
 
       applyPlane("bg", planes.bg);
       applyPlane("hud", planes.hud);
@@ -214,32 +249,12 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       <div className="hero-lens-vignette pointer-events-none absolute inset-0" />
       <div className="hero-lens-sheen pointer-events-none absolute inset-0" />
 
-      <div className="hero-plane hero-plane-hud pointer-events-none absolute inset-0">
-        <span className="hero-bracket hero-bracket-tl" />
-        <span className="hero-bracket hero-bracket-tr" />
-        <span className="hero-bracket hero-bracket-bl" />
-        <span className="hero-bracket hero-bracket-br" />
-      </div>
-
       <div
         key={lockTick}
-        className={`hero-plane hero-plane-optic pointer-events-none absolute hidden sm:block ${lockTick > 0 && !reducedMotion ? "is-locking" : ""}`}
+        className="hero-plane hero-plane-scope pointer-events-none absolute inset-0"
         aria-hidden="true"
       >
-        <svg className="hero-optic-svg" viewBox="0 0 220 220" fill="none">
-          <circle className="hero-optic-halo-back" cx="110" cy="110" r="86" />
-          <circle className="hero-optic-halo" cx="110" cy="110" r="86" />
-          <g className="hero-optic-segments">
-            <circle className="hero-optic-segments-back" cx="110" cy="110" r="74" />
-            <circle cx="110" cy="110" r="74" />
-            <path d="M110 28v14M110 178v14M28 110h14M178 110h14" />
-            <path d="M52 52l10 10M158 52l-10 10M52 168l10-10M158 168l-10-10" />
-          </g>
-          <circle className="hero-optic-inner" cx="110" cy="110" r="46" />
-          <circle className="hero-optic-reticle" cx="110" cy="110" r="18" />
-          <path className="hero-optic-cross" d="M110 86v12M110 122v12M86 110h12M122 110h12" />
-          <circle className="hero-optic-dot" cx="110" cy="110" r="3.4" />
-        </svg>
+        <HeroScopeLines />
       </div>
 
       <div className="hero-tracker">

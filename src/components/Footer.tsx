@@ -64,9 +64,9 @@ function FooterLinkColumn({
   return (
     <div className="min-w-0">
       <p className="kicker">{kicker}</p>
-      <nav className="footer-nav mt-2 flex flex-col text-sm leading-6" aria-label={kicker}>
+      <nav className="footer-nav mt-2 flex flex-col text-[15px] leading-[22px]" aria-label={kicker}>
         {links.map((link) => (
-          <Link key={link.href} href={link.href} className="w-fit hover:text-white">
+          <Link key={link.href} href={link.href} className="hover:text-white">
             {link.label}
           </Link>
         ))}
@@ -82,33 +82,33 @@ export async function Footer() {
   return (
     <footer className="footer-site">
       <div className="footer-camo">
-        <div className="container-pad grid items-start gap-x-10 gap-y-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12">
+        <div className="container-pad grid items-start gap-y-5 pt-8 pb-7 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12 lg:gap-y-8 lg:pt-9 lg:pb-8">
           <div className="min-w-0">
             <p className="kicker">Flagship Showroom</p>
             <h2 className="display mt-3 text-[clamp(1.85rem,2.6vw,2.45rem)]">{SITE_NAME}</h2>
-            <p className="mt-3 font-mono text-xs tracking-[0.16em] text-steel uppercase">
+            <p className="mt-3 font-mono text-[13px] leading-[18px] tracking-[0.16em] text-[#c5c9ce] uppercase">
               Pursue with Passion
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-bone/90">
+            <p className="mt-4 max-w-sm text-base leading-[26px] text-bone/90">
               High-end firearms, Staccato and Nighthawk pistols, suppressors, FFL transfers, and on-site
               gunsmithing in southwest Oklahoma City.
             </p>
-            <p className="mt-4 font-mono text-sm leading-6">{ratingLabel}</p>
+            <p className="mt-4 font-mono text-[15px] leading-[22px]">{ratingLabel}</p>
           </div>
 
           <div className="min-w-0">
             <p className="kicker">Visit</p>
-            <div className="footer-visit mt-2 flex flex-col text-sm leading-6">
+            <div className="footer-visit mt-2 flex flex-col text-[15px] leading-[22px]">
               <p className="py-2">{STORE_ADDRESS.full}</p>
-              <a className="w-fit hover:text-white" href={`tel:${contact.phoneTel}`}>
+              <a className="hover:text-white" href={`tel:${contact.phoneTel}`}>
                 {contact.phoneDisplay}
               </a>
-              <a className="w-fit break-all hover:text-white" href={`mailto:${contact.emailDisplay}`}>
+              <a className="max-w-full break-words hover:text-white" href={`mailto:${contact.emailDisplay}`}>
                 {contact.emailDisplay}
               </a>
               <p className="py-2">{contact.hoursDisplay}</p>
               <a
-                className="w-fit underline underline-offset-4 hover:text-white"
+                className="underline underline-offset-4 hover:text-white"
                 href={DIRECTIONS_URL}
                 target="_blank"
                 rel="noreferrer"
@@ -118,12 +118,14 @@ export async function Footer() {
             </div>
           </div>
 
-          <FooterLinkColumn kicker="Store" links={FOOTER_STORE_LINKS} />
-          <FooterLinkColumn kicker="Info" links={FOOTER_INFO_LINKS} />
+          <div className="grid grid-cols-2 gap-x-6 lg:contents">
+            <FooterLinkColumn kicker="Store" links={FOOTER_STORE_LINKS} />
+            <FooterLinkColumn kicker="Info" links={FOOTER_INFO_LINKS} />
+          </div>
         </div>
       </div>
 
-      <div className="footer-legal container-pad flex flex-col gap-4 border-t border-hairline py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="footer-legal container-pad flex flex-col gap-2 border-t border-hairline py-3 text-[13px] leading-[18px] sm:flex-row sm:items-center sm:justify-between lg:gap-4">
         <p>© 2027 Rainier Arms Oklahoma City. All rights reserved.</p>
         <div className="footer-social flex items-center gap-2 self-start sm:self-auto">
           {SOCIAL_LINKS.map((link) => (

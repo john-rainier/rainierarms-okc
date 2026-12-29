@@ -46,11 +46,11 @@ export function SplitSection({
           reverse ? "lg:order-2" : ""
         }`}
       >
-        <p className={`kicker ${tone === "bone" ? "text-charcoal/70" : ""}`}>{kicker}</p>
+        <p className={`kicker ${tone === "bone" ? "text-graphite" : ""}`}>{kicker}</p>
         <h2 className="display mt-3 text-[clamp(1.85rem,8vw,4.4rem)] lg:mt-4 lg:text-[clamp(2.2rem,5vw,4.4rem)]">
           {title}
         </h2>
-        <p className={`mt-4 max-w-xl text-base leading-7 lg:mt-5 ${tone === "bone" ? "text-charcoal" : "text-bone/80"}`}>
+        <p className={`mt-4 max-w-xl text-base leading-[26px] lg:mt-5 ${tone === "bone" ? "text-charcoal" : "text-bone/80"}`}>
           {body}
         </p>
         {specs && specs.length > 0 ? (

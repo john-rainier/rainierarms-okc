@@ -155,16 +155,16 @@ export default async function HomePage() {
       <JsonLd data={breadcrumbListSchema([{ name: "Home", path: "/" }])} />
       <section className="relative isolate min-h-[calc(100svh-73px)] w-full overflow-hidden">
         <HeroSlideshow slides={heroSlides} />
-        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-[7.25rem] pt-16 sm:pb-28 sm:pt-28 md:pb-16">
+        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-[9.25rem] pt-16 sm:pb-32 sm:pt-28 md:pb-20">
           <span className="hero-accent" aria-hidden="true" />
           <p className="kicker mt-4">{hero.eyebrow}</p>
           <h1 className="display mt-3 max-w-3xl text-[clamp(2.35rem,10.6vw,2.7rem)] leading-[0.88] sm:mt-5 sm:text-[clamp(2.8rem,6.4vw,6.2rem)]">
             {hero.headline}
           </h1>
-          <p className="mt-4 max-w-xl text-[0.98rem] leading-6 text-bone/90 sm:mt-6 sm:text-lg sm:leading-8">
+          <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/90 sm:mt-6 sm:text-lg sm:leading-8">
             {hero.subheadline}
           </p>
-          <p className="mt-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-bone/80">
+          <p className="mt-2 font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone/80">
             {ratingLabel}
           </p>
           <div className="pointer-events-auto mt-5 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
@@ -175,7 +175,7 @@ export default async function HomePage() {
               Call {contact.phoneDisplay}
             </a>
           </div>
-          <p className="mt-4 font-mono text-sm text-steel sm:mt-6">{contact.hoursDisplay}</p>
+          <p className="mt-4 font-mono text-base leading-[26px] text-[#c5c9ce] sm:mt-6">{contact.hoursDisplay}</p>
         </div>
       </section>
 

@@ -60,7 +60,7 @@ function ReviewCard({
       <div className="flex shrink-0 items-center justify-between gap-3">
         <StarRating rating={review.rating} label={`${review.rating} out of 5 stars`} />
         {review.relativeTime ? (
-          <p className="shrink-0 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[#9aa0a6]">
+          <p className="shrink-0 font-mono text-[13px] leading-[18px] uppercase tracking-[0.12em] text-[#c5c9ce]">
             {review.relativeTime}
           </p>
         ) : null}
@@ -79,7 +79,7 @@ function ReviewCard({
           onWheel={onInteract}
           onTouchStart={onInteract}
         >
-          <p className="text-sm leading-6 text-bone/85">&ldquo;{review.text}&rdquo;</p>
+          <p className="text-base leading-[26px] text-bone/85">&ldquo;{review.text}&rdquo;</p>
         </div>
         {canScrollDown ? <div className="review-quote-fade" aria-hidden="true" /> : null}
       </div>

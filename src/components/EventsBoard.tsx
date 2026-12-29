@@ -49,7 +49,7 @@ export function EventsBoard({
               <div className="p-6">
                 {event.dateTimeText ? <p className="kicker">{event.dateTimeText}</p> : null}
                 <h3 className="mt-3 font-display text-2xl leading-tight">{event.title}</h3>
-                {event.summary ? <p className="mt-3 text-sm leading-6 text-bone/70">{event.summary}</p> : null}
+                {event.summary ? <p className="mt-3 text-base leading-[26px] text-bone/70">{event.summary}</p> : null}
                 <EventCta event={event} />
               </div>
             </article>

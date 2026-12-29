@@ -84,7 +84,7 @@ export function Header({
               <span className="block whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-[0.16em] text-bone sm:text-base">
                 Rainier Arms
               </span>
-              <span className="block whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] text-bone/80">
+              <span className="block whitespace-nowrap font-mono text-[12px] leading-4 uppercase tracking-[0.2em] text-bone/80">
                 Oklahoma City
               </span>
             </span>
