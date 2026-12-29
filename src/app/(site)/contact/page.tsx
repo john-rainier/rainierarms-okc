@@ -46,7 +46,7 @@ export default async function ContactPage() {
       />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
         <div>
-          <h2 className="display text-4xl">Showroom details</h2>
+          <h2 className="display text-4xl">Store details</h2>
           <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
             Please read the FAQ before you write. For transfers and gunsmithing, a phone call is usually
             the fastest way to get a clear answer.

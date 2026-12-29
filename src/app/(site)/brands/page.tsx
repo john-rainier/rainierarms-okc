@@ -34,6 +34,7 @@ export default async function BrandsPage() {
         body="Rainier Arms Oklahoma City stocks the pistols, rifles, suppressors, and optics enthusiasts actually ask to handle. Walk the floor, compare the names below, and talk with staff who shoot what they sell."
         image={SHOWCASE.mezzanine.src}
         imageAlt={SHOWCASE.mezzanine.alt}
+        showDirections={false}
       />
       <VisitBar />
 
@@ -72,49 +73,24 @@ export default async function BrandsPage() {
       {BRAND_CATEGORIES.map((category, index) => {
         const image = SHOWCASE[category.imageKey];
         return (
-          <div key={category.id}>
-            <SplitSection
-              reverse={index % 2 === 1}
-              tone={index % 2 === 1 ? "charcoal" : "graphite"}
-              kicker={category.kicker}
-              title={category.title}
-              body={category.body}
-              image={image.src}
-              imageAlt={image.alt}
-              href={category.href}
-              cta={category.cta}
-              secondaryHref={category.id === "optics" ? "/gunsmithing/pricing/" : undefined}
-              secondaryCta={category.id === "optics" ? "See gunsmithing prices" : undefined}
-              specs={[
-                { label: "Category", value: category.kicker.replace(/^\d+\s+\/\s+/, "") },
-                { label: "Brands", value: category.brands.map((brand) => brand.name).join(", ") },
-                { label: "Where", value: "3208 Cooke Way, Oklahoma City" },
-                { label: "Ask", value: contact.phoneDisplay },
-              ]}
-            />
-            <section className="border-b border-hairline">
-              <div className="container-pad grid gap-10 py-14 lg:grid-cols-[0.8fr_1.2fr]">
-                <div>
-                  <p className="kicker">{category.kicker}</p>
-                  {category.href && category.cta ? (
-                    <Link className="btn btn-primary mt-8" href={category.href}>
-                      {category.cta}
-                    </Link>
-                  ) : (
-                    <Link className="btn btn-ghost mt-8" href="/contact/">
-                      See them on the floor
-                    </Link>
-                  )}
-                </div>
-                <SpecTable
-                  rows={category.brands.map((brand) => ({
-                    label: brand.name,
-                    value: brand.note,
-                  }))}
-                />
-              </div>
-            </section>
-          </div>
+          <SplitSection
+            key={category.id}
+            reverse={index % 2 === 1}
+            tone={index % 2 === 1 ? "charcoal" : "graphite"}
+            kicker={category.kicker}
+            title={category.title}
+            body={category.body}
+            image={image.src}
+            imageAlt={image.alt}
+            href={category.href}
+            cta={category.cta}
+            secondaryHref={category.id === "optics" ? "/gunsmithing/pricing/" : undefined}
+            secondaryCta={category.id === "optics" ? "See gunsmithing prices" : undefined}
+            specs={category.brands.map((brand) => ({
+              label: brand.name,
+              value: brand.note,
+            }))}
+          />
         );
       })}
 

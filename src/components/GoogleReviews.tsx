@@ -13,7 +13,7 @@ export async function GoogleReviews() {
           <div>
             <p className="kicker">Google Reviews</p>
             <h2 className="display mt-3 max-w-3xl text-[clamp(2rem,4vw,3.4rem)]">
-              Rated on the OKC floor
+              What OKC customers say
             </h2>
             <div className="mt-6 flex flex-wrap items-end gap-5">
               <p className="font-display text-[clamp(3rem,6vw,4.6rem)] leading-none tracking-tight">

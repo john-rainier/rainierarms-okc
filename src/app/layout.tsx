@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "Rainier Arms OKC - Oklahoma City Gun Store",
     description:
       "Premier high-end firearms showroom in southwest Oklahoma City with on-site gunsmithing, Staccato, suppressors, and FFL transfers.",
-    images: [{ url: "/images/showcase/okc-building-exterior-front.jpg", width: 1600, height: 1067 }],
+    images: [{ url: "/images/showcase/okc-building-exterior-front.jpg", width: 1600, height: 1092 }],
   },
   twitter: {
     card: "summary_large_image",

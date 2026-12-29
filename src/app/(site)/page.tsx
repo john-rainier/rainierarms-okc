@@ -30,7 +30,7 @@ import { DIRECTIONS_URL, TRANSFER_FEES, formatStoreRatingLabel } from "@/lib/sit
 const HOME_METADATA = {
   title: "Rainier Arms OKC - Oklahoma City Gun Store",
   description:
-    "Rainier Arms Oklahoma City is the flagship gun store and gunsmith at 3208 Cooke Way. Retail showroom, custom AR builds, FFL transfers, suppressors, and on-site gunsmithing. Serving Edmond, Norman, Moore, and the OKC metro.",
+    "Oklahoma City gun store with Staccato 2011s, suppressors, custom AR builds, on-site gunsmithing and FFL transfers. 3208 Cooke Way, OKC.",
   path: "/",
   absoluteTitle: true,
 } as const;
@@ -41,13 +41,16 @@ export async function generateMetadata() {
   return {
     ...metadata,
     title: { absolute: HOME_METADATA.title },
+    description: HOME_METADATA.description,
     openGraph: {
       ...metadata.openGraph,
       title: HOME_METADATA.title,
+      description: HOME_METADATA.description,
     },
     twitter: {
       ...metadata.twitter,
       title: HOME_METADATA.title,
+      description: HOME_METADATA.description,
     },
   };
 }
@@ -337,7 +340,7 @@ export default async function HomePage() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="kicker">Journal</p>
-              <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)]">From the OKC floor</h2>
+              <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)]">From the OKC blog</h2>
             </div>
             <Link href="/blog/" className="btn btn-ghost w-fit">
               All {posts.length} stories

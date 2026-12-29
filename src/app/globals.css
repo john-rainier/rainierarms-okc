@@ -176,6 +176,29 @@ img:not([data-nimg]) {
   text-align: right;
 }
 
+.spec-table dd:has(.spec-email) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.spec-email {
+  max-width: 100%;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+@media (max-width: 639px) {
+  .spec-table div:has(.spec-email) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spec-table div:has(.spec-email) dd,
+  .spec-email {
+    text-align: left;
+    justify-content: flex-start;
+  }
+}
+
 .tap-link {
   display: inline-flex;
   align-items: center;

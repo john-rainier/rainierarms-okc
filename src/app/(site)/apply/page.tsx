@@ -29,6 +29,7 @@ export default function ApplyPage() {
         body="Rainier Arms OKC hires people who know the product and treat customers like fellow shooters. Send a short application and a resume."
         image={SHOWCASE.buildingEntrance.src}
         imageAlt={SHOWCASE.buildingEntrance.alt}
+        showDirections={false}
       />
       <VisitBar />
       <section id="application" className="container-pad grid gap-12 py-16 lg:grid-cols-[0.9fr_1.1fr]">

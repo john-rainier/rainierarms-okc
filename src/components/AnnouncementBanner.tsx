@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HolidayBannerGate } from "@/components/HolidayBannerGate";
 import { getAnnouncement } from "@/lib/cms";
 
 function isExternal(href: string) {
@@ -11,9 +12,11 @@ export async function AnnouncementBanner() {
 
   const href = announcement.linkUrl;
   const label = announcement.linkLabel;
-
-  return (
-    <div className="border-b border-crimson/40 bg-charcoal">
+  const banner = (
+    <div
+      className="border-b border-crimson/40 bg-charcoal"
+      data-holiday-banner={announcement.holiday ? "true" : undefined}
+    >
       <div className="container-pad flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm leading-6 text-bone">{announcement.message}</p>
         {href && label ? (
@@ -30,4 +33,6 @@ export async function AnnouncementBanner() {
       </div>
     </div>
   );
+
+  return announcement.holiday ? <HolidayBannerGate>{banner}</HolidayBannerGate> : banner;
 }

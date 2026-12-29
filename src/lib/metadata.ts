@@ -4,7 +4,7 @@ import { SITE_NAME, SITE_SHORT_NAME, SITE_URL } from "@/lib/site-config";
 const DEFAULT_OG_IMAGE = {
   url: "/images/showcase/okc-building-exterior-front.jpg",
   width: 1600,
-  height: 1067,
+  height: 1092,
 };
 
 export function canonicalPath(path: string): string {
