@@ -155,7 +155,7 @@ export default async function HomePage() {
       <JsonLd data={breadcrumbListSchema([{ name: "Home", path: "/" }])} />
       <section className="relative isolate min-h-[calc(100svh-73px)] w-full overflow-hidden">
         <HeroSlideshow slides={heroSlides} />
-        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-[9.25rem] pt-16 sm:pb-32 sm:pt-28 md:pb-20">
+        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-73px)] flex-col justify-end container-pad pb-[7.25rem] pt-16 sm:pb-28 sm:pt-28 md:pb-16">
           <span className="hero-accent" aria-hidden="true" />
           <p className="kicker mt-4">{hero.eyebrow}</p>
           <h1 className="display mt-3 max-w-3xl text-[clamp(2.35rem,10.6vw,2.7rem)] leading-[0.88] sm:mt-5 sm:text-[clamp(2.8rem,6.4vw,6.2rem)]">

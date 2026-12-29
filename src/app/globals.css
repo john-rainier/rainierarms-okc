@@ -109,8 +109,10 @@ img:not([data-nimg]) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    height: 48px;
     min-height: 48px;
-    padding: 0.85rem 1.25rem;
+    padding: 0 1.25rem;
+    line-height: 1;
     border: 1px solid transparent;
     border-radius: 2px;
     font-family: var(--font-martian), ui-monospace, monospace;
@@ -1232,6 +1234,7 @@ button.btn-primary {
   color: var(--bone);
   font-size: 13px;
   line-height: 18px;
+  white-space: nowrap;
 }
 
 .hero-tracker-geo {
@@ -1276,6 +1279,33 @@ button.btn-primary {
     bottom: 0.85rem;
     align-items: flex-start;
     gap: 0.3rem;
+  }
+
+  .hero-tracker-row {
+    gap: 0.25rem;
+  }
+
+  .hero-tracker-dots {
+    gap: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-tracker {
+    left: 0.5rem;
+  }
+
+  .hero-tracker-row {
+    gap: 0.15rem;
+  }
+
+  .hero-tracker-count,
+  .hero-tracker-toggle {
+    letter-spacing: 0.04em;
+  }
+
+  .hero-tracker-toggle {
+    padding: 0 0.1rem;
   }
 }
 
