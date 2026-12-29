@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { io } from "next/cache";
 import { HolidayBannerGate } from "@/components/HolidayBannerGate";
 import { getAnnouncement } from "@/lib/cms";
 
@@ -7,6 +8,7 @@ function isExternal(href: string) {
 }
 
 export async function AnnouncementBanner() {
+  await io();
   const announcement = await getAnnouncement();
   if (!announcement) return null;
 
