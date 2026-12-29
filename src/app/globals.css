@@ -1004,6 +1004,129 @@ button.btn-primary {
   overflow: visible;
 }
 
+.hero-acquire {
+  position: absolute;
+  top: 1.15rem;
+  right: clamp(1.35rem, 4.2vw, 3.6rem);
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  margin: 0;
+  min-width: 12.75rem;
+  color: rgba(244, 244, 245, 0.92);
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+  text-align: right;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  text-shadow:
+    0 1px 2px rgba(20, 22, 24, 0.95),
+    0 0 10px rgba(20, 22, 24, 0.7);
+}
+
+.hero-acquire-coords {
+  display: block;
+  min-width: 12.75rem;
+  white-space: nowrap;
+}
+
+.hero-acquire-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  min-width: 3.4rem;
+  min-height: 18px;
+  color: rgba(244, 244, 245, 0.72);
+}
+
+.hero-acquire-status.is-locked {
+  color: rgba(244, 244, 245, 0.94);
+}
+
+.hero-acquire-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #db001f;
+}
+
+@media (min-width: 640px) {
+  .hero-acquire {
+    top: 1.35rem;
+    letter-spacing: 0.12em;
+    min-width: 15.5rem;
+  }
+
+  .hero-acquire-coords {
+    min-width: 15.5rem;
+  }
+
+  .hero-acquire-status {
+    min-height: 18px;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-acquire {
+    top: 0.95rem;
+    right: 1.05rem;
+    letter-spacing: 0.04em;
+    min-width: 11.6rem;
+  }
+
+  .hero-acquire-coords {
+    min-width: 11.6rem;
+  }
+}
+
+.hero-hours-status {
+  max-width: 100%;
+}
+
+.hero-hours-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  min-height: 18px;
+  color: rgba(244, 244, 245, 0.94);
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 1px 2px rgba(20, 22, 24, 0.95),
+    0 0 10px rgba(20, 22, 24, 0.7);
+}
+
+.hero-hours-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  background: #8b9198;
+}
+
+.hero-hours-dot.is-open {
+  background: #3dbe74;
+}
+
+.hero-hours-dot.is-closed {
+  background: #db001f;
+}
+
+@media (min-width: 640px) {
+  .hero-hours-live {
+    letter-spacing: 0.08em;
+  }
+}
+
 .hero-reticle-ticks {
   transform-box: fill-box;
   transform-origin: 50%;
