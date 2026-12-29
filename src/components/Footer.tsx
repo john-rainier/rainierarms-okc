@@ -93,7 +93,7 @@ export async function Footer() {
               High-end firearms, Staccato and Nighthawk pistols, suppressors, FFL transfers, and on-site
               gunsmithing in southwest Oklahoma City.
             </p>
-            <p className="mt-4 font-mono text-[15px] leading-[22px]">{ratingLabel}</p>
+            <p className="footer-rating mt-4 font-mono text-[15px] leading-[22px]">{ratingLabel}</p>
           </div>
 
           <div className="min-w-0">

@@ -1467,3 +1467,55 @@ button.btn-primary {
     transform: none;
   }
 }
+
+@media (max-width: 767px) {
+  .footer-camo > .container-pad {
+    padding-top: 1.35rem;
+    padding-bottom: 1.15rem;
+    row-gap: 0.85rem;
+  }
+
+  .footer-site .footer-nav,
+  .footer-site .footer-visit {
+    margin-top: 0.35rem;
+  }
+
+  .footer-nav a {
+    min-height: 38px;
+    min-width: 32px;
+  }
+
+  .footer-visit a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .footer-visit p {
+    padding-block: 0.15rem;
+  }
+
+  .footer-legal {
+    gap: 0.35rem;
+    padding-block: 0.5rem;
+  }
+
+  .footer-rating {
+    font-size: 15px;
+    line-height: 22px;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 359px) {
+  .footer-camo > .container-pad,
+  .footer-legal.container-pad {
+    padding-inline: 0.7rem;
+  }
+
+  .footer-rating {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: -0.055em;
+  }
+}
