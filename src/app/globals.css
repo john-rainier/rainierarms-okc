@@ -306,6 +306,39 @@ img:not([data-nimg]) {
   );
 }
 
+.price-preview-card-cleaning .price-preview-scrim,
+.price-group-cleaning .price-banner-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 31, 34, 0.08) 0%,
+    rgba(28, 31, 34, 0.14) 42%,
+    rgba(28, 31, 34, 0.78) 72%,
+    rgba(28, 31, 34, 0.94) 100%
+  );
+}
+
+/* Taller card keeps the scoped upper and vise above the copy. */
+.price-preview-card-ar-15 {
+  min-height: 600px;
+}
+
+.price-preview-card-ar-15 .price-preview-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 31, 34, 0.04) 0%,
+    rgba(28, 31, 34, 0.08) 58%,
+    rgba(28, 31, 34, 0.62) 74%,
+    rgba(28, 31, 34, 0.92) 100%
+  );
+}
+
+.price-preview-card-ar-15 .price-preview-title,
+.price-preview-card-ar-15 .price-preview-summary,
+.price-preview-card-ar-15 .price-preview-eyebrow,
+.price-preview-card-ar-15 .price-preview-count {
+  text-shadow: 0 1px 14px rgba(28, 31, 34, 0.9);
+}
+
 .price-preview-copy {
   position: absolute;
   inset-inline: 0;
@@ -455,6 +488,10 @@ img:not([data-nimg]) {
   overflow: hidden;
 }
 
+.price-group-cleaning .price-banner {
+  height: max(10rem, 28vw);
+}
+
 .price-banner-copy {
   position: relative;
   z-index: 1;
@@ -520,15 +557,43 @@ img:not([data-nimg]) {
 
 @media (min-width: 768px) {
   .price-preview-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .price-preview-card {
     min-height: 460px;
   }
 
+  .price-preview-card-ar-15 {
+    min-height: 640px;
+  }
+
   .price-banner {
     height: 13rem;
+  }
+
+  .price-group-cleaning .price-banner {
+    height: max(13rem, 28vw);
+  }
+}
+
+/* Wide single-column cards crop these landscape photos on the vertical axis. */
+@media (min-width: 640px) and (max-width: 767px) {
+  .price-preview-card-cleaning img {
+    object-position: 53% 0% !important;
+  }
+}
+
+/* Two-column cards at this width need a slight rightward crop to keep the face in frame. */
+@media (min-width: 768px) and (max-width: 899px) {
+  .price-preview-card-ar-15 img {
+    object-position: 64% 40% !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .price-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

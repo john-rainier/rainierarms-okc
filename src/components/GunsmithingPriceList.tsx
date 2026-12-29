@@ -29,7 +29,7 @@ export function GunsmithingPriceList() {
       <PricingPageScroll />
       <PriceJumpNav />
       {GUNSMITHING_PRICE_GROUPS.map((group) => (
-        <section key={group.id} id={group.id} className="price-group">
+        <section key={group.id} id={group.id} className={`price-group price-group-${group.id}`}>
           <div className="price-banner">
             <Image
               src={group.bannerImage.src}
