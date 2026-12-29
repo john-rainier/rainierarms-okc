@@ -3,6 +3,7 @@ import { BlogCard } from "@/components/BlogCard";
 import { EventsBoard } from "@/components/EventsBoard";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
+import { StoreHoursStatus } from "@/components/StoreHoursStatus";
 import { JsonLd } from "@/components/JsonLd";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SplitSection } from "@/components/SplitSection";
@@ -175,7 +176,10 @@ export default async function HomePage() {
               Call {contact.phoneDisplay}
             </a>
           </div>
-          <p className="mt-4 font-mono text-base leading-[26px] text-[#c5c9ce] sm:mt-6">{contact.hoursDisplay}</p>
+          <div className="hero-hours-status mt-4 sm:mt-6">
+            <StoreHoursStatus staticLabel={contact.hoursShort} live={!contact.hoursOverridden} />
+          </div>
+          <p className="mt-2 font-mono text-base leading-[26px] text-[#c5c9ce]">{contact.hoursDisplay}</p>
         </div>
       </section>
 

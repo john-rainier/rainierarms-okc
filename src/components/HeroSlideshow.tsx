@@ -6,6 +6,12 @@ import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 
 const SLIDE_MS = 5500;
 const IDLE_MS = 1400;
+const LOCK_LAT = 35.43;
+const LOCK_LON = 97.69;
+const ACQUIRE_STEPS = [
+  { lat: 34.18, lon: 96.42 },
+  { lat: 34.91, lon: 97.15 },
+] as const;
 
 export type HeroSlide = {
   src: string;
@@ -24,6 +30,10 @@ function lerp(current: number, target: number, amount: number) {
 
 function padSlide(value: number) {
   return String(value).padStart(2, "0");
+}
+
+function formatAcquireCoords(lat: number, lon: number) {
+  return `${lat.toFixed(2)}° N · ${lon.toFixed(2)}° W`;
 }
 
 function HeroScopeLines() {
@@ -91,6 +101,9 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [lockTick, setLockTick] = useState(0);
+  const [acquireLat, setAcquireLat] = useState(LOCK_LAT);
+  const [acquireLon, setAcquireLon] = useState(LOCK_LON);
+  const [acquireLocked, setAcquireLocked] = useState(true);
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
@@ -110,6 +123,57 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
   useEffect(() => {
     reducedRef.current = reducedMotion;
   }, [reducedMotion]);
+
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    let cancelled = false;
+    let frame = 0;
+    const timers: number[] = [];
+    const wait = (ms: number) =>
+      new Promise<void>((resolve) => {
+        timers.push(window.setTimeout(() => resolve(), ms));
+      });
+
+    const acquire = async () => {
+      setAcquireLocked(false);
+      setAcquireLat(ACQUIRE_STEPS[0].lat);
+      setAcquireLon(ACQUIRE_STEPS[0].lon);
+      await wait(280);
+      if (cancelled) return;
+      setAcquireLat(ACQUIRE_STEPS[1].lat);
+      setAcquireLon(ACQUIRE_STEPS[1].lon);
+      await wait(320);
+      if (cancelled) return;
+
+      const start = performance.now();
+      const fromLat = ACQUIRE_STEPS[1].lat;
+      const fromLon = ACQUIRE_STEPS[1].lon;
+      const settle = (now: number) => {
+        if (cancelled) return;
+        const progress = Math.min(1, (now - start) / 520);
+        setAcquireLat(fromLat + (LOCK_LAT - fromLat) * progress);
+        setAcquireLon(fromLon + (LOCK_LON - fromLon) * progress);
+        if (progress < 1) {
+          frame = window.requestAnimationFrame(settle);
+          return;
+        }
+        setAcquireLat(LOCK_LAT);
+        setAcquireLon(LOCK_LON);
+        setAcquireLocked(true);
+      };
+      frame = window.requestAnimationFrame(settle);
+    };
+
+    timers.push(window.setTimeout(() => {
+      void acquire();
+    }, 0));
+    return () => {
+      cancelled = true;
+      timers.forEach((id) => window.clearTimeout(id));
+      window.cancelAnimationFrame(frame);
+    };
+  }, [reducedMotion, index]);
 
   useEffect(() => {
     if (reducedMotion || paused) return;
@@ -205,6 +269,9 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
 
   const slide = SLIDES[index];
   const progressActive = !reducedMotion;
+  const shownLat = reducedMotion ? LOCK_LAT : acquireLat;
+  const shownLon = reducedMotion ? LOCK_LON : acquireLon;
+  const shownLocked = reducedMotion || acquireLocked;
 
   return (
     <div
@@ -256,6 +323,20 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       >
         <HeroScopeLines />
       </div>
+
+      <p className="hero-acquire" aria-hidden="true">
+        <span className="hero-acquire-coords">{formatAcquireCoords(shownLat, shownLon)}</span>
+        <span className={`hero-acquire-status ${shownLocked ? "is-locked" : ""}`}>
+          {shownLocked ? (
+            <>
+              <span className="hero-acquire-dot" />
+              LOCK
+            </>
+          ) : (
+            "ACQ"
+          )}
+        </span>
+      </p>
 
       <div className="hero-tracker">
         <p className="hero-tracker-label">{slide.label}</p>
