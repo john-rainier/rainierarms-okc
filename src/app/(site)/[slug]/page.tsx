@@ -99,7 +99,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <Link
                   key={item.slug}
                   href={`/${item.slug}/`}
-                  className="flex min-h-11 items-center text-sm leading-6 hover:text-white"
+                  className="flex min-h-11 items-center text-base leading-[26px] hover:text-white"
                 >
                   {item.title}
                 </Link>

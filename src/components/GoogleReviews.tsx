@@ -21,7 +21,7 @@ export async function GoogleReviews() {
               </p>
               <div>
                 <StarRating rating={data.rating} label={ratingLabel} />
-                <p className="mt-2 font-mono text-sm text-steel">
+                <p className="mt-2 font-mono text-base leading-[26px] text-[#c5c9ce]">
                   {data.reviewCount} Google Reviews
                 </p>
               </div>

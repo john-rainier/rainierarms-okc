@@ -54,9 +54,9 @@ export default async function OurStoresPage() {
           <article key={store.name} className="border border-hairline p-6">
             <p className="kicker">{store.current ? "You are here" : "Rainier Arms"}</p>
             <h2 className="display mt-3 text-3xl">{store.name}</h2>
-            <p className="mt-3 text-sm text-bone/70">{store.role}</p>
-            <p className="mt-4 text-sm leading-7">{store.address}</p>
-            {store.phone ? <p className="mt-2 font-mono text-sm">{store.phone}</p> : null}
+            <p className="mt-3 text-base leading-[26px] text-bone/70">{store.role}</p>
+            <p className="mt-4 text-base leading-[26px]">{store.address}</p>
+            {store.phone ? <p className="mt-2 font-mono text-base leading-[26px]">{store.phone}</p> : null}
             <a className="btn btn-ghost mt-6" href={store.href}>
               {store.current ? "OKC home" : "Rainier Arms site"}
             </a>

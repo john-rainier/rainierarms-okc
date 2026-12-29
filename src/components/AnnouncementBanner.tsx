@@ -20,7 +20,7 @@ export async function AnnouncementBanner() {
       data-holiday-banner={announcement.holiday ? "true" : undefined}
     >
       <div className="container-pad flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm leading-6 text-bone">{announcement.message}</p>
+        <p className="text-[15px] leading-6 text-bone">{announcement.message}</p>
         {href && label ? (
           isExternal(href) ? (
             <a className="btn btn-primary w-fit shrink-0" href={href} target="_blank" rel="noreferrer">

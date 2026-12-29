@@ -83,7 +83,7 @@ export function ApplyForm() {
       </div>
       <fieldset>
         <legend className="kicker">Availability</legend>
-        <div className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+        <div className="mt-3 grid gap-2 text-base leading-[26px] sm:grid-cols-3">
           {["Full-Time", "Part-Time", "Either"].map((option) => (
             <label
               key={option}
@@ -132,14 +132,14 @@ export function ApplyForm() {
             onChange={(event) => takeFile(event.target.files?.[0] ?? null)}
           />
           <span className="font-display text-2xl">Drop a PDF, DOC, or DOCX</span>
-          <span className="mt-2 text-sm text-steel">Up to 10 MB {file ? `· ${file.name}` : ""}</span>
+          <span className="mt-2 text-base leading-[26px] text-[#c5c9ce]">Up to 10 MB {file ? `· ${file.name}` : ""}</span>
         </label>
       </div>
       <button className="btn btn-primary" type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Sending..." : "Submit Application"}
       </button>
       {message ? (
-        <p className={`text-sm ${status === "error" ? "text-crimson" : "text-bone"}`}>{message}</p>
+        <p className={`text-base leading-[26px] ${status === "error" ? "text-crimson" : "text-bone"}`}>{message}</p>
       ) : null}
     </form>
   );

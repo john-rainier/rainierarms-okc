@@ -88,10 +88,11 @@ img:not([data-nimg]) {
 
 .kicker {
   font-family: var(--font-martian), ui-monospace, monospace;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--steel);
+  color: #c5c9ce;
 }
 
 .kicker-hero {
@@ -108,13 +109,15 @@ img:not([data-nimg]) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    height: 48px;
     min-height: 48px;
-    padding: 0.85rem 1.25rem;
+    padding: 0 1.25rem;
+    line-height: 1.15;
     border: 1px solid transparent;
     border-radius: 2px;
     font-family: var(--font-martian), ui-monospace, monospace;
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
+    font-size: 14px;
+    letter-spacing: 0.10em;
     text-transform: uppercase;
     transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
   }
@@ -151,12 +154,12 @@ button.btn-primary {
 
 .bg-bone .kicker,
 .bg-bone .spec-table dt {
-  color: #5c6166;
+  color: #1c1f22;
 }
 
 .bg-charcoal .kicker,
 .bg-charcoal .spec-table dt {
-  color: #9aa0a6;
+  color: #c5c9ce;
 }
 
 .spec-table {
@@ -177,17 +180,18 @@ button.btn-primary {
 
 .spec-table dt {
   font-family: var(--font-martian), ui-monospace, monospace;
-  font-size: 0.68rem;
+  font-size: 13px;
+  line-height: 18px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--steel);
+  color: #c5c9ce;
 }
 
 .spec-table dd {
   margin: 0;
   min-width: 0;
-  font-size: 0.95rem;
-  line-height: 1.35;
+  font-size: 16px;
+  line-height: 24px;
   overflow-wrap: anywhere;
   text-align: right;
 }
@@ -518,7 +522,8 @@ button.btn-primary {
 .price-preview-eyebrow,
 .price-banner-eyebrow {
   color: rgba(236, 232, 223, 0.92);
-  font-size: 0.68rem;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .price-preview-badge {
@@ -528,7 +533,8 @@ button.btn-primary {
   padding: 0.2rem 0.5rem;
   border: 1px solid rgba(236, 232, 223, 0.35);
   color: white;
-  font-size: 0.62rem;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .price-preview-title {
@@ -541,13 +547,14 @@ button.btn-primary {
   display: block;
   max-width: 28rem;
   color: rgba(236, 232, 223, 0.92);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 26px;
 }
 
 .price-preview-count {
   color: rgba(236, 232, 223, 0.78);
-  font-size: 0.62rem;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .price-page-header {
@@ -561,7 +568,8 @@ button.btn-primary {
   align-items: center;
   gap: 0.55rem;
   font-family: var(--font-martian), ui-monospace, monospace;
-  font-size: 0.68rem;
+  font-size: 13px;
+  line-height: 18px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -607,7 +615,8 @@ button.btn-primary {
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 2px;
   font-family: var(--font-martian), ui-monospace, monospace;
-  font-size: 0.68rem;
+  font-size: 13px;
+  line-height: 18px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--bone);
@@ -678,8 +687,8 @@ button.btn-primary {
 
 .price-table dt {
   min-width: 0;
-  font-size: 0.98rem;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 24px;
   color: var(--bone);
   overflow-wrap: break-word;
   hyphens: none;
@@ -688,15 +697,16 @@ button.btn-primary {
 .price-note {
   display: block;
   margin-top: 0.3rem;
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .price-table dd {
   margin: 0;
   font-family: var(--font-martian), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
-  font-size: 0.92rem;
+  font-size: 16px;
+  line-height: 24px;
   letter-spacing: 0.02em;
   white-space: nowrap;
   text-align: right;
@@ -760,7 +770,7 @@ button.btn-primary {
 }
 
 .footer-site {
-  --footer-muted: #c8ccd0;
+  --footer-muted: #c5c9ce;
   background: #171a1d;
   border-top: 2px solid var(--crimson);
   color: var(--bone);
@@ -816,13 +826,40 @@ button.btn-primary {
 
 .footer-nav a,
 .footer-visit a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  width: 100%;
+  max-width: 100%;
   min-height: 44px;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 1024px) {
+  .footer-nav a,
+  .footer-visit a {
+    width: fit-content;
+  }
 }
 
 .footer-social {
-  gap: 0.5rem;
+  gap: 8px;
+}
+
+@media (min-width: 1024px) {
+  .footer-nav,
+  .footer-visit {
+    gap: 2px;
+  }
+
+  .footer-nav a,
+  .footer-visit a {
+    min-height: 32px;
+  }
+
+  .footer-social {
+    gap: 0.5rem;
+  }
 }
 
 .footer-social a {
@@ -956,14 +993,20 @@ button.btn-primary {
   transform: translate3d(var(--hero-hud-x), var(--hero-hud-y), 0);
 }
 
-.hero-plane-optic {
-  top: 11%;
-  right: 6%;
-  left: auto;
-  bottom: auto;
-  width: min(20vw, 168px);
-  height: min(20vw, 168px);
+.hero-plane-scope {
   transform: translate3d(var(--hero-optic-x), var(--hero-optic-y), 0);
+}
+
+.hero-scope-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hero-reticle-ticks {
+  transform-box: fill-box;
+  transform-origin: 50%;
 }
 
 .hero-slide {
@@ -1072,134 +1115,6 @@ button.btn-primary {
   opacity: 0.7;
 }
 
-.hero-bracket {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border-color: rgba(236, 232, 223, 0.64);
-  border-style: solid;
-  border-width: 0;
-  filter: drop-shadow(0 0 1.5px rgba(28, 31, 34, 0.88));
-}
-
-.hero-bracket-tl {
-  top: 92px;
-  left: clamp(1.1rem, 4vw, 3.5rem);
-  border-top-width: 1px;
-  border-left-width: 1px;
-  border-top-left-radius: 10px;
-}
-
-.hero-bracket-tr {
-  top: 92px;
-  right: clamp(1.1rem, 4vw, 3.5rem);
-  border-top-width: 1px;
-  border-right-width: 1px;
-  border-top-right-radius: 10px;
-}
-
-.hero-bracket-bl {
-  display: none;
-}
-
-.hero-bracket-br {
-  right: clamp(1.1rem, 4vw, 3.5rem);
-  bottom: 7.25rem;
-  border-right-width: 1px;
-  border-bottom-width: 1px;
-  border-bottom-right-radius: 10px;
-}
-
-.hero-plane-optic::before {
-  content: "";
-  position: absolute;
-  inset: 7%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 48%,
-    rgba(28, 31, 34, 0.2) 0%,
-    rgba(28, 31, 34, 0.1) 56%,
-    transparent 74%
-  );
-}
-
-.hero-optic-svg {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 1px 1.5px rgba(28, 31, 34, 0.55));
-}
-
-.hero-optic-halo-back,
-.hero-optic-segments-back {
-  stroke: rgba(28, 31, 34, 0.58);
-  stroke-width: 2.7;
-}
-
-.hero-optic-halo {
-  stroke: rgba(236, 232, 223, 0.34);
-  stroke-width: 1;
-}
-
-.hero-optic-segments {
-  transform-origin: 110px 110px;
-  stroke: rgba(236, 232, 223, 0.62);
-  stroke-width: 1.3;
-  stroke-dasharray: 18 10;
-}
-
-.hero-optic-segments-back {
-  stroke-dasharray: 18 10;
-}
-
-.hero-optic-inner,
-.hero-optic-reticle,
-.hero-optic-cross {
-  stroke: rgba(236, 232, 223, 0.46);
-  stroke-width: 1;
-}
-
-.hero-optic-dot {
-  fill: #db001f;
-  filter: drop-shadow(0 0 6px rgba(219, 0, 31, 0.55));
-}
-
-.hero-plane-optic.is-locking .hero-optic-segments {
-  animation: hero-optic-lock 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.hero-plane-optic.is-locking .hero-optic-dot {
-  animation: hero-dot-lock 400ms ease;
-}
-
-@keyframes hero-optic-lock {
-  0% {
-    transform: rotate(0deg) scale(1);
-    opacity: 0.55;
-  }
-  55% {
-    transform: rotate(12deg) scale(0.94);
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(12deg) scale(1);
-    opacity: 0.82;
-  }
-}
-
-@keyframes hero-dot-lock {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 6px rgba(219, 0, 31, 0.55));
-    opacity: 1;
-  }
-  45% {
-    filter: drop-shadow(0 0 14px rgba(219, 0, 31, 0.95));
-    opacity: 1;
-  }
-}
-
 .hero-tracker {
   position: absolute;
   right: clamp(1.1rem, 4vw, 3.5rem);
@@ -1224,7 +1139,8 @@ button.btn-primary {
 .hero-tracker-label {
   margin: 0;
   color: rgba(236, 232, 223, 0.72);
-  font-size: 0.62rem;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .hero-tracker-row {
@@ -1316,13 +1232,16 @@ button.btn-primary {
 .hero-tracker-count {
   margin: 0;
   color: var(--bone);
-  font-size: 0.68rem;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
 }
 
 .hero-tracker-geo {
   margin: 0;
-  color: var(--steel);
-  font-size: 0.62rem;
+  color: #c5c9ce;
+  font-size: 13px;
+  line-height: 18px;
 }
 
 .hero-tracker-toggle {
@@ -1331,8 +1250,9 @@ button.btn-primary {
   padding: 0 0.35rem;
   border: 0;
   background: transparent;
-  color: var(--steel);
-  font-size: 0.62rem;
+  color: #c5c9ce;
+  font-size: 13px;
+  line-height: 18px;
   cursor: pointer;
 }
 
@@ -1344,21 +1264,7 @@ button.btn-primary {
   outline-offset: 3px;
 }
 
-@media (max-width: 639px) {
-  .hero-plane-optic {
-    display: none;
-  }
-}
-
 @media (max-width: 767px) {
-  .hero-plane-optic {
-    top: auto;
-    right: 1.15rem;
-    bottom: 33%;
-    width: 76px;
-    height: 76px;
-  }
-
   .hero-frame-a {
     object-position: 76% 34%;
   }
@@ -1367,26 +1273,44 @@ button.btn-primary {
     object-position: 38% 42%;
   }
 
-  .hero-bracket {
-    width: 18px;
-    height: 18px;
-  }
-
-  .hero-bracket-tl,
-  .hero-bracket-tr {
-    top: 84px;
-  }
-
-  .hero-bracket-br {
-    display: none;
-  }
-
   .hero-tracker {
     right: auto;
     left: clamp(1.1rem, 4vw, 3.5rem);
     bottom: 0.85rem;
     align-items: flex-start;
     gap: 0.3rem;
+  }
+
+  .hero-tracker-row {
+    gap: 0.25rem;
+  }
+
+  .hero-tracker-dots {
+    gap: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .hero-tracker {
+    left: 0.5rem;
+  }
+
+  .hero-tracker-row {
+    gap: 0.15rem;
+  }
+
+  .hero-tracker-count,
+  .hero-tracker-toggle {
+    letter-spacing: 0.04em;
+  }
+
+  .hero-tracker-toggle {
+    padding: 0 0.1rem;
+  }
+
+  .hero-tracker-geo {
+    letter-spacing: 0.04em;
+    margin-left: 8px;
   }
 }
 
@@ -1400,8 +1324,6 @@ button.btn-primary {
   .hero-kenburns-b,
   .hero-kenburns-c,
   .hero-kenburns-d,
-  .hero-plane-optic.is-locking .hero-optic-segments,
-  .hero-plane-optic.is-locking .hero-optic-dot,
   .hero-dot-progress.is-running::after {
     animation: none;
   }
@@ -1412,7 +1334,7 @@ button.btn-primary {
 
   .hero-plane-bg,
   .hero-plane-hud,
-  .hero-plane-optic {
+  .hero-plane-scope {
     transform: none;
   }
 }

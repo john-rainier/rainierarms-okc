@@ -40,7 +40,7 @@ export default function GunsmithingPricingPage() {
           <h1 className="display mt-4 max-w-4xl text-[clamp(2.1rem,6vw,4.4rem)]">
             Gunsmithing Prices in Oklahoma City
           </h1>
-          <p className="price-asof mt-4 font-mono text-sm tracking-[0.08em] uppercase">
+          <p className="price-asof mt-4 font-mono text-[13px] leading-[18px] tracking-[0.08em] uppercase">
             Prices as of {GUNSMITHING_PRICES_AS_OF}
           </p>
           <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
