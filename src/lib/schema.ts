@@ -26,9 +26,11 @@ export function localBusinessSchema(rating?: {
   count: number;
   telephone?: string;
   email?: string;
+  reviews?: { authorName: string; rating: number; text: string }[];
 }) {
   const ratingValue = rating?.value ?? STORE_RATING.value;
   const reviewCount = rating?.count ?? STORE_RATING.count;
+  const reviews = rating?.reviews?.filter((review) => review.text && review.authorName) ?? [];
 
   return {
     "@context": "https://schema.org",
@@ -76,6 +78,21 @@ export function localBusinessSchema(rating?: {
       bestRating: 5,
       worstRating: 1,
     },
+    ...(reviews.length > 0
+      ? {
+          review: reviews.map((review) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: review.authorName },
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: review.rating,
+              bestRating: 5,
+              worstRating: 1,
+            },
+            reviewBody: review.text,
+          })),
+        }
+      : {}),
     sameAs: SOCIAL_LINKS.map((link) => link.href),
     areaServed: STORE_METRO_CITIES.map((name) => ({
       "@type": "City",

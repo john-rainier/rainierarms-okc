@@ -75,7 +75,6 @@ export const TRANSFER_FEES = {
 } as const;
 
 export const NAV_LINKS = [
-  { href: "/showroom/", label: "Showroom" },
   { href: "/brands/", label: "Top Brands" },
   { href: "/gunsmithing/", label: "Gunsmithing" },
   { href: "/ffl-transfers/", label: "FFL Transfers" },
@@ -86,7 +85,6 @@ export const NAV_LINKS = [
 ] as const;
 
 export const FOOTER_STORE_LINKS = [
-  { href: "/showroom/", label: "Showroom" },
   { href: "/brands/", label: "Top Brands" },
   { href: "/staccato/", label: "Staccato" },
   { href: "/suppressors/", label: "Suppressors" },

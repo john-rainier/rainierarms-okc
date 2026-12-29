@@ -20,7 +20,7 @@ const martian = Martian_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Oklahoma City Gun Store & Gunsmith | Rainier Arms OKC",
+    default: "Rainier Arms OKC - Oklahoma City Gun Store",
     template: "%s | Rainier Arms OKC",
   },
   description:
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
-    title: "Oklahoma City Gun Store & Gunsmith | Rainier Arms OKC",
+    title: "Rainier Arms OKC - Oklahoma City Gun Store",
     description:
       "Premier high-end firearms showroom in southwest Oklahoma City with on-site gunsmithing, Staccato, suppressors, and FFL transfers.",
     images: [{ url: "/images/showcase/okc-building-exterior-front.jpg", width: 1600, height: 1067 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rainier Arms OKC",
+    title: "Rainier Arms OKC - Oklahoma City Gun Store",
     description: `Flagship firearms showroom at ${STORE_ADDRESS.full}.`,
     images: ["/images/showcase/okc-building-exterior-front.jpg"],
   },

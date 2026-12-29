@@ -16,7 +16,7 @@ const STORE_SERVICE_LINKS = [
   { href: "/gunsmithing/", label: "Gunsmithing and custom AR builds" },
   { href: "/ffl-transfers/", label: "FFL transfers ($35 firearm / $75 NFA)" },
   { href: "/suppressors/", label: "Suppressors and NFA support" },
-  { href: "/showroom/", label: "Showroom floor and custom builds" },
+  { href: "/contact/", label: "Visit the Oklahoma City store" },
 ] as const;
 
 export async function generateStaticParams() {

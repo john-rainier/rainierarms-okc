@@ -101,7 +101,7 @@ export default async function BrandsPage() {
                       {category.cta}
                     </Link>
                   ) : (
-                    <Link className="btn btn-ghost mt-8" href="/showroom/">
+                    <Link className="btn btn-ghost mt-8" href="/contact/">
                       See them on the floor
                     </Link>
                   )}
@@ -141,8 +141,8 @@ export default async function BrandsPage() {
             <Link className="btn btn-ghost w-fit" href="/suppressors/">
               Shop suppressors and NFA support
             </Link>
-            <Link className="btn btn-ghost w-fit" href="/showroom/">
-              Tour the showroom
+            <Link className="btn btn-ghost w-fit" href="/contact/">
+              Plan your visit
             </Link>
           </div>
         </div>

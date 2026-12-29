@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { SpecTable } from "@/components/SpecTable";
+import { SpecTable, type SpecRow } from "@/components/SpecTable";
 
 type SplitSectionProps = {
   kicker: string;
@@ -8,7 +8,7 @@ type SplitSectionProps = {
   image: string;
   imageAlt: string;
   imageObjectPosition?: string;
-  specs?: { label: string; value: string }[];
+  specs?: SpecRow[];
   reverse?: boolean;
   href?: string;
   cta?: string;

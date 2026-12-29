@@ -11,10 +11,16 @@ export async function VisitBar() {
           <p className="kicker">Address</p>
           <p className="mt-1 text-sm">{STORE_ADDRESS.full}</p>
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="kicker">Phone</p>
           <a className="tap-link mt-1 text-sm hover:text-white" href={`tel:${contact.phoneTel}`}>
             {contact.phoneDisplay}
+          </a>
+          <a
+            className="tap-link mt-0 block break-all text-sm hover:text-white"
+            href={`mailto:${contact.emailDisplay}`}
+          >
+            {contact.emailDisplay}
           </a>
         </div>
         <div>

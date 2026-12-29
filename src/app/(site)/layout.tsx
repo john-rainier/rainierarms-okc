@@ -19,6 +19,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           count: reviews.reviewCount,
           telephone: contact.phoneTel,
           email: contact.emailDisplay,
+          reviews: reviews.reviews,
         })}
       />
       <AnnouncementBanner />

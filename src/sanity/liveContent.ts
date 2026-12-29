@@ -34,7 +34,7 @@ export const PHOTO_SLOTS = [
   { title: "Homepage — Oklahoma City 2023 Photo", value: "home-flagship" },
   { title: "Homepage — The Showroom Photo", value: "home-showroom" },
   { title: "Homepage — Top Brands Photo", value: "home-brands" },
-  { title: "Homepage — Suppressed Rifles Card", value: "home-suppressors" },
+  { title: "Homepage — Suppressors Card", value: "home-suppressors" },
   { title: "Homepage — 2011s, Lights & Optics Card", value: "home-staccato" },
   { title: "Homepage — Gunsmithing Photo", value: "home-gunsmithing" },
   { title: "Homepage — Cars & Calibers Photo", value: "home-community" },

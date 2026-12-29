@@ -58,6 +58,26 @@ export const STORE_FAQS: FaqItem[] = [
     answer:
       "Yes. Cars & Calibers is our Oklahoma City car meet outside the showroom, often paired with manufacturer demo days from partners such as Staccato, SilencerCo, Trijicon, Noveske, and HUXWRX. Watch the blog and Instagram for the next date.",
   },
+  {
+    question: "What can I see on the Rainier Arms OKC showroom floor?",
+    answer:
+      "The two-story flagship floor carries handguns, rifles, tactical firearms, custom AR builds, optics, suppressors, and ammunition. Staff will walk you through fit, setup, and the next upgrade.",
+  },
+  {
+    question: "Do you sell custom AR builds in the showroom?",
+    answer:
+      "Yes. Custom AR builds are on the OKC floor and at the gunsmith bench. Compare furniture, triggers, optics, and lights in person before you buy or start a build.",
+  },
+  {
+    question: "Can you mount optics while I shop?",
+    answer:
+      "Yes. On-site gunsmithing includes optics mounting and sight installs. Ask the floor team about current turnaround for your pistol or rifle.",
+  },
+  {
+    question: "Do you sell ammunition at the Oklahoma City store?",
+    answer:
+      "Yes. Ammunition is part of the retail showroom offering along with firearms, optics, and accessories. Ask in store for current calibers and availability.",
+  },
 ];
 
 export const GUNSMITHING_FAQS: FaqItem[] = [
@@ -141,34 +161,6 @@ export const SUPPRESSOR_FAQS: FaqItem[] = [
     question: "Which suppressor brands do you carry?",
     answer:
       "The OKC counter includes SilencerCo and other proven cans such as HUXWRX, Dead Air, SureFire, and Rugged, depending on current inventory. Stop in to compare options in person.",
-  },
-];
-
-export const SHOWROOM_FAQS: FaqItem[] = [
-  {
-    question: "What can I see on the Rainier Arms OKC showroom floor?",
-    answer:
-      "The two-story flagship floor carries handguns, rifles, tactical firearms, custom AR builds, optics, suppressors, and ammunition. Staff will walk you through fit, setup, and the next upgrade.",
-  },
-  {
-    question: "Do you sell custom AR builds in the showroom?",
-    answer:
-      "Yes. Custom AR builds are on the OKC floor and at the gunsmith bench. Compare furniture, triggers, optics, and lights in person before you buy or start a build.",
-  },
-  {
-    question: "Can you mount optics while I shop?",
-    answer:
-      "Yes. On-site gunsmithing includes optics mounting and sight installs. Ask the floor team about current turnaround for your pistol or rifle.",
-  },
-  {
-    question: "Do you sell ammunition at the Oklahoma City store?",
-    answer:
-      "Yes. Ammunition is part of the retail showroom offering along with firearms, optics, and accessories. Ask in store for current calibers and availability.",
-  },
-  {
-    question: "Where is the showroom and when is it open?",
-    answer:
-      "Rainier Arms OKC is at 3208 Cooke Way, Oklahoma City, OK 73179, near Will Rogers World Airport. Hours are Monday–Saturday, 10:00 AM–6:00 PM CT. Closed Sunday. Call (405) 764-0750.",
   },
 ];
 

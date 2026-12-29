@@ -14,7 +14,7 @@ export const seo = defineType({
       type: "string",
       description:
         "The blue headline people see in Google results and browser tabs. Leave blank to keep the automatic title. Ideal length is about 50–60 characters.",
-      placeholder: "Oklahoma City Gun Store & Gunsmith | Rainier Arms OKC",
+      placeholder: "Rainier Arms OKC - Oklahoma City Gun Store",
       validation: (rule) =>
         rule.max(60).warning("Google titles usually work best at 50–60 characters."),
     }),

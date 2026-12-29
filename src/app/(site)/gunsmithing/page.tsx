@@ -4,7 +4,6 @@ import { GunsmithingPricePreview } from "@/components/GunsmithingPricePreview";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SpecTable } from "@/components/SpecTable";
-import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
 import { getStoreContact } from "@/lib/cms";
 import { GUNSMITHING_FAQS } from "@/lib/faqs";
@@ -49,30 +48,6 @@ export default async function GunsmithingPage() {
         secondaryCta={{ href: GUNSMITHING_PRICING_PATH, label: "View Pricing" }}
       />
       <VisitBar />
-      <SplitSection
-        kicker="Custom Builds"
-        title="A finished AR on the bench"
-        body="Custom AR builds at OKC are meant to be handled. Texture, furniture, and a complete setup matter as much as the parts list."
-        image={SHOWCASE.customArSuppressed.src}
-        imageAlt="Tan suppressed AR-15 with holographic sight and a suppressed pistol on a wood bench at Rainier Arms OKC"
-        specs={[
-          { label: "Builds", value: "Custom AR rifles and pistols" },
-          { label: "On site", value: "Optics, lights, triggers" },
-        ]}
-      />
-      <SplitSection
-        reverse
-        tone="charcoal"
-        kicker="Showroom Rifles"
-        title="Counter displays ready to compare"
-        body="Suppressed ARs on the OKC counter let you compare optic height, light placement, and furniture before the gunsmith starts work."
-        image={SHOWCASE.showroomSuppressed2.src}
-        imageAlt="Black suppressed AR with magnifier and light on a showroom counter stand at Rainier Arms OKC"
-        specs={[
-          { label: "Display", value: "Showroom counter rifles" },
-          { label: "Ask", value: contact.phoneDisplay },
-        ]}
-      />
       <GunsmithingPricePreview />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-10">
