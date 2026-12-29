@@ -86,7 +86,7 @@ export default async function BlogPostPage({ params }: Props) {
             <PortableBody value={post.body} />
           ) : (
             <div
-              className="prose-raokc"
+              className="prose-raokc min-w-0"
               dangerouslySetInnerHTML={{
                 __html: stripFeaturedImageFromHtml(post.contentHtml, post.featuredImage),
               }}

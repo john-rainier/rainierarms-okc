@@ -19,7 +19,7 @@ const components: PortableTextComponents = {
 
 export function PortableBody({ value }: { value: PortableTextBlock[] }) {
   return (
-    <div className="prose-raokc">
+    <div className="prose-raokc min-w-0">
       <PortableText value={value} components={components} />
     </div>
   );
