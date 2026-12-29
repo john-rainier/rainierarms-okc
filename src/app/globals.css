@@ -1502,7 +1502,7 @@ button.btn-primary {
   .footer-rating {
     font-size: 15px;
     line-height: 22px;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.06em;
     white-space: nowrap;
   }
 }
@@ -1516,6 +1516,6 @@ button.btn-primary {
   .footer-rating {
     font-size: 13px;
     line-height: 18px;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.055em;
   }
 }
