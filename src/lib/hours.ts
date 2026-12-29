@@ -1,3 +1,8 @@
+import {
+  HOLIDAY_BANNER_LAST_DATE,
+  HOLIDAY_BANNER_MESSAGE,
+  chicagoCalendarDate,
+} from "@/lib/holiday-banner";
 import { STORE_HOURS } from "@/lib/site-config";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
@@ -45,11 +50,18 @@ function isOpenWeekday(weekday: StoreClock["weekday"]) {
   return weekday !== "Sun";
 }
 
+function holidayCloseLabel(date: string) {
+  if (date !== HOLIDAY_BANNER_LAST_DATE) return null;
+  const match = HOLIDAY_BANNER_MESSAGE.match(/close at (\d{1,2}:\d{2}\s*[AP]M)/i);
+  return match?.[1]?.replace(/\s+/g, " ") ?? null;
+}
+
 export function getStoreHoursStatus(now = new Date()): StoreHoursStatus {
   const opensAt = parseClockLabel(STORE_HOURS.open) ?? 10 * 60;
-  const closesAt = parseClockLabel(STORE_HOURS.close) ?? 18 * 60;
+  const holidayClose = holidayCloseLabel(chicagoCalendarDate(now));
+  const closesAt = parseClockLabel(holidayClose ?? STORE_HOURS.close) ?? 18 * 60;
   const openLabel = compactClockLabel(STORE_HOURS.open);
-  const closeLabel = compactClockLabel(STORE_HOURS.close);
+  const closeLabel = compactClockLabel(holidayClose ?? STORE_HOURS.close);
   const { weekday, minutes } = chicagoClock(now);
   const open = isOpenWeekday(weekday) && minutes >= opensAt && minutes < closesAt;
 

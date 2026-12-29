@@ -1007,7 +1007,7 @@ button.btn-primary {
 .hero-acquire {
   position: absolute;
   top: 1.15rem;
-  right: clamp(1.35rem, 4.2vw, 3.6rem);
+  right: calc(5.2vw + 0.55rem);
   z-index: 16;
   display: flex;
   flex-direction: column;
@@ -1056,6 +1056,12 @@ button.btn-primary {
   background: #db001f;
 }
 
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-acquire {
+    right: calc(clamp(1.35rem, 4.2vw, 3.6rem) + 1.15rem);
+  }
+}
+
 @media (min-width: 640px) {
   .hero-acquire {
     top: 1.35rem;
@@ -1075,7 +1081,7 @@ button.btn-primary {
 @media (max-width: 359px) {
   .hero-acquire {
     top: 0.95rem;
-    right: 1.05rem;
+    right: 1.6rem;
     letter-spacing: 0.04em;
     min-width: 11.6rem;
   }
