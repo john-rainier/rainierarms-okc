@@ -1,6 +1,18 @@
 import { getStoreContact } from "@/lib/cms";
 import { DIRECTIONS_URL, STORE_ADDRESS } from "@/lib/site-config";
 
+function StoreEmail({ email }: { email: string }) {
+  const at = email.indexOf("@");
+  if (at === -1) return email;
+  return (
+    <>
+      {email.slice(0, at + 1)}
+      <wbr />
+      {email.slice(at + 1)}
+    </>
+  );
+}
+
 export async function VisitBar() {
   const contact = await getStoreContact();
 
@@ -18,10 +30,10 @@ export async function VisitBar() {
               {contact.phoneDisplay}
             </a>
             <a
-              className="max-w-full break-all text-sm leading-5 hover:text-white"
+              className="max-w-full text-sm leading-5 hover:text-white"
               href={`mailto:${contact.emailDisplay}`}
             >
-              {contact.emailDisplay}
+              <StoreEmail email={contact.emailDisplay} />
             </a>
           </div>
         </div>
