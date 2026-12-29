@@ -41,7 +41,7 @@ export const STORE_FAQS: FaqItem[] = [
   {
     question: "Can I buy a suppressor in Oklahoma City at Rainier Arms?",
     answer:
-      "Yes. We are an NFA / suppressor dealer. Our team walks you through current federal paperwork, wait times, and compatible mounts so you leave with a clear plan.",
+      "Yes. Rainier Arms OKC is an authorized dealer for SilencerCo, HUXWRX, Dead Air, and SureFire at 3208 Cooke Way. Eligible buyers complete Form 4473 and a NICS background check, then take an in-stock suppressor home the same day. This is shop process, not legal advice.",
   },
   {
     question: "Do you handle FFL transfers?",
@@ -138,29 +138,34 @@ export const FFL_TRANSFER_FAQS: FaqItem[] = [
 
 export const SUPPRESSOR_FAQS: FaqItem[] = [
   {
-    question: "Can I buy a suppressor in Oklahoma City at Rainier Arms?",
+    question: "Where can I buy a suppressor in Oklahoma City?",
     answer:
-      "Yes. Rainier Arms OKC is an NFA / suppressor dealer at 3208 Cooke Way. The team walks you through current federal paperwork, realistic timelines, and compatible mounts.",
+      "Rainier Arms OKC sells suppressors at 3208 Cooke Way, Oklahoma City, OK 73179. Eligible buyers complete ATF Form 4473 and a NICS background check. Call (405) 764-0750 to confirm current in-stock inventory.",
   },
   {
-    question: "What is the NFA process for buying a suppressor?",
+    question: "Can I buy a suppressor in Oklahoma City and take it home the same day?",
     answer:
-      "Federal registration and a background check still apply. We explain the current paperwork, what to bring, and what to expect on pickup day so you leave with a clear plan.",
+      "Yes. For eligible buyers, an in-stock suppressor transfers on ATF Form 4473 and a NICS background check, the same counter process used for a handgun or rifle. After NICS approval, you can take the suppressor home the same day during posted store hours. This is shop process, not legal advice.",
   },
   {
-    question: "Can you help match a suppressor to my rifle or pistol?",
+    question: "What do I need to bring to buy a suppressor?",
     answer:
-      "Yes. We help match caliber, host, and mount so the can you buy is the can you will actually run. Mounts, muzzle devices, and pin-and-weld coordination are available through the shop.",
+      "Bring a valid government photo ID and complete Form 4473 at the counter. The buyer must meet standard federal and Oklahoma firearm eligibility rules and pass the NICS background check.",
   },
   {
-    question: "How much is an NFA transfer if I buy a suppressor elsewhere?",
+    question: "Can I still file an optional Form 4 for a suppressor?",
     answer:
-      "An inbound NFA / Class 3 transfer, including suppressors and SBRs, is $75. Call (405) 764-0750 before the item ships so we can confirm we can accept it.",
+      "Yes. A same-day Form 4473 sale does not require Form 4. If you still want federal NFA paperwork on file, ask the OKC counter about a voluntary Form 4. That optional filing is a separate path and still waits on ATF approval before pickup. The NFA transfer fee for an optional Form 4 is $75.",
+  },
+  {
+    question: "How much is a non-NFA transfer, and how much is an NFA transfer?",
+    answer:
+      "A non-NFA firearm transfer is $35. An NFA transfer for SBRs, SBSs, and optional Form 4 filings is $75. Call (405) 764-0750 before an item ships so we can confirm we can accept it.",
   },
   {
     question: "Which suppressor brands do you carry?",
     answer:
-      "The OKC counter includes SilencerCo and other proven cans such as HUXWRX, Dead Air, SureFire, and Rugged, depending on current inventory. Stop in to compare options in person.",
+      "Rainier Arms OKC is an authorized dealer for SilencerCo, HUXWRX, Dead Air, and SureFire. Stop in to compare current inventory in person.",
   },
 ];
 

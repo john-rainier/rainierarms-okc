@@ -52,7 +52,7 @@ export const BRAND_CATEGORIES: BrandCategory[] = [
     id: "suppressors",
     kicker: "03  /  Suppressors & NFA",
     title: "Cans, hosts, and Class 3 support",
-    body: "Shop HUXWRX, SilencerCo, Dead Air, SureFire, and Rugged suppressors on a working NFA counter. We help you match caliber, host, and mount, then walk through current federal paperwork before you file.",
+    body: "Rainier Arms OKC is an authorized dealer for SilencerCo, HUXWRX, Dead Air, and SureFire. Eligible buyers complete Form 4473 and a NICS check, then take an in-stock suppressor home the same day.",
     imageKey: "suppressors",
     href: "/suppressors/",
     cta: "Suppressors & NFA in OKC",
