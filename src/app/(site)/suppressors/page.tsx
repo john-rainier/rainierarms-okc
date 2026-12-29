@@ -123,8 +123,8 @@ export default async function SuppressorsPage() {
             Transfer pricing at the OKC counter
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
-            A same-day Form 4473 suppressor sale is the counter process above. Published transfer
-            fees still apply when an item is shipped in, or when an NFA item uses Form 4.
+            A suppressor transfer on Form 4473, including one shipped in, is {TRANSFER_FEES.nfa}.
+            A non-NFA firearm transfer is {TRANSFER_FEES.nonNfa}.
           </p>
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
             <div className="border-t border-hairline pt-6">
@@ -138,7 +138,7 @@ export default async function SuppressorsPage() {
               <p className="kicker">NFA transfer</p>
               <p className="display mt-3 text-[clamp(2.6rem,6vw,4.4rem)]">{TRANSFER_FEES.nfa}</p>
               <p className="mt-2 text-base leading-[26px] text-bone/70">
-                For SBRs, SBSs, and optional Form 4 filings.
+                For suppressor transfers on Form 4473, including ones shipped in, plus SBRs, SBSs, and optional Form 4 filings.
               </p>
             </div>
           </div>

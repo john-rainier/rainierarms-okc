@@ -160,7 +160,7 @@ export const SUPPRESSOR_FAQS: FaqItem[] = [
   {
     question: "How much is a non-NFA transfer, and how much is an NFA transfer?",
     answer:
-      "A non-NFA firearm transfer is $35. An NFA transfer for SBRs, SBSs, and optional Form 4 filings is $75. Call (405) 764-0750 before an item ships so we can confirm we can accept it.",
+      "A non-NFA firearm transfer is $35. A suppressor transfer on Form 4473, including one shipped in, is $75. An NFA transfer for SBRs, SBSs, and optional Form 4 filings is $75. Call (405) 764-0750 before an item ships so we can confirm we can accept it.",
   },
   {
     question: "Which suppressor brands do you carry?",
