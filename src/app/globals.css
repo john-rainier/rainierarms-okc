@@ -112,7 +112,7 @@ img:not([data-nimg]) {
     height: 48px;
     min-height: 48px;
     padding: 0 1.25rem;
-    line-height: 1;
+    line-height: 1.15;
     border: 1px solid transparent;
     border-radius: 2px;
     font-family: var(--font-martian), ui-monospace, monospace;
@@ -1306,6 +1306,11 @@ button.btn-primary {
 
   .hero-tracker-toggle {
     padding: 0 0.1rem;
+  }
+
+  .hero-tracker-geo {
+    letter-spacing: 0.04em;
+    margin-left: 8px;
   }
 }
 
