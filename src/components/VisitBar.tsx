@@ -13,15 +13,17 @@ export async function VisitBar() {
         </div>
         <div className="min-w-0">
           <p className="kicker">Phone</p>
-          <a className="tap-link mt-1 text-sm hover:text-white" href={`tel:${contact.phoneTel}`}>
-            {contact.phoneDisplay}
-          </a>
-          <a
-            className="tap-link mt-0 block break-all text-sm hover:text-white"
-            href={`mailto:${contact.emailDisplay}`}
-          >
-            {contact.emailDisplay}
-          </a>
+          <div className="mt-1 flex min-w-0 flex-col items-start gap-1">
+            <a className="tap-link text-sm hover:text-white" href={`tel:${contact.phoneTel}`}>
+              {contact.phoneDisplay}
+            </a>
+            <a
+              className="max-w-full break-all text-sm leading-5 hover:text-white"
+              href={`mailto:${contact.emailDisplay}`}
+            >
+              {contact.emailDisplay}
+            </a>
+          </div>
         </div>
         <div>
           <p className="kicker">Hours</p>

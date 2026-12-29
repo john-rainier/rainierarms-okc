@@ -27,25 +27,36 @@ function destinationFor(pathname: string): string | null {
   return null;
 }
 
-export function proxy(request: NextRequest) {
-  const destination = destinationFor(request.nextUrl.pathname);
-  if (!destination) return NextResponse.next();
+function isFilePath(pathname: string): boolean {
+  const last = pathname.split("/").pop() ?? "";
+  return last.includes(".");
+}
 
-  const url = request.nextUrl.clone();
-  url.pathname = destination;
-  return NextResponse.redirect(url, 301);
+function redirectTo(request: NextRequest, pathname: string, status: 301 | 308) {
+  const url = new URL(request.url);
+  url.pathname = pathname;
+  return NextResponse.redirect(url, status);
+}
+
+export function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const destination = destinationFor(pathname);
+  if (destination) {
+    return redirectTo(request, destination, 301);
+  }
+
+  if (
+    pathname !== "/" &&
+    !pathname.endsWith("/") &&
+    !pathname.startsWith("/.well-known/") &&
+    !isFilePath(pathname)
+  ) {
+    return redirectTo(request, `${pathname}/`, 308);
+  }
+
+  return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    "/showroom",
-    "/showroom/",
-    "/elements/pages/:path*",
-    "/product",
-    "/product/:path*",
-    "/featured_item",
-    "/featured_item/:path*",
-    "/demos",
-    "/demos/:path*",
-  ],
+  matcher: ["/((?!_next/static|_next/image|.*\\..*).*)"],
 };
