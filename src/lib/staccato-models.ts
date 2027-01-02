@@ -1,0 +1,181 @@
+export type StaccatoFamily = "hd" | "2011";
+
+export type StaccatoModel = {
+  family: StaccatoFamily;
+  familyLabel: string;
+  model: string;
+  shortName: string;
+  anchor: string;
+  tag: string;
+  copy: string;
+  image: string;
+  imageAlt: string;
+  barrel: string;
+  overallLength: string;
+  height: string;
+  weight: string;
+  frame: string;
+  capacity: string;
+  defaultCompared?: boolean;
+};
+
+export const STACCATO_MODELS: StaccatoModel[] = [
+  {
+    family: "hd",
+    familyLabel: "Staccato HD",
+    model: "Staccato HD C3.6",
+    shortName: "C3.6",
+    anchor: "hd-c3-6",
+    tag: 'Compact carry, 3.6" barrel',
+    copy: "If you want the smallest HD to carry, start here. At 24 oz with a shorter grip, it's the one we'd hand you first to check how it feels under a shirt or jacket.",
+    image: "/images/models/hd-c3-6.webp",
+    imageAlt: "Staccato HD C3.6 9mm pistol, left side view",
+    barrel: '3.6" bull barrel',
+    overallLength: '7.1"',
+    height: '4.8"',
+    weight: "24 oz",
+    frame: "Aluminum",
+    capacity: "15+1",
+    defaultCompared: true,
+  },
+  {
+    family: "hd",
+    familyLabel: "Staccato HD",
+    model: "Staccato HD C4X",
+    shortName: "C4X",
+    anchor: "hd-c4x",
+    tag: "Compact carry, compensated",
+    copy: "This is our suggestion when you want a carry gun with a compensated barrel. It uses the same aluminum frame and 15-round magazines as the C3.6 and weighs only half an ounce more.",
+    image: "/images/models/hd-c4x.webp",
+    imageAlt: "Staccato HD C4X 9mm pistol with compensated barrel, left side view",
+    barrel: '4.0" comp barrel',
+    overallLength: '7.6"',
+    height: '4.84"',
+    weight: "24.5 oz",
+    frame: "Aluminum",
+    capacity: "15+1",
+    defaultCompared: true,
+  },
+  {
+    family: "hd",
+    familyLabel: "Staccato HD",
+    model: "Staccato HD P4",
+    shortName: "P4",
+    anchor: "hd-p4",
+    tag: 'Full-size, 4.0" barrel',
+    copy: "If you're not sure which HD fits you, we'll start you with the P4. It has a steel frame, a full-size grip and 18-round magazines, so it works for duty or for time at the range.",
+    image: "/images/models/hd-p4.webp",
+    imageAlt: "Staccato HD P4 9mm pistol, left side view",
+    barrel: '4.0" bull barrel',
+    overallLength: '7.6"',
+    height: '5.6"',
+    weight: "32 oz",
+    frame: "Steel",
+    capacity: "18+1",
+  },
+  {
+    family: "hd",
+    familyLabel: "Staccato HD",
+    model: "Staccato HD P4.5",
+    shortName: "P4.5",
+    anchor: "hd-p4-5",
+    tag: 'Full-size, 4.5" sight block',
+    copy: "Pick up the P4.5 if you want the longest barrel in the HD lineup. Its fixed sight block keeps the front sight still while the slide moves. We'd look at this one for duty or range use, less for concealment.",
+    image: "/images/models/hd-p4-5.webp",
+    imageAlt: "Staccato HD P4.5 9mm pistol with sight block barrel, left side view",
+    barrel: '4.5" sight block barrel',
+    overallLength: '8.1"',
+    height: '5.6"',
+    weight: "34 oz",
+    frame: "Steel",
+    capacity: "18+1",
+  },
+  {
+    family: "hd",
+    familyLabel: "Staccato HD",
+    model: "Staccato HD P4X",
+    shortName: "P4X",
+    anchor: "hd-p4x",
+    tag: "Full-size, compensated",
+    copy: "Think of this as the P4 with a compensated barrel. Compare the two in the showroom and you'll see whether the compensator makes enough of a difference for you.",
+    image: "/images/models/hd-p4x.webp",
+    imageAlt: "Staccato HD P4X 9mm pistol with compensated barrel, left side view",
+    barrel: '4.0" comp barrel',
+    overallLength: '7.6"',
+    height: '5.5"',
+    weight: "32.5 oz",
+    frame: "Steel",
+    capacity: "18+1",
+  },
+  {
+    family: "2011",
+    familyLabel: "Staccato 2011",
+    model: "Staccato C",
+    shortName: "C",
+    anchor: "2011-c",
+    tag: "Everyday carry",
+    copy: "The C is an all-purpose pistol for concealed carry, duty or home defense. It has a 4.0-inch bull barrel, weighs 26 oz and comes with either a compact or a full-size grip. Ask us which grip size is right for you.",
+    image: "/images/models/2011-c.webp",
+    imageAlt: "Staccato C pistol",
+    barrel: '4.0" bull barrel',
+    overallLength: '7.6"',
+    height: '5.4" or 5.8"',
+    weight: "26 oz",
+    frame: "Aluminum",
+    capacity: "15+1 or 17+1",
+  },
+  {
+    family: "2011",
+    familyLabel: "Staccato 2011",
+    model: "Staccato P",
+    shortName: "P",
+    anchor: "2011-p",
+    tag: "Duty size",
+    copy: "Built for professionals and popular for home defense, the P has a steel frame and a 4.4-inch bull barrel. It weighs 33 oz and takes 17-round or 20-round magazines. Ask us about the available configurations.",
+    image: "/images/models/2011-p.webp",
+    imageAlt: "Staccato P pistol",
+    barrel: '4.4" bull barrel',
+    overallLength: '8.1"',
+    height: '5.9"',
+    weight: "33 oz",
+    frame: "Steel",
+    capacity: "17+1 or 20+1",
+  },
+  {
+    family: "2011",
+    familyLabel: "Staccato 2011",
+    model: "Staccato XC",
+    shortName: "XC",
+    anchor: "2011-xc",
+    tag: "Competition, compensated",
+    copy: "The XC has an integrated 5.0-inch compensated barrel and is built for flat, fast shooting. It has a steel frame and a 2.5 lb trigger, and takes 17-round or 20-round magazines. Ask us about the difference between the XC and the XL.",
+    image: "/images/models/2011-xc.webp",
+    imageAlt: "Staccato XC pistol",
+    barrel: '5.0" compensated',
+    overallLength: '8.5"',
+    height: '5.9"',
+    weight: "33 oz",
+    frame: "Steel",
+    capacity: "17+1 or 20+1",
+  },
+  {
+    family: "2011",
+    familyLabel: "Staccato 2011",
+    model: "Staccato XL",
+    shortName: "XL",
+    anchor: "2011-xl",
+    tag: "Long-slide competition",
+    copy: "The XL is a choice for range and competition shooters, with a long slide and a 5.4-inch bull barrel. It has a steel frame, weighs 38 oz and takes 17-round or 20-round magazines. Come see it at the store and compare it with the XC.",
+    image: "/images/models/2011-xl.webp",
+    imageAlt: "Staccato XL pistol",
+    barrel: '5.4" bull barrel',
+    overallLength: '9.0"',
+    height: '5.9"',
+    weight: "38 oz",
+    frame: "Steel",
+    capacity: "17+1 or 20+1",
+  },
+];
+
+export const STACCATO_HD_MODELS = STACCATO_MODELS.filter((model) => model.family === "hd");
+export const STACCATO_2011_MODELS = STACCATO_MODELS.filter((model) => model.family === "2011");
