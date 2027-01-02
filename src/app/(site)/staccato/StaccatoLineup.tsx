@@ -67,6 +67,8 @@ export function StaccatoLineup({ phoneTel = STORE_PHONE_TEL }: { phoneTel?: stri
       const target = document.getElementById(id);
       if (!target) return;
       if (target instanceof HTMLDetailsElement) target.open = true;
+      const modelDetails = target.querySelector("details");
+      if (modelDetails instanceof HTMLDetailsElement) modelDetails.open = true;
       let parent = target.parentElement;
       while (parent) {
         if (parent instanceof HTMLDetailsElement) parent.open = true;
