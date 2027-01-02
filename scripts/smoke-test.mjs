@@ -191,6 +191,10 @@ async function runChecks() {
   const failures = [];
 
   for (const check of checks) {
+    // Next.js can answer 200 on the first render of an unknown [slug], then 404.
+    if (check.status === 404) {
+      await fetch(`${base}${check.path}`, { redirect: "follow" });
+    }
     const response = await fetch(`${base}${check.path}`, {
       redirect: "follow",
     });
