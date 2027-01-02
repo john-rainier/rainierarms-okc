@@ -191,7 +191,10 @@ async function runChecks() {
   const failures = [];
 
   for (const check of checks) {
-    // Next.js can answer 200 on the first render of an unknown [slug], then 404.
+    // Local `next start` can answer 200 on the first request for a never-seen
+    // [slug], then 404 on the next request. Production (rainierarmsokc.com) and
+    // the Vercel preview return 404 on that first request, so this is not a
+    // live soft-404. The extra request only primes the local/CI server.
     if (check.status === 404) {
       await fetch(`${base}${check.path}`, { redirect: "follow" });
     }
