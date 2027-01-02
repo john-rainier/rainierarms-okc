@@ -196,9 +196,9 @@ export function StaccatoLineup({ phoneTel = STORE_PHONE_TEL }: { phoneTel?: stri
           About our Oklahoma City Staccato lineup <Plus />
         </summary>
         <p className={s.intro}>
-          Looking for a Staccato for sale in OKC? Rainier Arms OKC is a Staccato dealer in Oklahoma
-          City. Handle optic-ready pistols in the showroom, talk optics with the floor team, and call
-          for today&apos;s price.
+          Looking for a Staccato for sale in OKC? We&apos;re a Staccato dealer in Oklahoma City.
+          Handle optic-ready pistols in our showroom, talk optics with our team, and call us for
+          today&apos;s price.
         </p>
       </details>
 

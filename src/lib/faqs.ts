@@ -173,12 +173,12 @@ export const STACCATO_FAQS: FaqItem[] = [
   {
     question: "Is Rainier Arms OKC a Staccato dealer?",
     answer:
-      "Yes. Rainier Arms OKC is a Staccato dealer with optic-ready 2011 pistols on the floor. Stop in to handle current models and talk through fit, optics, and setup.",
+      "Yes. We're a Staccato dealer with optic-ready 2011 pistols on our floor. Stop in to handle current models and talk through fit, optics, and setup.",
   },
   {
     question: "Can I handle Staccato pistols in the Oklahoma City showroom?",
     answer:
-      "Yes. The OKC pistol counter is built for comparison. Handle optic-ready Staccato models, then talk through lights, optics, and holster-ready setup with the floor team.",
+      "Yes. Our OKC pistol counter is built for comparison. Handle optic-ready Staccato models, then talk through lights, optics, and holster-ready setup with our team.",
   },
   {
     question: "Can you mount an optic on a Staccato?",

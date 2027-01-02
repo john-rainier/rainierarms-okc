@@ -77,7 +77,7 @@ export default function StaccatoPage() {
         </div>
         <div className={s.heroBottom}>
           <div className={s.heroIntro}>
-            <p>Rainier Arms OKC is a Staccato dealer. Handle optic-ready pistols in the showroom.</p>
+            <p>We&apos;re a Staccato dealer. Come handle optic-ready pistols in our showroom.</p>
           </div>
           <a className={s.heroLink} href="#lineup">
             View models <span aria-hidden="true">↓</span>
@@ -173,13 +173,13 @@ export default function StaccatoPage() {
                   with finish work as serious as the trigger, start on this counter. See{" "}
                   <Link href="/brands/">top brands</Link> and{" "}
                   <Link href="/rainier-arms-okc-has-the-best-2011s-in-the-market/">
-                    why Rainier Arms OKC has the best 2011s
+                    why we have the best 2011s
                   </Link>
                   .
                 </p>
                 <h3>A 2011 destination in southwest OKC</h3>
                 <p>
-                  Rainier Arms Oklahoma City keeps Staccato at the center of the pistol counter.
+                  We keep Staccato at the center of our pistol counter.
                   Demo-day booths and a deep 2011 selection make it easy to compare grip, optic cut,
                   and intended use before you buy.
                 </p>
