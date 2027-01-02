@@ -8,7 +8,7 @@ import {
   STACCATO_MODELS,
   type StaccatoModel,
 } from "@/lib/staccato-models";
-import { STORE_PHONE_TEL } from "@/lib/site-config";
+import { STORE_PHONE_DISPLAY, STORE_PHONE_TEL } from "@/lib/site-config";
 import s from "./staccato.module.css";
 
 const specRows = [
@@ -179,7 +179,8 @@ export function StaccatoLineup({ phoneTel = STORE_PHONE_TEL }: { phoneTel?: stri
           </summary>
           <p className={s.copy}>{item.copy}</p>
           <a className={s.modelCall} href={`tel:${phoneTel}`}>
-            Call for today&apos;s price
+            Call for today&apos;s price:{" "}
+            <span className={s.modelCallPhone}>{STORE_PHONE_DISPLAY}</span>
           </a>
         </details>
       </article>

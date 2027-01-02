@@ -376,14 +376,22 @@
 
 .modelCall {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  column-gap: 0.35em;
   min-height: 40px;
+  max-width: 100%;
   color: #f4f4f5;
   font-size: 14px;
   font-weight: 600;
+  line-height: 20px;
   text-decoration: underline;
   text-decoration-color: #db001f;
   text-underline-offset: 4px;
+}
+
+.modelCallPhone {
+  white-space: nowrap;
 }
 
 .photoCard .mergedTop {
