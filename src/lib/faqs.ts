@@ -173,12 +173,12 @@ export const STACCATO_FAQS: FaqItem[] = [
   {
     question: "Is Rainier Arms OKC a Staccato dealer?",
     answer:
-      "Yes. Rainier Arms OKC is a Staccato dealer with optic-ready 2011 pistols on the floor. Stop in to handle current models and talk through fit, optics, and setup.",
+      "Yes. We're a Staccato dealer with optic-ready 2011 pistols on our floor. Stop in to handle current models and talk through fit, optics, and setup.",
   },
   {
     question: "Can I handle Staccato pistols in the Oklahoma City showroom?",
     answer:
-      "Yes. The OKC pistol counter is built for comparison. Handle optic-ready Staccato models, then talk through lights, optics, and holster-ready setup with the floor team.",
+      "Yes. Our OKC pistol counter is built for comparison. Handle optic-ready Staccato models, then talk through lights, optics, and holster-ready setup with our team.",
   },
   {
     question: "Can you mount an optic on a Staccato?",
@@ -189,6 +189,19 @@ export const STACCATO_FAQS: FaqItem[] = [
     question: "Do you sell other high-end pistols besides Staccato?",
     answer:
       "Yes. Nighthawk Custom, Wilson Combat, and other high-end pistols sit with the Staccato selection. Visit 3208 Cooke Way Monday–Saturday, 10:00 AM–6:00 PM CT.",
+  },
+  {
+    question: "How do I find out what a Staccato costs in Oklahoma City?",
+    answer:
+      "Call (405) 764-0750 for today's price on the model and configuration you want.",
+  },
+  {
+    question: "What are the transfer fees at Rainier Arms OKC?",
+    answer: "A standard FFL transfer is $35. An NFA transfer is $75.",
+  },
+  {
+    question: "Will my older Staccato 2011 magazines fit a Staccato HD?",
+    answer: "No. The two series use different magazines; see Staccato HD vs. Staccato 2011 above.",
   },
 ];
 
