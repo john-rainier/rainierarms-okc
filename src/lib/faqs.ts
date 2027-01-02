@@ -172,21 +172,23 @@ export const SUPPRESSOR_FAQS: FaqItem[] = [
 export const STACCATO_FAQS: FaqItem[] = [
   {
     question: "Is Rainier Arms OKC a Staccato dealer?",
-    answer: "Yes. Stop in and our team will help you find the right fit.",
+    answer:
+      "Yes. Rainier Arms OKC is a Staccato dealer with optic-ready 2011 pistols on the floor. Stop in to handle current models and talk through fit, optics, and setup.",
   },
   {
     question: "Can I handle Staccato pistols in the Oklahoma City showroom?",
     answer:
-      "Yes. The pistol counter is built for comparing models, and our floor team can also talk with you about lights.",
+      "Yes. The OKC pistol counter is built for comparison. Handle optic-ready Staccato models, then talk through lights, optics, and holster-ready setup with the floor team.",
   },
   {
     question: "Can you mount an optic on a Staccato?",
-    answer: "Yes. Tell us which red dot you have, and we'll check the mount for that pistol.",
+    answer:
+      "Yes. On-site gunsmiths mount optics and install sights. If a slide needs milling, we coordinate that off-site work and keep you updated.",
   },
   {
     question: "Do you sell other high-end pistols besides Staccato?",
     answer:
-      "Yes. Nighthawk Custom, Wilson Combat, and other high-end pistols sit with the Staccato selection.",
+      "Yes. Nighthawk Custom, Wilson Combat, and other high-end pistols sit with the Staccato selection. Visit 3208 Cooke Way Monday–Saturday, 10:00 AM–6:00 PM CT.",
   },
   {
     question: "How do I find out what a Staccato costs in Oklahoma City?",
